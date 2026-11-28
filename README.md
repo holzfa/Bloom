@@ -1,13 +1,15 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/holzfa/Vura-Docs/refs/heads/main/assets/vura.svg" alt="Vura logo" height="120">
+  <a href="https://github.com/holzfa/Vura-Docs">
+    <img src="https://raw.githubusercontent.com/holzfa/Vura-Docs/refs/heads/main/assets/vura.svg" alt="Vura logo" height="120">
+  </a>
 </p>
 <h1 align="center">Bloom</h1>
 
 <p align="center">A compiler front end and AST debugger for the Vura language.</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/JDK-25-orange?logo=openjdk&logoColor=white" alt="JDK 25">
-  <img src="https://img.shields.io/badge/status-WIP-yellow" alt="Status: WIP">
+  <a href="kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin"></a>
+  <a href="https://openjdk.org/projects/jdk/25/"><img src="https://img.shields.io/badge/JDK-25-orange?logo=openjdk&logoColor=white" alt="JDK 25"></a>
+  <a href="https://github.com/users/holzfa/projects/1"><img src="https://img.shields.io/badge/status-WIP-yellow" alt="Status: WIP"></a>
 </p>
 ---
 
