@@ -67,6 +67,7 @@ The debugger opens `.vu` files in an editor with syntax highlighting and code fo
 - Hover a token to see the innermost AST node with its fields and parent chain
 - Nodes are tinted by category: declaration, statement, expression, type
 - Errors are highlighted in the editor and listed in the message panel; click one to jump to it
+  
 | Shortcut     | Action      |
 |--------------|-------------|
 | `Ctrl+O`     | Open file   |
