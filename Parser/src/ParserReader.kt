@@ -4,10 +4,10 @@ import java.util.*
 
 data class ParserReaderState(var cursor: Int, var rawCursor: Int): RollbackState
 
-class ParserReader(private val rawTokens: List<Token>, val filePath: String, bag: MessageBag): MessageCollector<TextRange>(bag, "Parser"), Rollback<ParserReaderState> {
+class ParserReader(val rawTokens: List<Token>, val filePath: String, bag: MessageBag): MessageCollector<TextRange>(bag, "Parser"), Rollback<ParserReaderState> {
     var state = ParserReaderState(0, 0)
 
-    private val filteredTypes = listOf<TokenType>(
+    val filteredTypes = listOf<TokenType>(
         VuraTokenType.Whitespace,
         VuraTokenType.Comment,
         VuraTokenType.Documentation
@@ -110,9 +110,8 @@ class ParserReader(private val rawTokens: List<Token>, val filePath: String, bag
     fun isNext(vararg types: TokenType): Boolean = types.contains(peek().type)
 
     /** Checks if the next token is a statement terminator('\n', ';') */
-    fun isTerminator(): Boolean {
-        hasSequence()
-        var offset = 0
+    fun isTerminator(offset: Int = 0): Boolean {
+        var offset = offset
         var token = peekRaw(offset)
         while (!isAtEnd && token.type == VuraTokenType.Comment || token.type == VuraTokenType.Documentation) {
             token = peekRaw(offset++)

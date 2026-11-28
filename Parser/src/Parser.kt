@@ -1,3 +1,4 @@
+import builtin.tokentypes.SymbolTokenType
 import kotlin.reflect.KClass
 
 class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, "Parser") {
@@ -53,64 +54,48 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
         return null
     }
 
+    /** Requests an expression node to be parsed by the specified rules and returns it if parsing was successful */
     fun requestExpression(reader: ParserReader, allowed: Set<KClass<out ExpressionRule>>): ExpressionNode? {
-        val filtered = rules.filter { allowed.contains(it::class) }
-        var pure: ExpressionNode? = null
-
-        for (rule in filtered.filterIsInstance<PreExpressionRule>()) {
-            reader.save()
-            val node = rule.tryExpression(reader)
-            if (node != null) {
-                reader.commit()
-                pure = node
-                break
-            }
-            reader.rollBack()
-        }
-
-        if (pure != null) {
-            for (rule in filtered.filterIsInstance<PostExpressionRule>()) {
-                reader.save()
-                val node = rule.tryExpression(reader, pure)
-                if (node != null) {
-                    reader.commit()
-                    return node
-                }
-                reader.rollBack()
-            }
-        }
-
-        return null
+        return getExpression(reader, rules.filter { allowed.contains(it::class) })
     }
 
     /** Requests an expression node to be parsed and returns it if parsing was successful */
-    fun requestExpression(reader: ParserReader): ExpressionNode? {
-        var pure: ExpressionNode? = null
+    fun requestExpression(reader: ParserReader): ExpressionNode? = getExpression(reader, rules)
+
+    private fun getExpression(reader: ParserReader, rules: List<ParserRule>): ExpressionNode? {
+        var saved: ExpressionNode? = null
 
         for (rule in rules.filterIsInstance<PreExpressionRule>()) {
             reader.save()
             val node = rule.tryExpression(reader)
             if (node != null) {
                 reader.commit()
-                pure = node
+                saved = node
                 break
             }
             reader.rollBack()
         }
 
-        if (pure != null) {
-            for (rule in rules.filterIsInstance<PostExpressionRule>()) {
-                reader.save()
-                val node = rule.tryExpression(reader, pure)
-                if (node != null) {
-                    reader.commit()
-                    return node
+        if (saved != null) {
+            var bound = true
+            while (bound) {
+                bound = false
+                for (rule in rules.filterIsInstance<PostExpressionRule>()) {
+                    reader.save()
+                    val node = rule.tryExpression(reader, saved!!)
+                    if (node != null) {
+                        reader.commit()
+                        saved = node
+                        bound = true
+                        break
+                    }
+                    reader.rollBack()
                 }
-                reader.rollBack()
+
             }
         }
 
-        return pure
+        return saved
     }
 
     /** Requests declaration nodes to be parsed until the condition is true *or* the reader has reached its end */
@@ -131,6 +116,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
                     error("Parser stuck: declaration consumed no tokens ${reader.range(badToken.pos)}")
                 } else {
                     nodes.add(match)
+                    while (reader.hope(SymbolTokenType.Semicolon) != null) { /* optional separators */ }
                 }
             }
         }
@@ -154,30 +140,6 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
                 if (reader.currentPos == startPos) {
                     val position = reader.advance().pos
                     error("Parser stuck: statement consumed no tokens ${reader.range(position)}")
-                } else {
-                    nodes.add(match)
-                }
-            }
-        }
-
-        return nodes
-    }
-
-    fun requestExpressionsUntil(reader: ParserReader, condition: (reader: ParserReader) -> Boolean): List<ExpressionNode> {
-        val nodes = mutableListOf<ExpressionNode>()
-
-        while (!reader.isAtEnd && !condition(reader)) {
-            val startPos = reader.currentPos
-            val match = requestExpression(reader)
-
-            if (match == null) {
-                val badToken = reader.advance()
-                val range = reader.range(badToken.pos)
-                doError("Unknown token '$badToken'", range)
-            } else {
-                if (reader.currentPos == startPos) {
-                    val position = reader.advance().pos
-                    error("Parser stuck: expression consumed no tokens ${reader.range(position)}")
                 } else {
                     nodes.add(match)
                 }

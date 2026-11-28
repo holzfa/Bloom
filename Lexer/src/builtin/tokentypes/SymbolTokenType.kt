@@ -47,7 +47,7 @@ enum class SymbolTokenType: TokenType {
     At /** @ */,
     Cast /** :: */,
     Arrow /** -> */,
-    ExpressionBlock /** :> */ ,
+    BlockStart /** :> */ ,
     Range /** .. */,
     NumberOf /** # */,
 
@@ -95,7 +95,7 @@ val symbols: Map<String, TokenType> = mapOf(
 
     Pair("::", SymbolTokenType.Cast),
     Pair("->", SymbolTokenType.Arrow),
-    Pair(":>", SymbolTokenType.ExpressionBlock),
+    Pair(":>", SymbolTokenType.BlockStart),
     Pair("..", SymbolTokenType.Range),
     Pair("#", SymbolTokenType.NumberOf),
 

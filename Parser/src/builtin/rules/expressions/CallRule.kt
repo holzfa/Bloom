@@ -4,6 +4,7 @@ import ExpressionNode
 import Parser
 import ParserReader
 import PostExpressionRule
+import builtin.helpers.hasNewlineBefore
 import builtin.helpers.parseBlock
 import builtin.helpers.parseExpressionList
 import builtin.helpers.parseIdentifier
@@ -14,6 +15,7 @@ import builtin.tokentypes.SymbolTokenType
 class CallRule(override val parser: Parser): PostExpressionRule {
     override fun tryExpression(reader: ParserReader, expression: ExpressionNode): ExpressionNode? {
         val start = expression.pos.start
+        if (reader.hasNewlineBefore()) return null
 
         val generics = if (reader.isNext(SymbolTokenType.LessThan)) {
             parseGenerics(reader) ?: return null

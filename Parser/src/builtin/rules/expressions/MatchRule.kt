@@ -25,7 +25,10 @@ class MatchRule(override val parser: Parser): PreExpressionRule {
         val members = mutableListOf<MatchMember>()
         while (!reader.isAtEnd && !reader.isNext(SymbolTokenType.BraceClose, KeywordTokenType.Else)) {
             val member = parseMatchMember(reader, parser)
-            if (member != null) members.add(member)
+            if (member != null) {
+                members.add(member)
+                while (reader.hope(SymbolTokenType.Semicolon) != null) { /* optional separators */ }
+            }
             else break
         }
 

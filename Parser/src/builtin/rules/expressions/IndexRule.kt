@@ -4,12 +4,14 @@ import ExpressionNode
 import Parser
 import ParserReader
 import PostExpressionRule
+import builtin.helpers.hasNewlineBefore
 import builtin.nodes.expressions.IndexExpression
 import builtin.tokentypes.SymbolTokenType
 
 class IndexRule(override val parser: Parser): PostExpressionRule {
     override fun tryExpression(reader: ParserReader, expression: ExpressionNode): ExpressionNode? {
         val start = reader.currentPos
+        if (reader.hasNewlineBefore()) return null
 
         reader.hope(SymbolTokenType.SquareOpen) ?: return null
         val index = parser.requestExpression(reader) ?: return null
