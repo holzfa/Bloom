@@ -5,12 +5,14 @@
 </p>
 <h1 align="center">Bloom</h1>
 
-<p align="center">A compiler front end and AST debugger for the Vura language.</p>
 <p align="center">
-  <a href="kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin"></a>
-  <a href="https://openjdk.org/projects/jdk/25/"><img src="https://img.shields.io/badge/JDK-25-orange?logo=openjdk&logoColor=white" alt="JDK 25"></a>
+  <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/JDK-25-orange?logo=openjdk&logoColor=white" alt="JDK 25"></a>
+  <a href="https://www.jetbrains.com/compose-multiplatform/"><img src="https://img.shields.io/badge/Compose-Desktop-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose Desktop"></a>
   <a href="https://github.com/users/holzfa/projects/1"><img src="https://img.shields.io/badge/status-WIP-yellow" alt="Status: WIP"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Unlicense-green" alt="Unlicense"></a>
 </p>
+
 ---
 
 Bloom is a compiler front end for **Vura**, a statically typed language with a compact, expression-oriented syntax. It currently covers lexing and parsing source files (`.vu`) into an AST, and ships with a desktop debugger for inspecting the result.
