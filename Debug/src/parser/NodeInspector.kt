@@ -59,7 +59,7 @@ private fun info(block: InfoBuilder.() -> Unit): NodeInfo {
 
 object NodeInspector : AstVisitor<NodeInfo>() {
     init {
-        register<FileNode> { info { nodes("declarations", it.nodes) } }
+        register<FileNode> { info { nodes("declarations", it.declarations) } }
         register<ErrorFile> { info { } }
         register<ErrorDeclaration> { info { } }
         register<ErrorStatement> { info { } }

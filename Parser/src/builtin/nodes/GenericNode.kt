@@ -8,7 +8,7 @@ data class GenericNode(
     val name: Identifier,
     val constraints: List<Constraint>,
     override val pos: TextRange
-) : AstNode(pos) {
+) : AstNode {
     override fun toString(): String = "$name" + if (constraints.isNotEmpty())
         if (constraints.size > 1) constraints.joinToString(prefix = "(", postfix = ")")
         else constraints.firstOrNull().toString()

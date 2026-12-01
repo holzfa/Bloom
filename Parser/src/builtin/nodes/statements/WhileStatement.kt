@@ -9,4 +9,4 @@ data class WhileStatement(
     val condition: ExpressionNode?,
     val body: Block?,
     override val pos: TextRange
-): StatementNode(pos)
+): StatementNode

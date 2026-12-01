@@ -6,7 +6,7 @@ import builtin.nodes.*
 
 data class StructDeclaration(
     val modifiers: Set<Modifier>,
-    val name: Identifier,
+    val name: String,
     val generics: List<GenericNode>?,
     val parameters: List<Parameter>?,
     val bases: List<ImplementationNode>?,

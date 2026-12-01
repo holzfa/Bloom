@@ -7,6 +7,8 @@ import builtin.nodes.expressions.IdentifierExpression
 import builtin.tokentypes.SymbolTokenType
 import builtin.tokentypes.VuraTokenType
 
+fun parseString(reader: ParserReader): String? = reader.hope(VuraTokenType.Identifier)?.value
+
 fun parseIdentifier(reader: ParserReader): Identifier? {
     reader.save()
     val path = parsePath(reader)
@@ -14,13 +16,13 @@ fun parseIdentifier(reader: ParserReader): Identifier? {
     if (reader.hope(SymbolTokenType.Namespace) != null) {
         // Has namespace
         reader.commit()
-        val identifier = reader.hope(VuraTokenType.Identifier)?.value ?: return null
+        val identifier = parseString(reader) ?: return null
 
         return Identifier(path, identifier)
     } else {
         // Does not have namespace
         reader.rollBack()
-        val identifier = reader.hope(VuraTokenType.Identifier)?.value ?: return null
+        val identifier = parseString(reader) ?: return null
 
         return Identifier(null, identifier)
     }

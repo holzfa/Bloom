@@ -9,7 +9,7 @@ import builtin.nodes.Parameter
 
 data class EnumDeclaration(
     val modifiers: Set<Modifier>,
-    val name: Identifier,
+    val name: String,
     val parameters: List<Parameter>?,
     val base: ImplementationNode?,
     val members: List<EnumMember>?,

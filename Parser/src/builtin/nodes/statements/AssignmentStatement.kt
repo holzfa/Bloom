@@ -10,4 +10,4 @@ data class AssignmentStatement(
     val mod: AssignmentModifier,
     val value: ExpressionNode?,
     override val pos: TextRange
-): StatementNode(pos)
+): StatementNode

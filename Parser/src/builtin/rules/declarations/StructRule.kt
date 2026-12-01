@@ -8,6 +8,7 @@ import builtin.helpers.*
 import builtin.nodes.Identifier
 import builtin.nodes.declarations.StructDeclaration
 import builtin.tokentypes.KeywordTokenType
+import empty
 
 class StructRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader): DeclarationNode? {
@@ -15,7 +16,7 @@ class StructRule(override val parser: Parser): DeclarationRule {
         val mods = parseModifiers(reader)
         if (reader.hope(KeywordTokenType.Struct) == null) return null
 
-        val name = parseIdentifier(reader) ?: Identifier.empty
+        val name = parseString(reader) ?: String.empty
         val generics = parseGenericDeclaration(reader)
         val parameters = parseParameterList(reader)
         val bases = parseBases(reader, parser)

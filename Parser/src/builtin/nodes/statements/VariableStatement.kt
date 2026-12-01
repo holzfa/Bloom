@@ -13,4 +13,4 @@ data class VariableStatement(
     val type: TypeNode?,
     val initialValue: ExpressionNode?,
     override val pos: TextRange
-): StatementNode(pos)
+): StatementNode

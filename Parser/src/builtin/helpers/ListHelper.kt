@@ -7,7 +7,6 @@ import ParserReader
 import TokenType
 import builtin.nodes.Parameter
 import builtin.tokentypes.SymbolTokenType
-import builtin.tokentypes.VuraTokenType
 
 fun <TItem>parseList(
     reader: ParserReader,
@@ -53,19 +52,20 @@ fun parseExpressionList(startType: TokenType, endType: TokenType, reader: Parser
 
 fun parseParameterList(reader: ParserReader): List<Parameter>? {
     return parseContainedList(SymbolTokenType.ParenthesisOpen, SymbolTokenType.ParenthesisClose, reader) {
-        parseParameterDeclaration(reader)
+        parseParameter(reader)
     }
 }
 
-fun parseParameterDeclaration(reader: ParserReader): Parameter? {
+fun parseParameter(reader: ParserReader): Parameter? {
     val start = reader.currentPos
 
-    val varMod = parseVariableMod(reader)
+    val modifiers = parseModifiers(reader)
+    val kind = parseVariableMod(reader)
     val name = parseIdentifier(reader) ?: return null
     reader.expect(SymbolTokenType.Colon)
 
     val typeStart = reader.currentPos
     val type = parseType(reader) ?: ErrorType(reader.range(typeStart))
 
-    return Parameter(varMod, name, type, reader.range(start))
+    return Parameter(modifiers, kind, name, type, reader.range(start))
 }

@@ -11,4 +11,4 @@ data class ForStatement(
     val collection: ExpressionNode?,
     val body: Block?,
     override val pos: TextRange
-): StatementNode(pos)
+): StatementNode

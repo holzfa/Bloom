@@ -10,7 +10,7 @@ data class EnumMember(
     val values: List<ExpressionNode>?,
     val initializer: ExpressionNode?,
     override val pos: TextRange
-): AstNode(pos) {
+): AstNode {
     override fun toString(): String =
         "$name" + (if (!values.isNullOrEmpty())
             "(${values.joinToString()})"

@@ -3,7 +3,7 @@ package builtin
 import AstNode
 import AstVisitor
 import DeclarationNode
-import TypeNode
+import MessageBag
 import builtin.nodes.ExtensionName
 import builtin.nodes.IdentifierPath
 import builtin.nodes.OperatorName
@@ -16,6 +16,7 @@ import builtin.nodes.declarations.ObjectDeclaration
 import builtin.nodes.declarations.StructDeclaration
 import builtin.nodes.declarations.TraitDeclaration
 import builtin.symbols.BinarySymbol
+import builtin.symbols.ClassSymbol
 import builtin.symbols.ExtensionSymbol
 import builtin.symbols.FunctionSymbol
 import builtin.symbols.InstanceSymbol
@@ -29,10 +30,11 @@ import kotlin.collections.forEach
 
 class SymbolTableBuilder: AstVisitor<Symbol?> {
     var modulePath: IdentifierPath = IdentifierPath.empty
-    val typeStack: Stack<TypeNode> = Stack()
-    val containingType: TypeNode get() = typeStack.peek()
+    val symbolStack: Stack<InstanceSymbol> = Stack()
+    val containingInstance: InstanceSymbol? get() = symbolStack.peek()
 
-    constructor() {
+
+    constructor(bag: MessageBag) : super(bag) {
         register(this::symbolizeFunction)
         register<ModuleDeclaration> {
             it.declarations.forEach(this::visit)
@@ -40,24 +42,34 @@ class SymbolTableBuilder: AstVisitor<Symbol?> {
             null
         }
         register<ClassDeclaration> {
-            it.declarations?.forEach(this::visit)
-            null
+            val symbol = symbolizeClass()
+            symbolStack.push(symbol)
+
+            symbol
         }
         register<StructDeclaration> {
-            it.declarations?.forEach(this::visit)
-            null
+            val symbol = symbolizeStruct()
+            symbolStack.push(symbol)
+
+            symbol
         }
         register<TraitDeclaration> {
-            it.declarations?.forEach(this::visit)
-            null
+            val symbol = symbolizeTrait()
+            symbolStack.push(symbol)
+
+            symbol
         }
         register<ObjectDeclaration> {
-            it.declarations?.forEach(this::visit)
-            null
+            val symbol = symbolizeObject()
+            symbolStack.push(symbol)
+
+            symbol
         }
         register<EnumDeclaration> {
-            it.declarations?.forEach(this::visit)
-            null
+            val symbol = symbolizeEnum()
+            symbolStack.push(symbol)
+
+            symbol
         }
     }
 
@@ -75,59 +87,99 @@ class SymbolTableBuilder: AstVisitor<Symbol?> {
     }
 
     fun symbolizeFunction(function: FunctionDeclaration): Symbol? {
-        if (function.name is ExtensionName) {
-            val extName = (function.name as ExtensionName)
-            if (extName.extension is ScalarName) {
-                val name = (extName.extension as ScalarName).text
+        when (function.name) {
+            is ExtensionName -> {
+                val extName = (function.name as ExtensionName)
+                val symbol = if (extName.extension is ScalarName) {
+                    val name = (extName.extension as ScalarName).text
+                    FunctionSymbol(
+                        name = name,
+                        generics = function.generics ?: emptyList(),
+                        parameters = function.parameters ?: emptyList(),
+                        returnType = function.returnType,
+                        node = function,
+                        path = modulePath
+                    )
+                } else symbolizeOperator(function)
+
+                // Early return if the operator function turned out to be null
+                if (symbol == null) return symbol
+
+                return ExtensionSymbol(
+                    targetType = extName.type,
+                    symbol = symbol,
+                    path = modulePath
+                )
+            }
+
+            is ScalarName -> {
                 return FunctionSymbol(
-                    name = name,
+                    name = (function.name as ScalarName).text,
                     generics = function.generics ?: emptyList(),
                     parameters = function.parameters ?: emptyList(),
                     returnType = function.returnType,
+                    node = function,
                     path = modulePath
                 )
-            } else return symbolizeOperator(function)
-        } else {
-            return FunctionSymbol(
-                name = (function.name as ScalarName).text,
-                generics = function.generics ?: emptyList(),
-                parameters = function.parameters ?: emptyList(),
-                returnType = function.returnType,
-                path = modulePath
-            )
+            }
+
+            else -> return symbolizeOperator(function)
         }
     }
 
     fun symbolizeOperator(function: FunctionDeclaration): OperatorSymbol? {
-        val getSymbol: (OperatorName) -> OperatorSymbol? = {
-            if (function.parameters?.count() == 1) {
-                BinarySymbol(
-                    originalType = containingType,
-                    otherType = function.parameters!![0].type,
-                    operator = it.op,
-                    path = modulePath
-                )
-            } else if (function.parameters?.count() == 0) {
-                UnarySymbol(
-                    type = containingType,
-                    operator = it.op,
-                    path = modulePath
-                )
-            } else null
-        }
-
         if (function.name is ExtensionName) {
             val extName = (function.name as ExtensionName)
             if (extName.extension is OperatorName) {
                 val name = (extName.extension as OperatorName)
-                return getSymbol(name)
-            } else return null
+                val symbol = if (function.parameters?.count() == 1) {
+                    BinarySymbol(
+                        parentInstance = containingInstance ?: return null,
+                        otherType = function.parameters!![0].type,
+                        operator = name.op,
+                        node = function,
+                        path = modulePath
+                    )
+                } else if (function.parameters?.count() == 0) {
+                    UnarySymbol(
+                        parentInstance = containingInstance ?: return null,
+                        operator = name.op,
+                        node = function,
+                        path = modulePath
+                    )
+                } else null
+
+                return symbol
+            }
         } else {
             if (function.name is OperatorName) {
                 val name = (function.name as OperatorName)
-                return getSymbol(name)
-            } else return null
+                val symbol = if (function.parameters?.count() == 1) {
+                    BinarySymbol(
+                        parentInstance = containingInstance ?: return null,
+                        otherType = function.parameters!![0].type,
+                        operator = name.op,
+                        node = function,
+                        path = modulePath
+                    )
+                } else if (function.parameters?.count() == 0) {
+                    UnarySymbol(
+                        parentInstance = containingInstance ?: return null,
+                        operator = name.op,
+                        node = function,
+                        path = modulePath
+                    )
+                } else return null
+
+                return symbol
+            }
         }
+
+        return null
+    }
+
+    fun symbolizeClass(): ClassSymbol? {
+
     }
 
     override fun handleDefault(node: AstNode): Symbol? = null

@@ -8,6 +8,6 @@ data class LambdaType(
     val returnType: TypeNode,
     override val isNullable: Boolean,
     override val pos: TextRange
-): StatementNode {
+): TypeNode {
     override fun toString(): String = "(${parameters.joinToString()}) -> $returnType"
 }

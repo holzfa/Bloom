@@ -9,4 +9,4 @@ data class ImplementationNode(
     val type: TypeNode,
     val parameters: List<ExpressionNode>?,
     override val pos: TextRange
-): AstNode(pos)
+): AstNode

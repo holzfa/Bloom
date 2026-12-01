@@ -9,6 +9,7 @@ import builtin.nodes.Identifier
 import builtin.nodes.declarations.EnumDeclaration
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
+import empty
 
 class EnumRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader): DeclarationNode? {
@@ -16,7 +17,7 @@ class EnumRule(override val parser: Parser): DeclarationRule {
         val mods = parseModifiers(reader)
         if (reader.hope(KeywordTokenType.Enum) == null) return null
 
-        val name = parseIdentifier(reader) ?: Identifier.empty
+        val name = parseString(reader) ?: String.empty
         val parameters = parseParameterList(reader)
 
         val base = if (reader.hope(SymbolTokenType.Colon) != null) parseBase(reader, parser)

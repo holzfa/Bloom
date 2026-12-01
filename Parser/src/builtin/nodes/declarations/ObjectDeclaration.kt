@@ -8,7 +8,7 @@ import builtin.nodes.Modifier
 
 data class ObjectDeclaration(
     val modifiers: Set<Modifier>,
-    val name: Identifier,
+    val name: String,
     val bases: List<ImplementationNode>?,
     val declarations: List<DeclarationNode>?,
     override val pos: TextRange

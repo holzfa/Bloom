@@ -26,4 +26,8 @@ class MessageBag: Rollback<MessageBagState> {
     override fun commit() {
         states.pop()
     }
+
+    companion object {
+        val bin = MessageBag()
+    }
 }
