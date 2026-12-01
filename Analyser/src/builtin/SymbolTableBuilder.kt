@@ -8,8 +8,13 @@ import builtin.nodes.ExtensionName
 import builtin.nodes.IdentifierPath
 import builtin.nodes.OperatorName
 import builtin.nodes.ScalarName
+import builtin.nodes.declarations.ClassDeclaration
+import builtin.nodes.declarations.EnumDeclaration
 import builtin.nodes.declarations.FunctionDeclaration
 import builtin.nodes.declarations.ModuleDeclaration
+import builtin.nodes.declarations.ObjectDeclaration
+import builtin.nodes.declarations.StructDeclaration
+import builtin.nodes.declarations.TraitDeclaration
 import builtin.symbols.BinarySymbol
 import builtin.symbols.ExtensionSymbol
 import builtin.symbols.FunctionSymbol
@@ -20,6 +25,7 @@ import builtin.symbols.Symbol
 import builtin.symbols.SymbolTable
 import builtin.symbols.UnarySymbol
 import java.util.Stack
+import kotlin.collections.forEach
 
 class SymbolTableBuilder: AstVisitor<Symbol?> {
     var modulePath: IdentifierPath = IdentifierPath.empty
@@ -31,6 +37,26 @@ class SymbolTableBuilder: AstVisitor<Symbol?> {
         register<ModuleDeclaration> {
             it.declarations.forEach(this::visit)
             modulePath = it.path
+            null
+        }
+        register<ClassDeclaration> {
+            it.declarations?.forEach(this::visit)
+            null
+        }
+        register<StructDeclaration> {
+            it.declarations?.forEach(this::visit)
+            null
+        }
+        register<TraitDeclaration> {
+            it.declarations?.forEach(this::visit)
+            null
+        }
+        register<ObjectDeclaration> {
+            it.declarations?.forEach(this::visit)
+            null
+        }
+        register<EnumDeclaration> {
+            it.declarations?.forEach(this::visit)
             null
         }
     }
