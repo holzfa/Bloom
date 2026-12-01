@@ -12,7 +12,7 @@ data class ClassDeclaration(
     val bases: List<ImplementationNode>?,
     val declarations: List<DeclarationNode>?,
     override val pos: TextRange
-): DeclarationNode(pos) {
+): DeclarationNode {
     override fun toString(): String =
         "class $name" + if (!generics.isNullOrEmpty())
             "<${generics.joinToString()}>"

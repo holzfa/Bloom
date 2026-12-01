@@ -11,7 +11,7 @@ data class ConstructorDeclaration(
     val parameters: List<Parameter>?,
     val body: Block?,
     override val pos: TextRange
-): DeclarationNode(pos) {
+): DeclarationNode {
     override fun toString(): String =
         "constructor" + if (!parameters.isNullOrEmpty())
             "(${parameters.joinToString()})"

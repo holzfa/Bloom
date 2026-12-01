@@ -11,4 +11,4 @@ data class CallExpression(
     val parameters: List<ExpressionNode>?,
     val body: Block?,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode

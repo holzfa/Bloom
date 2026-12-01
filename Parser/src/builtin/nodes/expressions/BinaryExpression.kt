@@ -10,4 +10,4 @@ data class BinaryExpression(
     val operator: BinaryOperator,
     val right: ExpressionNode?,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode

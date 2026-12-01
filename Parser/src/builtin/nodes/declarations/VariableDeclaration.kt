@@ -15,7 +15,7 @@ data class VariableDeclaration(
     val type: TypeNode?,
     val initializer: ExpressionNode?,
     override val pos: TextRange
-): DeclarationNode(pos) {
+): DeclarationNode {
     override fun toString(): String =
         "$kind $name"
 }

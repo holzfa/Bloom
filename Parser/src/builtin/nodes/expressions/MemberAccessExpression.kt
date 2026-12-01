@@ -8,4 +8,4 @@ data class MemberAccessExpression(
     val parent: ExpressionNode,
     val child: ExpressionNode?,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode

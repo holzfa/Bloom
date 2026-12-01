@@ -9,10 +9,10 @@ data class MatchExpression(
     val members: List<MatchMember>,
     val default: Block?,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode
 
 data class MatchMember(
     val pattern: ExpressionNode?,
     val body: Block?,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode

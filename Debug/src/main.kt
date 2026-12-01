@@ -11,6 +11,8 @@ import io.github.vinceglb.filekit.FileKit
 fun main() {
     FileKit.init(appId = "io.holzfa.bloom.debug")
 
+    
+
     application {
         val editor = remember { EditorState() }
 

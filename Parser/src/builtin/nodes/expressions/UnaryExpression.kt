@@ -11,4 +11,4 @@ data class UnaryExpression(
     val operator: UnaryOperator,
     val isPostFix: Boolean,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode

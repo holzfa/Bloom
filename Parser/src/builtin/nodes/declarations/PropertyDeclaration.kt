@@ -17,7 +17,7 @@ data class PropertyDeclaration(
     val setter: PropertyAccessor?,
     val initializer: ExpressionNode?,
     override val pos: TextRange
-): DeclarationNode(pos) {
+): DeclarationNode {
     override fun toString(): String =
         "prop $name" + if (type != null) ": $type" else ""
 }

@@ -52,6 +52,7 @@ enum class KeywordTokenType: TokenType {
     Property,
 
     Is,
+    As,
     True,
     False
 }
@@ -106,6 +107,7 @@ val keywords: Map<String, TokenType> = mapOf(
     Pair("prop", KeywordTokenType.Property),
 
     Pair("is", KeywordTokenType.Is),
+    Pair("as", KeywordTokenType.As),
     Pair("true", KeywordTokenType.True),
     Pair("false", KeywordTokenType.False),
 )

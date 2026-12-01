@@ -8,4 +8,4 @@ import builtin.nodes.IdentifierPath
 data class IdentifierExpression(
     val identifier: Identifier,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode

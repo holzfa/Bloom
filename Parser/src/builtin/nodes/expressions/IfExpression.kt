@@ -9,4 +9,4 @@ data class IfExpression(
     val thenBranch: Block?,
     val elseBranch: Block?,
     override val pos: TextRange
-): ExpressionNode(pos)
+): ExpressionNode

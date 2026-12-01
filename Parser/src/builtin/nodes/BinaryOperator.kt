@@ -24,7 +24,8 @@ enum class BinaryOperator {
     BitwiseOr /** | */,
     BitwiseXor /** ^ */,
 
-    Is /** is */;
+    Is /** is */,
+    As /** as */;
 
     override fun toString(): String = when (this) {
         Equality -> "=="
@@ -46,6 +47,7 @@ enum class BinaryOperator {
         BitwiseAnd -> "&"
         BitwiseOr -> "|"
         BitwiseXor -> "^"
-        else -> "<operator>"
+        Is -> "is"
+        As -> "as"
     }
 }

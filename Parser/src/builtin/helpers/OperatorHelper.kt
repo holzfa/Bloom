@@ -33,6 +33,7 @@ fun parseBinaryOperator(reader: ParserReader): BinaryOperator? {
         SymbolTokenType.BitwiseOr       -> BinaryOperator.BitwiseOr
         SymbolTokenType.BitwiseXor      -> BinaryOperator.BitwiseXor
         KeywordTokenType.Is             -> BinaryOperator.Is
+        KeywordTokenType.As             -> BinaryOperator.As
         else -> null
     }
     if (result != null) reader.advance()

@@ -13,7 +13,7 @@ data class FunctionDeclaration(
     val returnType: TypeNode?,
     val body: Block?,
     override val pos: TextRange
-): DeclarationNode(pos) {
+): DeclarationNode {
     override fun toString(): String =
         "fun $name" + (if (!generics.isNullOrEmpty())
             "<${generics.joinToString()}>" else "") + if (parameters != null)

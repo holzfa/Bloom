@@ -9,6 +9,6 @@ data class GenericType(
     val genericTypes: List<TypeNode>,
     override val isNullable: Boolean,
     override val pos: TextRange
-): TypeNode(isNullable, pos) {
+): TypeNode {
     override fun toString(): String = "$name<${genericTypes.joinToString()}>"
 }

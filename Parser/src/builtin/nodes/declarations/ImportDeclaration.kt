@@ -9,7 +9,7 @@ data class ImportDeclaration(
     val path: IdentifierPath,
     val selection: List<Identifier>?,
     override val pos: TextRange
-): DeclarationNode(pos) {
+): DeclarationNode {
     override fun toString(): String =
         if (selection == null) "import $path"
         else "from $path import ${selection.joinToString()}"

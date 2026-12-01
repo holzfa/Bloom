@@ -1,15 +1,16 @@
 package builtin.nodes
 
+import AstNode
 import TextRange
 import TypeNode
 
-interface DeclarationName { val pos: TextRange? }
+interface DeclarationName: AstNode
 
 data class ScalarName(
-    val name: String,
+    val text: String,
     override val pos: TextRange?
 ) : DeclarationName {
-    override fun toString(): String = name
+    override fun toString(): String = text
 }
 
 data class ExtensionName(

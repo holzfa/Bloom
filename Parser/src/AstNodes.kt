@@ -1,15 +1,19 @@
-abstract class AstNode(open val pos: TextRange)
-open class FileNode(val nodes: List<DeclarationNode>, pos: TextRange): AstNode(pos)
+interface AstNode {
+    val pos: TextRange?
+}
+open class FileNode(val nodes: List<DeclarationNode>, override val pos: TextRange): AstNode
 
-abstract class DeclarationNode(pos: TextRange): AstNode(pos)
-abstract class StatementNode(pos: TextRange): AstNode(pos)
-abstract class ExpressionNode(pos: TextRange): AstNode(pos)
-abstract class TypeNode(open val isNullable: Boolean, pos: TextRange): AstNode(pos)
+interface DeclarationNode: AstNode
+interface StatementNode: AstNode
+interface ExpressionNode: AstNode
+interface TypeNode: AstNode {
+    val isNullable: Boolean
+}
 
-data class ErrorDeclaration(override val pos: TextRange): DeclarationNode(pos)
-data class ErrorStatement(override val pos: TextRange): StatementNode(pos)
-data class ErrorExpression(override val pos: TextRange): ExpressionNode(pos)
-data class ErrorType(override val pos: TextRange): TypeNode(false, pos)
+data class ErrorDeclaration(override val pos: TextRange): DeclarationNode
+data class ErrorStatement(override val pos: TextRange): StatementNode
+data class ErrorExpression(override val pos: TextRange): ExpressionNode
+data class ErrorType(override val isNullable: Boolean = false, override val pos: TextRange): TypeNode
 data class ErrorFile(override val pos: TextRange): FileNode(listOf(), pos)
 
 
