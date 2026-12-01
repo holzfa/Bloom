@@ -249,6 +249,16 @@ object NodeInspector : AstVisitor<NodeInfo>() {
                 value("identifier", it.identifier)
             }
         }
+        register<BinaryExpression> {
+            info {
+                value("operator", it.operator)
+            }
+        }
+        register<UnaryExpression> {
+            info {
+                value("operator", it.operator)
+            }
+        }
         register<IfExpression> {
             info {
                 node("condition", it.condition)
