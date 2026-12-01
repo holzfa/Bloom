@@ -244,7 +244,11 @@ object NodeInspector : AstVisitor<NodeInfo>() {
                 node("body", it.body)
             }
         }
-        register<IdentifierExpression> { info { value("identifier", it.identifier) } }
+        register<IdentifierExpression> {
+            info {
+                value("identifier", it.identifier)
+            }
+        }
         register<IfExpression> {
             info {
                 node("condition", it.condition)

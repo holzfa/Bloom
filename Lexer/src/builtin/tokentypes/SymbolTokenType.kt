@@ -45,7 +45,7 @@ enum class SymbolTokenType: TokenType {
     Tilde /** ~ */,
     Nullable /** ? */,
     At /** @ */,
-    Cast /** :: */,
+    Namespace /** :: */,
     Arrow /** -> */,
     BlockStart /** :> */ ,
     Range /** .. */,
@@ -93,7 +93,7 @@ val symbols: Map<String, TokenType> = mapOf(
 
     Pair("<<", SymbolTokenType.LeftShift),
 
-    Pair("::", SymbolTokenType.Cast),
+    Pair("::", SymbolTokenType.Namespace),
     Pair("->", SymbolTokenType.Arrow),
     Pair(":>", SymbolTokenType.BlockStart),
     Pair("..", SymbolTokenType.Range),

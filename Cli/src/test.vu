@@ -36,7 +36,7 @@ trait Serializable<T> : Serializable {
 }
 
 struct Vector2<T>(var x: T, var y: T) : Serializable {
-    impl fun toString() -> String {
+    impl fun toString() -> Std::String {
         "Vector(x=${x}, y=${y})"
     }
 }
