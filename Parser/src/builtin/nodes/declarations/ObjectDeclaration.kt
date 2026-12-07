@@ -10,8 +10,8 @@ data class ObjectDeclaration(
     val modifiers: Set<Modifier>,
     val name: String,
     val bases: List<ImplementationNode>?,
-    val declarations: List<DeclarationNode>?,
+    override val declarations: List<DeclarationNode>?,
     override val pos: TextRange
-): DeclarationNode {
+): InstanceNode {
     override fun toString(): String = "object $name"
 }

@@ -5,7 +5,6 @@ import DeclarationRule
 import Parser
 import ParserReader
 import builtin.helpers.*
-import builtin.nodes.Identifier
 import builtin.nodes.declarations.ClassDeclaration
 import builtin.tokentypes.KeywordTokenType
 import empty

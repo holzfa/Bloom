@@ -24,7 +24,7 @@ internal class ModuleRule(override val parser: Parser): DeclarationRule {
         if (!reader.isNext(SymbolTokenType.BraceOpen)) {
             // Single module
             reader.expectTerminator()
-            declarations.addAll(parser.requestDeclarationsUntil(reader) { true })
+            declarations.addAll(parser.requestDeclarationsUntil(reader) { false })
         } else {
             // Scoped module
             reader.expect(SymbolTokenType.BraceOpen)

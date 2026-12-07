@@ -10,9 +10,9 @@ data class TraitDeclaration(
     val generics: List<GenericNode>?,
     val parameters: List<Parameter>?,
     val bases: List<ImplementationNode>?,
-    val declarations: List<DeclarationNode>?,
+    override val declarations: List<DeclarationNode>?,
     override val pos: TextRange
-): DeclarationNode {
+): InstanceNode {
     override fun toString(): String =
         "trait $name" + if (!generics.isNullOrEmpty())
             "<${generics.joinToString()}>"

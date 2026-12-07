@@ -13,9 +13,9 @@ data class EnumDeclaration(
     val parameters: List<Parameter>?,
     val base: ImplementationNode?,
     val members: List<EnumMember>?,
-    val declarations: List<DeclarationNode>?,
+    override val declarations: List<DeclarationNode>?,
     override val pos: TextRange
-): DeclarationNode {
+): InstanceNode {
     override fun toString(): String =
         "enum $name" + if (!parameters.isNullOrEmpty())
             "(${parameters.joinToString()})"

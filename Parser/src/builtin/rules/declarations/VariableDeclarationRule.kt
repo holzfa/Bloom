@@ -12,7 +12,7 @@ import builtin.nodes.Identifier
 import builtin.nodes.declarations.VariableDeclaration
 import builtin.tokentypes.SymbolTokenType
 
-class VariableDeclarartionRule(override val parser: Parser): DeclarationRule {
+class VariableDeclarationRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader): DeclarationNode? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)

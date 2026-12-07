@@ -2,7 +2,6 @@ package builtin.rules
 
 import Parser
 import ParserRule
-import builtin.helpers.parseBinaryOperator
 import builtin.rules.declarations.*
 import builtin.rules.expressions.*
 import builtin.rules.statements.*
@@ -28,7 +27,7 @@ object VuraParserHandler {
             ExtensionsRule(it),
             FunctionRule(it),
             PropertyRule(it),
-            VariableDeclarartionRule(it),
+            VariableDeclarationRule(it),
 
             // The last choice as it would otherwise catch on any identifier
             ConstructorRule(it),
