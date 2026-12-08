@@ -8,9 +8,10 @@ import builtin.helpers.parsePath
 import builtin.nodes.declarations.ModuleDeclaration
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityTree
 
 internal class ModuleRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader): ModuleDeclaration? {
+    override fun tryDeclaration(reader: ParserReader, tree: EntityTree): ModuleDeclaration? {
         val startType = reader.peek().type
         if (startType != KeywordTokenType.Module) return null
 
@@ -30,6 +31,6 @@ internal class ModuleRule(override val parser: Parser): DeclarationRule {
             declarations.addAll(parser.requestDeclarationsUntil(reader) { !reader.isNext(SymbolTokenType.BraceClose) })
             reader.expect(SymbolTokenType.BraceClose)
         }
-        return ModuleDeclaration(path, declarations, reader.range(start))
+        return ModuleDeclaration(path, declarations, reader.range(start), tree.uniqueId())
     }
 }

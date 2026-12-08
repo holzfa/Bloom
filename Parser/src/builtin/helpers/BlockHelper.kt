@@ -4,8 +4,9 @@ import Parser
 import ParserReader
 import builtin.nodes.Block
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityTree
 
-fun parseBlock(reader: ParserReader, parser: Parser, bracedOnly: Boolean = false, skipBlockStart: Boolean = false): Block? {
+fun parseBlock(reader: ParserReader, parser: Parser, tree: EntityTree, bracedOnly: Boolean = false, skipBlockStart: Boolean = false): Block? {
     val start = reader.currentPos
 
     val statements = if (reader.hope(SymbolTokenType.BraceOpen) != null) {
@@ -16,5 +17,5 @@ fun parseBlock(reader: ParserReader, parser: Parser, bracedOnly: Boolean = false
         return null
     }
 
-    return Block(statements, reader.range(start))
+    return Block(statements, reader.range(start), tree.uniqueId())
 }

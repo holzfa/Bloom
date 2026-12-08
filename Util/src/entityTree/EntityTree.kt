@@ -2,6 +2,9 @@ package entityTree
 
 class EntityTree : UniqueGenerator() {
     private var nodes: Array<EntityNode?> = arrayOfNulls(16)
+    var root: EntityId? = null
+
+    fun uniqueId(): EntityId = EntityId(super.newId())
 
     fun submitNode(node: EntityNode): EntityId {
         val idx = node.id.number
@@ -12,10 +15,16 @@ class EntityTree : UniqueGenerator() {
         return node.id
     }
 
-    fun getNode(id: EntityId): EntityNode? = nodes.getOrNull(id.number)
+    /** Submits the node to be the root node. Only works if the root was not set before. */
+    fun submitRoot(node: EntityNode): Boolean = if (root == null) {
+        root = submitNode(node)
+        true
+    } else false
+
+    fun node(id: EntityId): EntityNode? = nodes.getOrNull(id.number)
 
     operator fun get(id: EntityId): EntityNode =
-        getNode(id) ?: error("No node with id ${id.number}")
+        node(id) ?: error("No node with id ${id.number}")
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

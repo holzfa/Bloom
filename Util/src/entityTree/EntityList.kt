@@ -13,7 +13,7 @@ data class EntityList<T: EntityNode>(
 
     @Suppress("UNCHECKED_CAST")
     override fun contains(element: T): Boolean {
-        val node = tree.getNode(element.id)
+        val node = tree.node(element.id)
         return node != null && node as? T != null
     }
 

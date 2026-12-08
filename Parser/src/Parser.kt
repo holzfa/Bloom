@@ -9,6 +9,7 @@ import kotlin.reflect.KClass
 
 class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, "Parser") {
     private val rules = mutableListOf<ParserRule>()
+    private val tree: EntityTree = EntityTree()
 
     /** Registers a rule that is used to parse an ASTNode */
     fun registerRule(rule: ParserRule) {
@@ -20,22 +21,24 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
         val reader = ParserReader(tokens, filePath, bag)
         val fileRange = reader.range(Vec2(1,1), tokens.lastOrNull()?.pos?.endVec ?: Vec2(1,1))
 
-        val tree = EntityTree()
-        if (rules.isEmpty()) {
-            doError("No parser rules were registered.", fileRange)
-            return ErrorFile(fileRange)
+        with(tree) {
+            if (rules.isEmpty()) {
+                doError("No parser rules were registered.", fileRange)
+                submitRoot(ErrorFile(fileRange, uniqueId()))
+            } else {
+                val nodes = requestDeclarationsUntil(reader) { false }
+                submitRoot(FileNode(nodes, fileRange, uniqueId()))
+            }
+
+            return this
         }
-
-        val nodes = requestDeclarationsUntil(reader) { false }
-
-        return FileNode(nodes, fileRange)
     }
 
     /** Requests a declaration node to be parsed and returns it if parsing was successful */
     fun requestDeclaration(reader: ParserReader): DeclarationNode? {
         for (rule in rules.filterIsInstance<DeclarationRule>()) {
             reader.save()
-            val node = rule.tryDeclaration(reader)
+            val node = rule.tryDeclaration(reader, tree)
             if (node != null) {
                 reader.commit()
                 return node
@@ -50,7 +53,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
     fun requestStatement(reader: ParserReader): StatementNode? {
         for (rule in rules.filterIsInstance<StatementRule>()) {
             reader.save()
-            val node = rule.tryStatement(reader)
+            val node = rule.tryStatement(reader, tree)
             if (node != null) {
                 reader.commit()
                 return node
@@ -74,7 +77,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
 
         for (rule in rules.filterIsInstance<PreExpressionRule>()) {
             reader.save()
-            val node = rule.tryExpression(reader)
+            val node = rule.tryExpression(reader, tree)
             if (node != null) {
                 reader.commit()
                 saved = node
@@ -89,7 +92,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
                 bound = false
                 for (rule in rules.filterIsInstance<PostExpressionRule>()) {
                     reader.save()
-                    val node = rule.tryExpression(reader, saved!!)
+                    val node = rule.tryExpression(reader, saved!!, tree)
                     if (node != null) {
                         reader.commit()
                         saved = node

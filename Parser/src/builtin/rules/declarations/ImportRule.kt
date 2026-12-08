@@ -11,9 +11,10 @@ import builtin.nodes.declarations.ImportDeclaration
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
 import builtin.tokentypes.VuraTokenType
+import entityTree.EntityTree
 
 internal class ImportRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader): ImportDeclaration? {
+    override fun tryDeclaration(reader: ParserReader, tree: EntityTree): ImportDeclaration? {
         val startType = reader.peek().type
         if (startType != KeywordTokenType.Import && startType != KeywordTokenType.From) return null
 
@@ -25,7 +26,7 @@ internal class ImportRule(override val parser: Parser): DeclarationRule {
             reader.expectTerminator()
 
             return if (path != null) {
-                ImportDeclaration(path, null, reader.range(start))
+                ImportDeclaration(path, null, reader.range(start), tree.uniqueId())
             } else {
                 null
             }
@@ -35,7 +36,7 @@ internal class ImportRule(override val parser: Parser): DeclarationRule {
             reader.expect(KeywordTokenType.Import) ?: return null
             val selection = parseList(reader) { parseIdentifier(reader) }
 
-            return ImportDeclaration(path, selection, reader.range(start))
+            return ImportDeclaration(path, selection, reader.range(start), tree.uniqueId())
         }
     }
 }

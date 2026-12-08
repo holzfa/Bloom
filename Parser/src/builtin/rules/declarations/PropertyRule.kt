@@ -13,31 +13,32 @@ import builtin.nodes.PropertyAccessor
 import builtin.nodes.declarations.PropertyDeclaration
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityTree
 
 class PropertyRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader): DeclarationNode? {
+    override fun tryDeclaration(reader: ParserReader, tree: EntityTree): DeclarationNode? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         reader.hope(KeywordTokenType.Property) ?: return null
 
-        val name = parseDeclarationName(reader)
-        val type = if (reader.hope(SymbolTokenType.Colon) != null) parseType(reader) else null
+        val name = parseDeclarationName(reader, tree)
+        val type = if (reader.hope(SymbolTokenType.Colon) != null) parseType(reader, tree) else null
 
-        val accessors = parseAccessors(reader)
+        val accessors = parseAccessors(reader, tree)
         val init = if (reader.hope(SymbolTokenType.Assign) != null) parser.requestExpression(reader) else null
 
-        return PropertyDeclaration(mods, name, type, accessors.first, accessors.second, init, reader.range(start))
+        return PropertyDeclaration(mods, name, type, accessors.first, accessors.second, init, reader.range(start), tree.uniqueId())
     }
 
-    private fun parseAccessors(reader: ParserReader): Pair<PropertyAccessor?, PropertyAccessor?> {
+    private fun parseAccessors(reader: ParserReader, tree: EntityTree): Pair<PropertyAccessor?, PropertyAccessor?> {
         if (reader.hope(SymbolTokenType.BraceOpen) != null) {
             val getAccessor: (TokenType) -> PropertyAccessor? = {
                 val accessorStart = reader.currentPos
 
                 if (reader.hope(it) != null) {
-                    val body = parseBlock(reader, parser)
+                    val body = parseBlock(reader, parser, tree)
 
-                    PropertyAccessor(body, reader.range(accessorStart))
+                    PropertyAccessor(body, reader.range(accessorStart), tree.uniqueId())
                 } else null
             }
 

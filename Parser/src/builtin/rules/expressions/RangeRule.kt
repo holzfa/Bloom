@@ -6,14 +6,15 @@ import ParserReader
 import PostExpressionRule
 import builtin.nodes.expressions.RangeExpression
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityTree
 
 class RangeRule(override val parser: Parser): PostExpressionRule {
-    override fun tryExpression(reader: ParserReader, expression: ExpressionNode): ExpressionNode? {
+    override fun tryExpression(reader: ParserReader, expression: ExpressionNode, tree: EntityTree): ExpressionNode? {
         val start = reader.currentPos
 
         reader.hope(SymbolTokenType.Range) ?: return null
         val to = parser.requestExpression(reader)
 
-        return RangeExpression(expression, to, reader.range(start))
+        return RangeExpression(expression, to, reader.range(start), tree.uniqueId())
     }
 }

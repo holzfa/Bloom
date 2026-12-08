@@ -3,7 +3,6 @@ package io.holzfa.bloom
 import Lexer
 import MessageBag
 import Parser
-import builtin.DebugAstPrinter
 import builtin.SymbolTableBuilder
 import builtin.VuraLexerHandler
 import builtin.rules.VuraParserHandler
@@ -21,11 +20,11 @@ fun main() {
 
         val symbolBuilder = SymbolTableBuilder(bag)
 
-        val file = "/home/fabio/Projects/Kotlin/Bloom/Cli/src/test.vu"
+        val file = "/home/holzfa/Projects/Kotlin/Bloom/Cli/src/test.vu"
         val tokens = lexer.tokenize(File(file).readText())
-        val fileNode = parser.parse(tokens, file)
-        val table = symbolBuilder.build(fileNode.declarations)
-        println(table)
+        val astTree = parser.parse(tokens, file)
+        // val table = symbolBuilder.build(astTree)
+        println(astTree)
     } catch (e: Exception) {
         for (m in bag.state.messages) {
             println(m)

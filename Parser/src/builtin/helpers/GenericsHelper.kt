@@ -7,8 +7,9 @@ import builtin.nodes.InstanceConstraint
 import builtin.nodes.TypeConstraint
 import builtin.tokentypes.SymbolTokenType
 import builtin.tokentypes.VuraTokenType
+import entityTree.EntityTree
 
-fun parseGenericDeclaration(reader: ParserReader): List<GenericNode>? {
+fun parseGenericDeclaration(reader: ParserReader, tree: EntityTree): List<GenericNode>? {
     if (reader.hope(SymbolTokenType.LessThan) == null) return null
 
     val parseConstraint: () -> Constraint? = {
@@ -16,7 +17,7 @@ fun parseGenericDeclaration(reader: ParserReader): List<GenericNode>? {
         if (instance != null) {
             InstanceConstraint(instance)
         } else {
-            val type = parseType(reader)
+            val type = parseType(reader, tree)
             if (type != null) TypeConstraint(type)
             else null
         }
@@ -37,7 +38,7 @@ fun parseGenericDeclaration(reader: ParserReader): List<GenericNode>? {
             val const = parseConstraint()
             if (const != null) constraints.add(const)
         }
-        nodes.add(GenericNode(name, constraints, reader.range(pos)))
+        nodes.add(GenericNode(name, constraints, reader.range(pos), tree.uniqueId()))
 
         if (reader.peek(1).type == VuraTokenType.Identifier) {
             reader.expect(SymbolTokenType.Comma)

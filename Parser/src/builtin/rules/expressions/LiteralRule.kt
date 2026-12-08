@@ -8,6 +8,7 @@ import builtin.nodes.LiteralType
 import builtin.nodes.expressions.LiteralExpression
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.LiteralTokenType
+import entityTree.EntityTree
 
 private val keywordTypes = hashSetOf(
     KeywordTokenType.It,
@@ -18,15 +19,17 @@ private val keywordTypes = hashSetOf(
 )
 
 class LiteralRule(override val parser: Parser): PreExpressionRule {
-    override fun tryExpression(reader: ParserReader): ExpressionNode? {
+    override fun tryExpression(reader: ParserReader, tree: EntityTree): ExpressionNode? {
         val start = reader.currentPos
 
         val literal = reader.advance()
-        return if (literal.type is LiteralTokenType) {
-            LiteralExpression(LiteralType.fromLiteral(literal.type as LiteralTokenType), literal.value, reader.range(start))
+        val lit = if (literal.type is LiteralTokenType) {
+            LiteralType.fromLiteral(literal.type as LiteralTokenType)
         } else if (keywordTypes.contains(literal.type)) {
-            LiteralExpression(LiteralType.fromKeyword(literal.type as KeywordTokenType)!!, literal.value, reader.range(start))
-        }
+            LiteralType.fromKeyword(literal.type as KeywordTokenType)!!
+        } else null
+
+        return if (lit != null) LiteralExpression(lit, literal.value, reader.range(start), tree.uniqueId())
         else null
     }
 }

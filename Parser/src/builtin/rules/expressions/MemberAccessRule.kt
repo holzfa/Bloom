@@ -7,16 +7,17 @@ import ParserReader
 import PostExpressionRule
 import builtin.nodes.expressions.MemberAccessExpression
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityTree
 import kotlin.reflect.KClass
 
 class MemberAccessRule(override val parser: Parser): PostExpressionRule {
-    override fun tryExpression(reader: ParserReader, expression: ExpressionNode): ExpressionNode? {
+    override fun tryExpression(reader: ParserReader, expression: ExpressionNode, tree: EntityTree): ExpressionNode? {
         val start = reader.currentPos
 
         if (reader.hope(SymbolTokenType.Dot) == null) return null
         val child = parser.requestExpression(reader, allowedChildren)
 
-        return MemberAccessExpression(expression, child, reader.range(start))
+        return MemberAccessExpression(expression, child, reader.range(start), tree.uniqueId())
     }
 
     companion object {

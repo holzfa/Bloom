@@ -5,8 +5,9 @@ import Parser
 import ParserReader
 import builtin.nodes.declarations.EnumMember
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityTree
 
-fun parseEnumMember(reader: ParserReader, parser: Parser): EnumMember? {
+fun parseEnumMember(reader: ParserReader, parser: Parser, tree: EntityTree): EnumMember? {
     val start = reader.currentPos
     val name = parseIdentifier(reader) ?: return null
 
@@ -23,5 +24,5 @@ fun parseEnumMember(reader: ParserReader, parser: Parser): EnumMember? {
         init = parser.requestExpression(reader)
     }
 
-    return EnumMember(name, if (vals.isEmpty()) null else vals, init, reader.range(start))
+    return EnumMember(name, if (vals.isEmpty()) null else vals, init, reader.range(start), tree.uniqueId())
 }
