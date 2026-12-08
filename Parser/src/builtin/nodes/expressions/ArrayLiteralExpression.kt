@@ -1,11 +1,9 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionNode
+import builtin.nodes.ExpressionView
 import TextRange
-import entityTree.EntityId
 
 data class ArrayLiteralExpression(
-    val elements: List<ExpressionNode>,
-    override val pos: TextRange,
-    override val id: EntityId
-): ExpressionNode
+    val elements: EntityList<ExpressionView>,
+    override val pos: TextRange
+): ExpressionView

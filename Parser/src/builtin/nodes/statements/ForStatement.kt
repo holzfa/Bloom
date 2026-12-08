@@ -1,16 +1,14 @@
 package builtin.nodes.statements
 
-import builtin.nodes.ExpressionNode
-import builtin.nodes.StatementNode
+import builtin.nodes.ExpressionView
+import builtin.nodes.StatementView
 import TextRange
-import builtin.nodes.Block
+import builtin.nodes.BlockData
 import builtin.nodes.Identifier
-import entityTree.EntityId
 
 data class ForStatement(
     val itemName: Identifier?,
-    val collection: ExpressionNode?,
-    val body: Block?,
-    override val pos: TextRange,
-    override val id: EntityId
-): StatementNode
+    val collection: ExpressionView?,
+    val body: BlockData?,
+    override val pos: TextRange
+): StatementView

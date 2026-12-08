@@ -1,15 +1,13 @@
 package builtin.nodes.statements
 
-import builtin.nodes.ExpressionNode
-import builtin.nodes.StatementNode
+import builtin.nodes.ExpressionView
+import builtin.nodes.StatementView
 import TextRange
 import builtin.nodes.AssignmentModifier
-import entityTree.EntityId
 
 data class AssignmentStatement(
-    val location: ExpressionNode?,
+    val location: ExpressionView?,
     val mod: AssignmentModifier,
-    val value: ExpressionNode?,
-    override val pos: TextRange,
-    override val id: EntityId
-): StatementNode
+    val value: ExpressionView?,
+    override val pos: TextRange
+): StatementView

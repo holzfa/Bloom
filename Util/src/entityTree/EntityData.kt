@@ -1,0 +1,3 @@
+package entityTree
+
+interface EntityData

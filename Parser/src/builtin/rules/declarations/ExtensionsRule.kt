@@ -1,24 +1,24 @@
 package builtin.rules.declarations
 
-import builtin.nodes.DeclarationNode
+import builtin.nodes.DeclarationView
 import DeclarationRule
 import builtin.nodes.ErrorType
 import Parser
 import ParserReader
 import builtin.helpers.parseInstanceBody
 import builtin.helpers.parseType
-import builtin.nodes.declarations.ExtensionsDeclaration
+import builtin.nodes.declarations.ExtensionsData
 import builtin.tokentypes.KeywordTokenType
-import entityTree.EntityTree
+import entityTree.EntityTreeBuilder
 
 class ExtensionsRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, tree: EntityTree): DeclarationNode? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
         val start = reader.currentPos
         if (reader.hope(KeywordTokenType.Extensions) == null) return null
 
-        val type = parseType(reader, tree) ?: ErrorType(reader.range(start), tree.uniqueId())
+        val type = parseType(reader, builder) ?: ErrorType(reader.range(start))
         val body = parseInstanceBody(reader, parser)
 
-        return ExtensionsDeclaration(type, body, reader.range(start), tree.uniqueId())
+        return ExtensionsData(type, body, reader.range(start))
     }
 }

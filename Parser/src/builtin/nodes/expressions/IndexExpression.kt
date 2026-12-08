@@ -1,12 +1,10 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionNode
+import builtin.nodes.ExpressionView
 import TextRange
-import entityTree.EntityId
 
 data class IndexExpression(
-    val callee: ExpressionNode,
-    val index: ExpressionNode,
-    override val pos: TextRange,
-    override val id: EntityId
-): ExpressionNode
+    val callee: ExpressionView,
+    val index: ExpressionView,
+    override val pos: TextRange
+): ExpressionView

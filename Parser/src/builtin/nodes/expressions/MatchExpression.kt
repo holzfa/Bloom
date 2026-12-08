@@ -1,21 +1,18 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionNode
+import builtin.nodes.ExpressionView
 import TextRange
-import builtin.nodes.Block
-import entityTree.EntityId
+import builtin.nodes.BlockData
 
 data class MatchExpression(
-    val target: ExpressionNode?,
-    val members: List<MatchMember>,
-    val default: Block?,
-    override val pos: TextRange,
-    override val id: EntityId
-): ExpressionNode
+    val target: ExpressionView?,
+    val members: EntityList<MatchMember>,
+    val default: BlockData?,
+    override val pos: TextRange
+): ExpressionView
 
 data class MatchMember(
-    val pattern: ExpressionNode?,
-    val body: Block?,
-    override val pos: TextRange,
-    override val id: EntityId
-): ExpressionNode
+    val pattern: ExpressionView?,
+    val body: BlockData?,
+    override val pos: TextRange
+): ExpressionView

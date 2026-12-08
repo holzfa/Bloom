@@ -1,12 +1,10 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionNode
+import builtin.nodes.ExpressionView
 import TextRange
-import entityTree.EntityId
 
 data class MemberAccessExpression(
-    val parent: ExpressionNode,
-    val child: ExpressionNode?,
-    override val pos: TextRange,
-    override val id: EntityId
-): ExpressionNode
+    val parent: ExpressionView,
+    val child: ExpressionView?,
+    override val pos: TextRange
+): ExpressionView

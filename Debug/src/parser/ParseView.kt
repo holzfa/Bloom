@@ -1,14 +1,14 @@
 package io.holzfa.bloom.debug.parser
 
-import builtin.nodes.AstNode
-import builtin.nodes.DeclarationNode
-import builtin.nodes.ExpressionNode
+import builtin.nodes.AstView
+import builtin.nodes.DeclarationView
+import builtin.nodes.ExpressionView
 import Message
 import Severity
-import builtin.nodes.StatementNode
+import builtin.nodes.StatementView
 import TextPos
 import TextRange
-import builtin.nodes.TypeNode
+import builtin.nodes.TypeView
 import Vec2
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
@@ -23,7 +23,7 @@ import io.holzfa.bloom.debug.offsetOf
 import java.io.Serializable
 
 class NodeEntry(
-    val node: AstNode,
+    val node: AstView,
     val info: NodeInfo,
     val start: Int,
     val end: Int,
@@ -87,16 +87,16 @@ class ParseView(result: ParseResult) {
     }
 }
 
-internal fun categoryColor(node: AstNode): Color = when (node) {
-    is DeclarationNode -> IslandsDark.declarationTint
-    is StatementNode -> IslandsDark.statementTint
-    is ExpressionNode -> IslandsDark.expressionTint
-    is TypeNode -> IslandsDark.typeTint
+internal fun categoryColor(node: AstView): Color = when (node) {
+    is DeclarationView -> IslandsDark.declarationTint
+    is StatementView -> IslandsDark.statementTint
+    is ExpressionView -> IslandsDark.expressionTint
+    is TypeView -> IslandsDark.typeTint
     else -> IslandsDark.otherTint
 }
 
 private fun walk(
-    node: AstNode,
+    node: AstView,
     parent: NodeEntry?,
     depth: Int,
     out: MutableList<NodeEntry>,

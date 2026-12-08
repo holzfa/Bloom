@@ -1,6 +1,6 @@
 package io.holzfa.bloom.debug
 
-import builtin.nodes.FileNode
+import builtin.nodes.FileView
 import Lexer
 import Message
 import MessageBag
@@ -12,7 +12,7 @@ import java.io.Serializable
 
 class ParseResult(
     val source: String,
-    val root: FileNode?,
+    val root: FileView?,
     val messages: List<Message<Serializable>>,
     /** Set when the lexer or parser threw, `root` is null in that case */
     val failure: String?

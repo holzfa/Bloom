@@ -1,28 +1,36 @@
 package builtin.helpers
 
-import builtin.nodes.ExpressionNode
 import Parser
 import ParserReader
-import builtin.nodes.declarations.EnumMember
+import builtin.nodes.declarations.EnumMemberData
 import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityTree
+import entityTree.EntityId
+import entityTree.EntityTreeBuilder
 
-fun parseEnumMember(reader: ParserReader, parser: Parser, tree: EntityTree): EnumMember? {
+fun parseEnumMember(reader: ParserReader, parser: Parser, builder: EntityTreeBuilder): EntityId? {
     val start = reader.currentPos
     val name = parseIdentifier(reader) ?: return null
 
-    val vals = mutableListOf<ExpressionNode>()
+    var vals: MutableList<EntityId>? = null
     if (reader.hope(SymbolTokenType.ParenthesisOpen) != null) {
+        vals = mutableListOf()
         while (!reader.isAtEnd && reader.hope(SymbolTokenType.ParenthesisClose) == null) {
-            val expr = parser.requestExpression(reader)
-            if (expr != null) vals.add(expr)
+            val exprId = parser.requestExpression(reader, builder)
+            if (exprId != null) vals.add(exprId)
         }
     }
 
-    var init: ExpressionNode? = null
+    var init: EntityId? = null
     if (reader.hope(SymbolTokenType.Assign) != null) {
-        init = parser.requestExpression(reader)
+        init = parser.requestExpression(reader, builder)
     }
 
-    return EnumMember(name, if (vals.isEmpty()) null else vals, init, reader.range(start), tree.uniqueId())
+    return builder.add(
+        EnumMemberData(
+            name,
+            vals,
+            init,
+            reader.range(start)
+        )
+    )
 }

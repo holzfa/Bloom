@@ -1,15 +1,14 @@
 package builtin.nodes.types
 
 import TextRange
-import builtin.nodes.TypeNode
+import builtin.nodes.TypeData
+import builtin.nodes.TypeView
 import entityTree.EntityId
+import entityTree.EntityList
 
 data class LambdaType(
-    val parameters: List<TypeNode>,
-    val returnType: TypeNode,
+    val parameters: EntityList,
+    val returnType: EntityId,
     override val isNullable: Boolean,
-    override val pos: TextRange,
-    override val id: EntityId
-): TypeNode {
-    override fun toString(): String = "(${parameters.joinToString()}) -> $returnType"
-}
+    override val pos: TextRange
+): TypeData

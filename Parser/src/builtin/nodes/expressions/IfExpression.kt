@@ -1,14 +1,12 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionNode
+import builtin.nodes.ExpressionView
 import TextRange
-import builtin.nodes.Block
-import entityTree.EntityId
+import builtin.nodes.BlockData
 
 data class IfExpression(
-    val condition: ExpressionNode?,
-    val thenBranch: Block?,
-    val elseBranch: Block?,
-    override val pos: TextRange,
-    override val id: EntityId
-): ExpressionNode
+    val condition: ExpressionView?,
+    val thenBranch: BlockData?,
+    val elseBranch: BlockData?,
+    override val pos: TextRange
+): ExpressionView

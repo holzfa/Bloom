@@ -1,31 +1,31 @@
 package builtin.helpers
 
-import builtin.nodes.ExpressionNode
 import Parser
 import ParserReader
-import builtin.nodes.ImplementationNode
+import builtin.nodes.ImplementationData
 import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityTree
+import entityTree.EntityId
+import entityTree.EntityTreeBuilder
 
-fun parseBase(reader: ParserReader, parser: Parser, tree: EntityTree): ImplementationNode? {
+fun parseBase(reader: ParserReader, parser: Parser, builder: EntityTreeBuilder): ImplementationData? {
     val start = reader.currentPos
 
-    val type = parseType(reader, tree) ?: return null
+    val type = parseType(reader, builder) ?: return null
     if (reader.hope(SymbolTokenType.ParenthesisOpen) != null) {
-        val params = mutableListOf<ExpressionNode>()
+        val params = mutableListOf<EntityId>()
         while (!reader.isAtEnd && reader.hope(SymbolTokenType.ParenthesisClose) == null) {
-            val param = parser.requestExpression(reader)
+            val param = parser.requestExpression(reader, builder)
             if (param != null) params.add(param)
         }
-        return ImplementationNode(type, params, reader.range(start), tree.uniqueId())
+        return ImplementationData(type, params, reader.range(start))
     } else {
-        return ImplementationNode(type, null, reader.range(start), tree.uniqueId())
+        return ImplementationData(type, null, reader.range(start))
     }
 }
 
-fun parseBases(reader: ParserReader, parser: Parser, tree: EntityTree): List<ImplementationNode>? {
+fun parseBases(reader: ParserReader, parser: Parser, builder: EntityTreeBuilder): List<ImplementationData>? {
     if (reader.hope(SymbolTokenType.Colon) != null) {
-        return parseList(reader) { parseBase(reader, parser, tree) }
+        return parseList(reader) { parseBase(reader, parser, builder) }
     }
 
     return null

@@ -1,6 +1,6 @@
 package builtin.rules.declarations
 
-import builtin.nodes.DeclarationNode
+import builtin.nodes.DeclarationView
 import DeclarationRule
 import Parser
 import ParserReader
@@ -9,36 +9,36 @@ import builtin.helpers.parseBlock
 import builtin.helpers.parseDeclarationName
 import builtin.helpers.parseModifiers
 import builtin.helpers.parseType
-import builtin.nodes.PropertyAccessor
-import builtin.nodes.declarations.PropertyDeclaration
+import builtin.nodes.PropertyAccessorData
+import builtin.nodes.declarations.PropertyData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityTree
+import entityTree.EntityTreeBuilder
 
 class PropertyRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, tree: EntityTree): DeclarationNode? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         reader.hope(KeywordTokenType.Property) ?: return null
 
-        val name = parseDeclarationName(reader, tree)
-        val type = if (reader.hope(SymbolTokenType.Colon) != null) parseType(reader, tree) else null
+        val name = parseDeclarationName(reader, builder)
+        val type = if (reader.hope(SymbolTokenType.Colon) != null) parseType(reader, builder) else null
 
-        val accessors = parseAccessors(reader, tree)
+        val accessors = parseAccessors(reader, builder)
         val init = if (reader.hope(SymbolTokenType.Assign) != null) parser.requestExpression(reader) else null
 
-        return PropertyDeclaration(mods, name, type, accessors.first, accessors.second, init, reader.range(start), tree.uniqueId())
+        return PropertyData(mods, name, type, accessors.first, accessors.second, init, reader.range(start))
     }
 
-    private fun parseAccessors(reader: ParserReader, tree: EntityTree): Pair<PropertyAccessor?, PropertyAccessor?> {
+    private fun parseAccessors(reader: ParserReader, builder: EntityTreeBuilder): Pair<PropertyAccessorData?, PropertyAccessorData?> {
         if (reader.hope(SymbolTokenType.BraceOpen) != null) {
-            val getAccessor: (TokenType) -> PropertyAccessor? = {
+            val getAccessor: (TokenType) -> PropertyAccessorData? = {
                 val accessorStart = reader.currentPos
 
                 if (reader.hope(it) != null) {
-                    val body = parseBlock(reader, parser, tree)
+                    val body = parseBlock(reader, parser, builder)
 
-                    PropertyAccessor(body, reader.range(accessorStart), tree.uniqueId())
+                    PropertyAccessorData(body, reader.range(accessorStart))
                 } else null
             }
 

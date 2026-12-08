@@ -1,50 +1,51 @@
 package builtin.helpers
 
 import ParserReader
-import builtin.nodes.TypeNode
+import builtin.nodes.TypeView
 import builtin.nodes.types.GenericType
 import builtin.nodes.types.LambdaType
 import builtin.nodes.types.ScalarType
 import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityTree
+import entityTree.EntityId
+import entityTree.EntityTreeBuilder
 
-fun parseType(reader: ParserReader, tree: EntityTree): TypeNode? {
+fun parseType(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
     return if (reader.peek().type == SymbolTokenType.ParenthesisOpen) {
-        parseLambda(reader, tree)
+        parseLambda(reader, builder)
     } else {
-        parseScalarOrGeneric(reader, tree)
+        parseScalarOrGeneric(reader, builder)
     }
 }
-private fun parseScalarOrGeneric(reader: ParserReader, tree: EntityTree): TypeNode? {
+private fun parseScalarOrGeneric(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
     val start = reader.currentPos
     val name = parseIdentifier(reader) ?: return null
 
     if (reader.isNext(SymbolTokenType.LessThan)) {
         val generics = parseContainedList(SymbolTokenType.LessThan, SymbolTokenType.GreaterThan, reader) {
-            parseType(reader, tree)
+            parseType(reader, builder)
         } ?: return null
 
         val isNullable = reader.hope(SymbolTokenType.Nullable) != null
-        return GenericType(name, generics, isNullable, reader.range(start), tree.uniqueId())
+        return builder.add(GenericType(name, generics, isNullable, reader.range(start)))
     }
 
     val isNullable = reader.hope(SymbolTokenType.Nullable) != null
-    return ScalarType(name, isNullable, reader.range(start), tree.uniqueId())
+    return builder.add(ScalarType(name, isNullable, reader.range(start)))
 }
 
-private fun parseLambda(reader: ParserReader, tree: EntityTree): LambdaType? {
+private fun parseLambda(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
     val start = reader.currentPos
     reader.expect(SymbolTokenType.ParenthesisOpen)
 
-    val params = mutableListOf<TypeNode>()
+    val params = mutableListOf<EntityId>()
     while (!reader.isAtEnd && reader.hope(SymbolTokenType.ParenthesisClose) == null) {
-        val type = parseType(reader, tree) ?: break
+        val type = parseType(reader, builder) ?: break
         params.add(type)
     }
 
     reader.expect(SymbolTokenType.Arrow)
     val isNullable = reader.hope(SymbolTokenType.Nullable) != null
 
-    val returnType = parseType(reader, tree) ?: return null
-    return LambdaType(params, returnType, isNullable, reader.range(start), tree.uniqueId())
+    val returnType = parseType(reader, builder) ?: return null
+    return builder.add(LambdaType(params, returnType, isNullable, reader.range(start)))
 }

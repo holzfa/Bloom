@@ -2,20 +2,20 @@ package builtin.helpers
 
 import Parser
 import ParserReader
-import builtin.nodes.Block
+import builtin.nodes.BlockData
 import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityTree
+import entityTree.EntityTreeBuilder
 
-fun parseBlock(reader: ParserReader, parser: Parser, tree: EntityTree, bracedOnly: Boolean = false, skipBlockStart: Boolean = false): Block? {
+fun parseBlock(reader: ParserReader, parser: Parser, builder: EntityTreeBuilder, bracedOnly: Boolean = false, skipBlockStart: Boolean = false): BlockData? {
     val start = reader.currentPos
 
     val statements = if (reader.hope(SymbolTokenType.BraceOpen) != null) {
-         parser.requestStatementsUntil(reader) { reader.hope(SymbolTokenType.BraceClose) != null }
+         parser.requestStatementsUntil(reader, builder) { reader.hope(SymbolTokenType.BraceClose) != null }
     } else if ((skipBlockStart || reader.hope(SymbolTokenType.BlockStart) != null) && !bracedOnly) {
-        listOf(parser.requestStatement(reader) ?: return null)
+        listOf(parser.requestStatement(reader, builder) ?: return null)
     } else {
         return null
     }
 
-    return Block(statements, reader.range(start), tree.uniqueId())
+    return BlockData(statements, reader.range(start))
 }

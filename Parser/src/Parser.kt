@@ -1,15 +1,19 @@
-import builtin.nodes.DeclarationNode
+import builtin.nodes.AstData
+import builtin.nodes.DeclarationView
 import builtin.nodes.ErrorFile
-import builtin.nodes.ExpressionNode
-import builtin.nodes.FileNode
-import builtin.nodes.StatementNode
+import builtin.nodes.ExpressionView
+import builtin.nodes.FileData
+import builtin.nodes.FileView
+import builtin.nodes.StatementView
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
+import entityTree.EntityList
 import entityTree.EntityTree
+import entityTree.EntityTreeBuilder
 import kotlin.reflect.KClass
 
 class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, "Parser") {
     private val rules = mutableListOf<ParserRule>()
-    private val tree: EntityTree = EntityTree()
 
     /** Registers a rule that is used to parse an ASTNode */
     fun registerRule(rule: ParserRule) {
@@ -21,24 +25,22 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
         val reader = ParserReader(tokens, filePath, bag)
         val fileRange = reader.range(Vec2(1,1), tokens.lastOrNull()?.pos?.endVec ?: Vec2(1,1))
 
-        with(tree) {
-            if (rules.isEmpty()) {
+        with(EntityTreeBuilder()) {
+            return if (rules.isEmpty()) {
                 doError("No parser rules were registered.", fileRange)
-                submitRoot(ErrorFile(fileRange, uniqueId()))
+                build(add(ErrorFile(fileRange)))
             } else {
-                val nodes = requestDeclarationsUntil(reader) { false }
-                submitRoot(FileNode(nodes, fileRange, uniqueId()))
+                val nodes = requestDeclarationsUntil(reader, this) { false }
+                build(add(FileData(nodes, fileRange)))
             }
-
-            return this
         }
     }
 
     /** Requests a declaration node to be parsed and returns it if parsing was successful */
-    fun requestDeclaration(reader: ParserReader): DeclarationNode? {
+    fun requestDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         for (rule in rules.filterIsInstance<DeclarationRule>()) {
             reader.save()
-            val node = rule.tryDeclaration(reader, tree)
+            val node = rule.tryDeclaration(reader, builder)
             if (node != null) {
                 reader.commit()
                 return node
@@ -50,10 +52,10 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
     }
 
     /** Requests a statement node to be parsed and returns it if parsing was successful */
-    fun requestStatement(reader: ParserReader): StatementNode? {
+    fun requestStatement(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         for (rule in rules.filterIsInstance<StatementRule>()) {
             reader.save()
-            val node = rule.tryStatement(reader, tree)
+            val node = rule.tryStatement(reader, builder)
             if (node != null) {
                 reader.commit()
                 return node
@@ -65,19 +67,19 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
     }
 
     /** Requests an expression node to be parsed by the specified rules and returns it if parsing was successful */
-    fun requestExpression(reader: ParserReader, allowed: Set<KClass<out ExpressionRule>>): ExpressionNode? {
-        return getExpression(reader, rules.filter { allowed.contains(it::class) })
+    fun requestExpression(reader: ParserReader, builder: EntityTreeBuilder, allowed: Set<KClass<out ExpressionRule>>): EntityId? {
+        return getExpression(reader, builder, rules.filter { allowed.contains(it::class) })
     }
 
     /** Requests an expression node to be parsed and returns it if parsing was successful */
-    fun requestExpression(reader: ParserReader): ExpressionNode? = getExpression(reader, rules)
+    fun requestExpression(reader: ParserReader, builder: EntityTreeBuilder): EntityId? = getExpression(reader, builder, rules)
 
-    private fun getExpression(reader: ParserReader, rules: List<ParserRule>): ExpressionNode? {
-        var saved: ExpressionNode? = null
+    private fun getExpression(reader: ParserReader, builder: EntityTreeBuilder, rules: List<ParserRule>): EntityId? {
+        var saved: EntityId? = null
 
         for (rule in rules.filterIsInstance<PreExpressionRule>()) {
             reader.save()
-            val node = rule.tryExpression(reader, tree)
+            val node = rule.tryExpression(reader, builder)
             if (node != null) {
                 reader.commit()
                 saved = node
@@ -92,7 +94,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
                 bound = false
                 for (rule in rules.filterIsInstance<PostExpressionRule>()) {
                     reader.save()
-                    val node = rule.tryExpression(reader, saved!!, tree)
+                    val node = rule.tryExpression(reader, saved!!, builder)
                     if (node != null) {
                         reader.commit()
                         saved = node
@@ -109,12 +111,12 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
     }
 
     /** Requests declaration nodes to be parsed until the condition is true *or* the reader has reached its end */
-    fun requestDeclarationsUntil(reader: ParserReader, condition: (reader: ParserReader) -> Boolean): List<DeclarationNode> {
-        val nodes = mutableListOf<DeclarationNode>()
+    fun requestDeclarationsUntil(reader: ParserReader, builder: EntityTreeBuilder, condition: (reader: ParserReader) -> Boolean): EntityList {
+        val nodes = mutableListOf<EntityId>()
 
         while (!reader.isAtEnd && !condition(reader)) {
             val startPos = reader.currentPos
-            val match = requestDeclaration(reader)
+            val match = requestDeclaration(reader, builder)
 
             if (match == null) {
                 val badToken = reader.advance()
@@ -135,12 +137,12 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
     }
 
     /** Requests statement nodes to be parsed until the condition is true *or* the reader has reached its end */
-    fun requestStatementsUntil(reader: ParserReader, condition: (reader: ParserReader) -> Boolean): List<StatementNode> {
-        val nodes = mutableListOf<StatementNode>()
+    fun requestStatementsUntil(reader: ParserReader, builder: EntityTreeBuilder, condition: (reader: ParserReader) -> Boolean): EntityList {
+        val nodes = mutableListOf<EntityId>()
 
         while (!reader.isAtEnd && !condition(reader)) {
             val startPos = reader.currentPos
-            val match = requestStatement(reader)
+            val match = requestStatement(reader, builder)
 
             if (match == null) {
                 val badToken = reader.advance()

@@ -1,6 +1,6 @@
 package builtin.rules.expressions
 
-import builtin.nodes.ExpressionNode
+import builtin.nodes.ExpressionView
 import Parser
 import ParserReader
 import PreExpressionRule
@@ -8,7 +8,7 @@ import builtin.nodes.LiteralType
 import builtin.nodes.expressions.LiteralExpression
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.LiteralTokenType
-import entityTree.EntityTree
+import entityTree.EntityTreeBuilder
 
 private val keywordTypes = hashSetOf(
     KeywordTokenType.It,
@@ -19,7 +19,7 @@ private val keywordTypes = hashSetOf(
 )
 
 class LiteralRule(override val parser: Parser): PreExpressionRule {
-    override fun tryExpression(reader: ParserReader, tree: EntityTree): ExpressionNode? {
+    override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): ExpressionView? {
         val start = reader.currentPos
 
         val literal = reader.advance()
@@ -29,7 +29,7 @@ class LiteralRule(override val parser: Parser): PreExpressionRule {
             LiteralType.fromKeyword(literal.type as KeywordTokenType)!!
         } else null
 
-        return if (lit != null) LiteralExpression(lit, literal.value, reader.range(start), tree.uniqueId())
+        return if (lit != null) LiteralExpression(lit, literal.value, reader.range(start))
         else null
     }
 }

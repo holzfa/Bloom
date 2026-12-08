@@ -1,14 +1,12 @@
 package builtin.nodes.statements
 
-import builtin.nodes.ExpressionNode
-import builtin.nodes.StatementNode
+import builtin.nodes.ExpressionView
+import builtin.nodes.StatementView
 import TextRange
-import builtin.nodes.Block
-import entityTree.EntityId
+import builtin.nodes.BlockData
 
 data class WhileStatement(
-    val condition: ExpressionNode?,
-    val body: Block?,
-    override val pos: TextRange,
-    override val id: EntityId
-): StatementNode
+    val condition: ExpressionView?,
+    val body: BlockData?,
+    override val pos: TextRange
+): StatementView

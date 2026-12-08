@@ -1,19 +1,14 @@
 package io.holzfa.bloom.debug
 
-import builtin.nodes.AstNode
+import builtin.nodes.AstView
 import AstVisitor
 import builtin.nodes.ErrorDeclaration
 import builtin.nodes.ErrorExpression
 import builtin.nodes.ErrorFile
 import builtin.nodes.ErrorStatement
 import builtin.nodes.ErrorType
-import builtin.nodes.FileNode
-import builtin.nodes.Block
-import builtin.nodes.GenericNode
-import builtin.nodes.ImplementationNode
+import builtin.nodes.FileView
 import builtin.nodes.InstanceConstraint
-import builtin.nodes.Parameter
-import builtin.nodes.PropertyAccessor
 import builtin.nodes.TypeConstraint
 import builtin.nodes.declarations.*
 import builtin.nodes.expressions.*
@@ -23,22 +18,22 @@ import builtin.nodes.types.LambdaType
 import builtin.nodes.types.ScalarType
 
 /** `fields` is what the hover shows, `children` are the nested nodes that are walked */
-class NodeInfo(val fields: List<Pair<String, String>>, val children: List<AstNode>)
+class NodeInfo(val fields: List<Pair<String, String>>, val children: List<AstView>)
 
 private class InfoBuilder {
     val fields = ArrayList<Pair<String, String>>()
-    val children = ArrayList<AstNode>()
+    val children = ArrayList<AstView>()
 
     fun value(name: String, value: Any?) {
         fields.add(name to (value?.toString() ?: "null"))
     }
 
-    fun node(name: String, node: AstNode?) {
+    fun node(name: String, node: AstView?) {
         if (node != null) children.add(node)
         fields.add(name to describe(node))
     }
 
-    fun nodes(name: String, nodes: List<AstNode>?) {
+    fun nodes(name: String, nodes: List<AstView>?) {
         if (nodes != null) children.addAll(nodes)
         fields.add(name to when {
             nodes == null -> "null"
@@ -47,7 +42,7 @@ private class InfoBuilder {
         })
     }
 
-    private fun describe(node: AstNode?): String =
+    private fun describe(node: AstView?): String =
         if (node == null) "null" else "${node::class.simpleName} ${node.pos}"
 }
 
@@ -59,7 +54,7 @@ private fun info(block: InfoBuilder.() -> Unit): NodeInfo {
 
 object NodeInspector : AstVisitor<NodeInfo>() {
     init {
-        register<FileNode> { info { nodes("declarations", it.declarations) } }
+        register<FileView> { info { nodes("declarations", it.declarations) } }
         register<ErrorFile> { info { } }
         register<ErrorDeclaration> { info { } }
         register<ErrorStatement> { info { } }
@@ -72,7 +67,7 @@ object NodeInspector : AstVisitor<NodeInfo>() {
                 value("name", it.name)
                 for (constraint in it.constraints) {
                     when (constraint) {
-                        is TypeConstraint -> node("constraint", constraint.type)
+                        is TypeConstraint -> node("constraint", constraint.typeId)
                         is InstanceConstraint -> value("constraint", constraint.instanceType)
                         else -> value("constraint", constraint)
                     }
@@ -156,7 +151,7 @@ object NodeInspector : AstVisitor<NodeInfo>() {
                 value("modifiers", it.modifiers)
                 value("name", it.name)
                 nodes("parameters", it.parameters)
-                node("base", it.base)
+                node("base", it.baseId)
                 nodes("members", it.members)
             }
         }
@@ -181,7 +176,7 @@ object NodeInspector : AstVisitor<NodeInfo>() {
             info {
                 value("modifiers", it.modifiers)
                 nodes("parameters", it.parameters)
-                node("body", it.body)
+                node("body", it.bodyId)
             }
         }
         register<PropertyDeclaration> {
@@ -327,5 +322,5 @@ object NodeInspector : AstVisitor<NodeInfo>() {
         }
     }
 
-    override fun handleDefault(node: AstNode): NodeInfo = info { value("note", "no inspector registered") }
+    override fun handleDefault(node: AstView): NodeInfo = info { value("note", "no inspector registered") }
 }

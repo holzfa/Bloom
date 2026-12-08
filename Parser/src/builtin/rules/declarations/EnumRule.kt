@@ -1,33 +1,33 @@
 package builtin.rules.declarations
 
-import builtin.nodes.DeclarationNode
+import builtin.nodes.DeclarationView
 import DeclarationRule
 import Parser
 import ParserReader
 import builtin.helpers.*
-import builtin.nodes.declarations.EnumDeclaration
+import builtin.nodes.declarations.EnumData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
 import empty
-import entityTree.EntityTree
+import entityTree.EntityTreeBuilder
 
 class EnumRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, tree: EntityTree): DeclarationNode? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         if (reader.hope(KeywordTokenType.Enum) == null) return null
 
         val name = parseString(reader) ?: String.empty
-        val parameters = parseParameterList(reader, tree)
+        val parameters = parseParameterList(reader, builder)
 
-        val base = if (reader.hope(SymbolTokenType.Colon) != null) parseBase(reader, parser, tree)
+        val base = if (reader.hope(SymbolTokenType.Colon) != null) parseBase(reader, parser, builder)
                    else null
 
         val members = parseContainedList(SymbolTokenType.SquareOpen, SymbolTokenType.SquareClose, reader) {
-            parseEnumMember(reader, parser, tree)
+            parseEnumMember(reader, parser, builder)
         }
         val declarations = parseInstanceBody(reader, parser)
 
-        return EnumDeclaration(mods, name, parameters, base, members, declarations, reader.range(start), tree.uniqueId())
+        return EnumData(mods, name, parameters, base, members, declarations, reader.range(start))
     }
 }

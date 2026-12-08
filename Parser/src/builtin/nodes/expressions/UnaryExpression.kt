@@ -1,14 +1,12 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionNode
+import builtin.nodes.ExpressionView
 import TextRange
 import builtin.nodes.UnaryOperator
-import entityTree.EntityId
 
 data class UnaryExpression(
-    val operand: ExpressionNode,
+    val operand: ExpressionView,
     val operator: UnaryOperator,
     val isPostFix: Boolean,
-    override val pos: TextRange,
-    override val id: EntityId
-): ExpressionNode
+    override val pos: TextRange
+): ExpressionView

@@ -1,12 +1,10 @@
 package builtin.nodes.statements
 
-import builtin.nodes.ExpressionNode
-import builtin.nodes.StatementNode
+import builtin.nodes.ExpressionView
+import builtin.nodes.StatementView
 import TextRange
-import entityTree.EntityId
 
 data class ExpressionStatement(
-    val expr: ExpressionNode,
-    override val pos: TextRange,
-    override val id: EntityId
-): StatementNode
+    val expr: ExpressionView,
+    override val pos: TextRange
+): StatementView

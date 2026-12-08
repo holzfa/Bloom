@@ -20,7 +20,7 @@ fun main() {
 
         val symbolBuilder = SymbolTableBuilder(bag)
 
-        val file = "/home/holzfa/Projects/Kotlin/Bloom/Cli/src/test.vu"
+        val file = "/home/fabio/Projects/Kotlin/Bloom/Cli/src/test.vu"
         val tokens = lexer.tokenize(File(file).readText())
         val astTree = parser.parse(tokens, file)
         // val table = symbolBuilder.build(astTree)

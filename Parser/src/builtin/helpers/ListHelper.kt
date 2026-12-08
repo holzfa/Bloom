@@ -1,13 +1,13 @@
 package builtin.helpers
 
 import builtin.nodes.ErrorType
-import builtin.nodes.ExpressionNode
 import Parser
 import ParserReader
 import TokenType
-import builtin.nodes.Parameter
+import builtin.nodes.ParameterData
 import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityTree
+import entityTree.EntityList
+import entityTree.EntityTreeBuilder
 
 fun <TItem>parseList(
     reader: ParserReader,
@@ -45,19 +45,19 @@ fun <TItem>parseContainedList(
     return elements
 }
 
-fun parseExpressionList(startType: TokenType, endType: TokenType, reader: ParserReader, parser: Parser): List<ExpressionNode>? {
+fun parseExpressionList(startType: TokenType, endType: TokenType, reader: ParserReader, parser: Parser, builder: EntityTreeBuilder): EntityList? {
     return parseContainedList(startType, endType, reader) {
-        parser.requestExpression(reader)
+        parser.requestExpression(reader, builder)
     }
 }
 
-fun parseParameterList(reader: ParserReader, tree: EntityTree): List<Parameter>? {
+fun parseParameterList(reader: ParserReader, builder: EntityTreeBuilder): List<ParameterData>? {
     return parseContainedList(SymbolTokenType.ParenthesisOpen, SymbolTokenType.ParenthesisClose, reader) {
-        parseParameter(reader, tree)
+        parseParameter(reader, builder)
     }
 }
 
-fun parseParameter(reader: ParserReader, tree: EntityTree): Parameter? {
+fun parseParameter(reader: ParserReader, builder: EntityTreeBuilder): ParameterData? {
     val start = reader.currentPos
 
     val modifiers = parseModifiers(reader)
@@ -66,7 +66,7 @@ fun parseParameter(reader: ParserReader, tree: EntityTree): Parameter? {
     reader.expect(SymbolTokenType.Colon)
 
     val typeStart = reader.currentPos
-    val type = parseType(reader, tree) ?: ErrorType(reader.range(typeStart), tree.uniqueId())
+    val type = parseType(reader, builder) ?: ErrorType(reader.range(typeStart))
 
-    return Parameter(modifiers, kind, name, type, reader.range(start), tree.uniqueId())
+    return ParameterData(modifiers, kind, name, type, reader.range(start))
 }

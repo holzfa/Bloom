@@ -2,16 +2,16 @@ package builtin.rules.statements
 
 import Parser
 import ParserReader
-import builtin.nodes.StatementNode
+import builtin.nodes.StatementView
 import StatementRule
 import builtin.helpers.parseBlock
 import builtin.nodes.statements.WhileStatement
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityTree
+import entityTree.EntityTreeBuilder
 
 class WhileRule(override val parser: Parser): StatementRule {
-    override fun tryStatement(reader: ParserReader, tree: EntityTree): StatementNode? {
+    override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): StatementView? {
         val start = reader.currentPos
         reader.hope(KeywordTokenType.While) ?: return null
 
@@ -19,8 +19,8 @@ class WhileRule(override val parser: Parser): StatementRule {
         val condition = parser.requestExpression(reader)
         reader.expect(SymbolTokenType.ParenthesisClose)
 
-        val body = parseBlock(reader, parser, tree)
+        val body = parseBlock(reader, parser, builder)
 
-        return WhileStatement(condition, body, reader.range(start), tree.uniqueId())
+        return WhileStatement(condition, body, reader.range(start))
     }
 }
