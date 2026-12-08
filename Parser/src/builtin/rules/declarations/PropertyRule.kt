@@ -1,17 +1,14 @@
 package builtin.rules.declarations
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import DeclarationRule
 import Parser
 import ParserReader
 import TokenType
-import builtin.helpers.isOperator
 import builtin.helpers.parseBlock
 import builtin.helpers.parseDeclarationName
-import builtin.helpers.parseIdentifier
 import builtin.helpers.parseModifiers
 import builtin.helpers.parseType
-import builtin.nodes.Identifier
 import builtin.nodes.PropertyAccessor
 import builtin.nodes.declarations.PropertyDeclaration
 import builtin.tokentypes.KeywordTokenType

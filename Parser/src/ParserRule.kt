@@ -1,3 +1,7 @@
+import builtin.nodes.DeclarationNode
+import builtin.nodes.ExpressionNode
+import builtin.nodes.StatementNode
+
 interface ParserRule {
     val parser: Parser
 }

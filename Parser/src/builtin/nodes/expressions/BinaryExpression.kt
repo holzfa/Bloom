@@ -1,13 +1,14 @@
 package builtin.nodes.expressions
 
-import ExpressionNode
+import builtin.nodes.ExpressionNode
 import TextRange
 import builtin.nodes.BinaryOperator
-import builtin.nodes.LiteralType
+import entityTree.EntityId
 
 data class BinaryExpression(
     val left: ExpressionNode,
     val operator: BinaryOperator,
     val right: ExpressionNode?,
-    override val pos: TextRange
+    override val pos: TextRange,
+    override val id: EntityId
 ): ExpressionNode

@@ -1,6 +1,6 @@
 package builtin.rules.declarations
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import DeclarationRule
 import Parser
 import ParserReader

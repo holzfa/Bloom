@@ -1,4 +1,10 @@
+import builtin.nodes.DeclarationNode
+import builtin.nodes.ErrorFile
+import builtin.nodes.ExpressionNode
+import builtin.nodes.FileNode
+import builtin.nodes.StatementNode
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityTree
 import kotlin.reflect.KClass
 
 class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, "Parser") {
@@ -10,10 +16,11 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
     }
 
     /** Parses a pre-lexed file and returns its AST tree */
-    fun parse(tokens: List<Token>, filePath: String): FileNode {
+    fun parse(tokens: List<Token>, filePath: String): EntityTree {
         val reader = ParserReader(tokens, filePath, bag)
         val fileRange = reader.range(Vec2(1,1), tokens.lastOrNull()?.pos?.endVec ?: Vec2(1,1))
 
+        val tree = EntityTree()
         if (rules.isEmpty()) {
             doError("No parser rules were registered.", fileRange)
             return ErrorFile(fileRange)

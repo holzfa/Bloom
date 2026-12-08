@@ -1,11 +1,12 @@
 package builtin.nodes.expressions
 
-import ExpressionNode
+import builtin.nodes.ExpressionNode
 import TextRange
 import builtin.nodes.Identifier
-import builtin.nodes.IdentifierPath
+import entityTree.EntityId
 
 data class IdentifierExpression(
     val identifier: Identifier,
-    override val pos: TextRange
+    override val pos: TextRange,
+    override val id: EntityId
 ): ExpressionNode

@@ -1,8 +1,6 @@
 package builtin.nodes
 
-import AstNode
 import TextRange
-import TypeNode
 
 data class GenericNode(
     val name: Identifier,

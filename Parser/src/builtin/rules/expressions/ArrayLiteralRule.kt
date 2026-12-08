@@ -1,9 +1,8 @@
 package builtin.rules.expressions
 
-import ExpressionNode
+import builtin.nodes.ExpressionNode
 import Parser
 import ParserReader
-import PostExpressionRule
 import PreExpressionRule
 import builtin.helpers.hasNewlineBefore
 import builtin.helpers.parseExpressionList

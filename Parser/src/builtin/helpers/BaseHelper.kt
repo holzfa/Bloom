@@ -1,6 +1,6 @@
 package builtin.helpers
 
-import ExpressionNode
+import builtin.nodes.ExpressionNode
 import Parser
 import ParserReader
 import builtin.nodes.ImplementationNode

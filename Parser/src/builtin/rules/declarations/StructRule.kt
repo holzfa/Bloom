@@ -1,11 +1,10 @@
 package builtin.rules.declarations
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import DeclarationRule
 import Parser
 import ParserReader
 import builtin.helpers.*
-import builtin.nodes.Identifier
 import builtin.nodes.declarations.StructDeclaration
 import builtin.tokentypes.KeywordTokenType
 import empty

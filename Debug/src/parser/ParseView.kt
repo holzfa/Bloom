@@ -1,14 +1,14 @@
 package io.holzfa.bloom.debug.parser
 
-import AstNode
-import DeclarationNode
-import ExpressionNode
+import builtin.nodes.AstNode
+import builtin.nodes.DeclarationNode
+import builtin.nodes.ExpressionNode
 import Message
 import Severity
-import StatementNode
+import builtin.nodes.StatementNode
 import TextPos
 import TextRange
-import TypeNode
+import builtin.nodes.TypeNode
 import Vec2
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString

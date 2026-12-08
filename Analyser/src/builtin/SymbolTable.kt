@@ -1,6 +1,6 @@
 package builtin
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import builtin.nodes.declarations.FunctionDeclaration
 
 data class SymbolTable(

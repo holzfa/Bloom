@@ -1,6 +1,6 @@
 package builtin.helpers
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import Parser
 import ParserReader
 import builtin.tokentypes.SymbolTokenType

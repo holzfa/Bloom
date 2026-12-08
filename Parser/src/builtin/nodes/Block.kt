@@ -1,10 +1,10 @@
 package builtin.nodes
 
-import AstNode
-import StatementNode
 import TextRange
+import entityTree.EntityId
 
 data class Block(
     val statements: List<StatementNode>,
-    override val pos: TextRange
+    override val pos: TextRange,
+    override val id: EntityId
 ): AstNode

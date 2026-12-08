@@ -1,25 +1,19 @@
 package builtin
 
-import DeclarationNode
+import AnalyzerModuleBase
+import builtin.nodes.DeclarationNode
 import MessageBag
-import MessageCollector
-import TextRange
 import builtin.nodes.ExtensionName
 import builtin.nodes.IdentifierPath
 import builtin.nodes.OperatorName
-import builtin.nodes.declarations.ClassDeclaration
-import builtin.nodes.declarations.EnumDeclaration
 import builtin.nodes.declarations.FunctionDeclaration
 import builtin.nodes.declarations.InstanceNode
 import builtin.nodes.declarations.ModuleDeclaration
-import builtin.nodes.declarations.ObjectDeclaration
 import builtin.nodes.declarations.PropertyDeclaration
-import builtin.nodes.declarations.StructDeclaration
-import builtin.nodes.declarations.TraitDeclaration
 import builtin.nodes.declarations.VariableDeclaration
 import kotlin.collections.forEach
 
-class SymbolTableBuilder(bag: MessageBag): MessageCollector<TextRange>(bag, "") {
+class SymbolTableBuilder(bag: MessageBag): AnalyzerModuleBase(bag) {
     fun build(declarations: List<DeclarationNode>): ModuleTable {
         val mMap = ModuleTable()
 

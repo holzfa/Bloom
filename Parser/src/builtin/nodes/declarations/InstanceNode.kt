@@ -1,6 +1,6 @@
 package builtin.nodes.declarations
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 
 interface InstanceNode: DeclarationNode {
     val declarations: List<DeclarationNode>?

@@ -1,9 +1,10 @@
 package builtin.nodes.declarations
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import TextRange
-import TypeNode
+import builtin.nodes.TypeNode
 import builtin.nodes.*
+import entityTree.EntityId
 
 data class FunctionDeclaration(
     val modifiers: Set<Modifier>,
@@ -12,7 +13,8 @@ data class FunctionDeclaration(
     val parameters: List<Parameter>?,
     val returnType: TypeNode?,
     val body: Block?,
-    override val pos: TextRange
+    override val pos: TextRange,
+    override val id: EntityId
 ): DeclarationNode {
     override fun toString(): String =
         "fun $name" + (if (!generics.isNullOrEmpty())

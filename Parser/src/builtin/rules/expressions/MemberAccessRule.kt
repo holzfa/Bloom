@@ -1,6 +1,6 @@
 package builtin.rules.expressions
 
-import ExpressionNode
+import builtin.nodes.ExpressionNode
 import ExpressionRule
 import Parser
 import ParserReader

@@ -1,8 +1,9 @@
 package builtin.nodes.declarations
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import TextRange
 import builtin.nodes.*
+import entityTree.EntityId
 
 data class TraitDeclaration(
     val modifiers: Set<Modifier>,
@@ -11,7 +12,8 @@ data class TraitDeclaration(
     val parameters: List<Parameter>?,
     val bases: List<ImplementationNode>?,
     override val declarations: List<DeclarationNode>?,
-    override val pos: TextRange
+    override val pos: TextRange,
+    override val id: EntityId
 ): InstanceNode {
     override fun toString(): String =
         "trait $name" + if (!generics.isNullOrEmpty())

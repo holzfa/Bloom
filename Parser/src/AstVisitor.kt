@@ -1,3 +1,4 @@
+import builtin.nodes.AstNode
 import kotlin.reflect.KClass
 
 /**

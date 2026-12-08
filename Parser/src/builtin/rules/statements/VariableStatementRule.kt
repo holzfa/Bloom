@@ -2,7 +2,7 @@ package builtin.rules.statements
 
 import Parser
 import ParserReader
-import StatementNode
+import builtin.nodes.StatementNode
 import StatementRule
 import builtin.helpers.parseIdentifier
 import builtin.helpers.parseType

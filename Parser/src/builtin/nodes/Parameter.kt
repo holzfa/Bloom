@@ -1,15 +1,15 @@
 package builtin.nodes
 
-import AstNode
 import TextRange
-import TypeNode
+import entityTree.EntityId
 
 data class Parameter(
     val modifiers: Set<Modifier>,
     val kind: VariableModifier?,
     val name: Identifier,
     val type: TypeNode,
-    override val pos: TextRange
+    override val pos: TextRange,
+    override val id: EntityId
 ): AstNode {
     override fun toString(): String {
         val result = StringBuilder()

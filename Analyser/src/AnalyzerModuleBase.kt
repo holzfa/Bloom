@@ -1,0 +1,1 @@
+abstract class AnalyzerModuleBase(bag: MessageBag): MessageCollector<TextRange>(bag, "")

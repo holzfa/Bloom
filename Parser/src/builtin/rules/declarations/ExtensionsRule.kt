@@ -1,8 +1,8 @@
 package builtin.rules.declarations
 
-import DeclarationNode
+import builtin.nodes.DeclarationNode
 import DeclarationRule
-import ErrorType
+import builtin.nodes.ErrorType
 import Parser
 import ParserReader
 import builtin.helpers.parseInstanceBody

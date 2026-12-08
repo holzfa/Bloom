@@ -1,12 +1,11 @@
 package builtin
 
-import AstNode
+import builtin.nodes.AstNode
 import AstVisitor
-import DeclarationNode
-import ErrorDeclaration
-import ErrorFile
-import FileNode
-import MessageBag
+import builtin.nodes.DeclarationNode
+import builtin.nodes.ErrorDeclaration
+import builtin.nodes.ErrorFile
+import builtin.nodes.FileNode
 import builtin.nodes.GenericNode
 import builtin.nodes.ImplementationNode
 import builtin.nodes.Modifier
@@ -17,8 +16,8 @@ import builtin.nodes.declarations.*
 object DebugAstPrinter: AstVisitor<String>() {
     init {
         register<FileNode> { it.declarations.joinToString("\n") { n -> visit(n) } }
-        register<ErrorFile> { line(it, "ErrorFile") }
-        register<ErrorDeclaration> { line(it, "ErrorDeclaration") }
+        register<ErrorFile> { line(it, "builtin.nodes.ErrorFile") }
+        register<ErrorDeclaration> { line(it, "builtin.nodes.ErrorDeclaration") }
 
         register<ImportDeclaration> { line(it, "$it") }
         register<ModuleDeclaration> { tree(line(it, "module ${it.path}"), it.declarations) }

@@ -1,13 +1,13 @@
 package io.holzfa.bloom.debug
 
-import AstNode
+import builtin.nodes.AstNode
 import AstVisitor
-import ErrorDeclaration
-import ErrorExpression
-import ErrorFile
-import ErrorStatement
-import ErrorType
-import FileNode
+import builtin.nodes.ErrorDeclaration
+import builtin.nodes.ErrorExpression
+import builtin.nodes.ErrorFile
+import builtin.nodes.ErrorStatement
+import builtin.nodes.ErrorType
+import builtin.nodes.FileNode
 import builtin.nodes.Block
 import builtin.nodes.GenericNode
 import builtin.nodes.ImplementationNode

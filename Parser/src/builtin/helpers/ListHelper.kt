@@ -1,7 +1,7 @@
 package builtin.helpers
 
-import ErrorType
-import ExpressionNode
+import builtin.nodes.ErrorType
+import builtin.nodes.ExpressionNode
 import Parser
 import ParserReader
 import TokenType

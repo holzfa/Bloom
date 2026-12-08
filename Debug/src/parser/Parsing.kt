@@ -1,6 +1,6 @@
 package io.holzfa.bloom.debug
 
-import FileNode
+import builtin.nodes.FileNode
 import Lexer
 import Message
 import MessageBag
