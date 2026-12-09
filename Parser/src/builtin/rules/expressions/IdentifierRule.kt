@@ -5,7 +5,7 @@ import Parser
 import ParserReader
 import PreExpressionRule
 import builtin.helpers.parseIdentifier
-import builtin.nodes.expressions.IdentifierExpression
+import builtin.nodes.expressions.IdentifierData
 import entityTree.EntityTreeBuilder
 
 class IdentifierRule(override val parser: Parser): PreExpressionRule {
@@ -14,6 +14,6 @@ class IdentifierRule(override val parser: Parser): PreExpressionRule {
 
         val identifier = parseIdentifier(reader) ?: return null
 
-        return IdentifierExpression(identifier, reader.range(start))
+        return IdentifierData(identifier, reader.range(start))
     }
 }

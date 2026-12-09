@@ -5,7 +5,7 @@ import Parser
 import ParserReader
 import PostExpressionRule
 import builtin.helpers.parseBinaryOperator
-import builtin.nodes.expressions.BinaryExpression
+import builtin.nodes.expressions.BinaryData
 import entityTree.EntityTreeBuilder
 
 class BinaryRule(override val parser: Parser): PostExpressionRule {
@@ -15,6 +15,6 @@ class BinaryRule(override val parser: Parser): PostExpressionRule {
         val op = parseBinaryOperator(reader) ?: return null
         val right = parser.requestExpression(reader)
 
-        return BinaryExpression(expression, op, right, reader.range(start))
+        return BinaryData(expression, op, right, reader.range(start))
     }
 }

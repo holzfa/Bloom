@@ -1,10 +1,5 @@
-import builtin.nodes.AstData
-import builtin.nodes.DeclarationView
-import builtin.nodes.ErrorFile
-import builtin.nodes.ExpressionView
+import builtin.nodes.ErrorFileData
 import builtin.nodes.FileData
-import builtin.nodes.FileView
-import builtin.nodes.StatementView
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityId
 import entityTree.EntityList
@@ -28,7 +23,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
         with(EntityTreeBuilder()) {
             return if (rules.isEmpty()) {
                 doError("No parser rules were registered.", fileRange)
-                build(add(ErrorFile(fileRange)))
+                build(add(ErrorFileData(fileRange)))
             } else {
                 val nodes = requestDeclarationsUntil(reader, this) { false }
                 build(add(FileData(nodes, fileRange)))

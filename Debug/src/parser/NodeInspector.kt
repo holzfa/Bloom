@@ -4,9 +4,7 @@ import builtin.nodes.AstView
 import AstVisitor
 import builtin.nodes.ErrorDeclaration
 import builtin.nodes.ErrorExpression
-import builtin.nodes.ErrorFile
 import builtin.nodes.ErrorStatement
-import builtin.nodes.ErrorType
 import builtin.nodes.FileView
 import builtin.nodes.InstanceConstraint
 import builtin.nodes.TypeConstraint

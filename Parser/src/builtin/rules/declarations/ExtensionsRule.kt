@@ -2,7 +2,7 @@ package builtin.rules.declarations
 
 import builtin.nodes.DeclarationView
 import DeclarationRule
-import builtin.nodes.ErrorType
+import builtin.nodes.ErrorTypeData
 import Parser
 import ParserReader
 import builtin.helpers.parseInstanceBody
@@ -16,7 +16,7 @@ class ExtensionsRule(override val parser: Parser): DeclarationRule {
         val start = reader.currentPos
         if (reader.hope(KeywordTokenType.Extensions) == null) return null
 
-        val type = parseType(reader, builder) ?: ErrorType(reader.range(start))
+        val type = parseType(reader, builder) ?: ErrorTypeData(reader.range(start))
         val body = parseInstanceBody(reader, parser)
 
         return ExtensionsData(type, body, reader.range(start))

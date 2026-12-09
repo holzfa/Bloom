@@ -4,7 +4,6 @@ import builtin.nodes.AstView
 import AstVisitor
 import builtin.nodes.DeclarationView
 import builtin.nodes.ErrorDeclaration
-import builtin.nodes.ErrorFile
 import builtin.nodes.FileView
 import builtin.nodes.GenericData
 import builtin.nodes.ImplementationData

@@ -6,7 +6,7 @@ import ParserReader
 import PreExpressionRule
 import builtin.helpers.hasNewlineBefore
 import builtin.helpers.parseExpressionList
-import builtin.nodes.expressions.ArrayLiteralExpression
+import builtin.nodes.expressions.ArrayLiteralData
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityTreeBuilder
 
@@ -17,6 +17,6 @@ class ArrayLiteralRule(override val parser: Parser): PreExpressionRule {
 
         val elements = parseExpressionList(SymbolTokenType.SquareOpen, SymbolTokenType.SquareClose, reader, parser) ?: return null
 
-        return ArrayLiteralExpression(elements, reader.range(start))
+        return ArrayLiteralData(elements, reader.range(start))
     }
 }

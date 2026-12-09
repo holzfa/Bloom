@@ -8,7 +8,7 @@ import builtin.helpers.parseBlock
 import builtin.helpers.parseMatchMember
 import builtin.nodes.BlockData
 import builtin.nodes.expressions.MatchExpression
-import builtin.nodes.expressions.MatchMember
+import builtin.nodes.MatchMember
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityTreeBuilder

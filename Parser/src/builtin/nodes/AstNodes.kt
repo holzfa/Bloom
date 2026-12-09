@@ -11,7 +11,7 @@ import kotlin.collections.listOf
 interface AstData: EntityData {
     val pos: TextRange
 }
-interface AstView<TData: AstData>: EntityView<TData> {
+abstract class AstView<TData: AstData>(id: EntityId, tree: EntityTree): EntityView<TData>(id, tree) {
     val pos get() = data.pos
 }
 
@@ -19,28 +19,23 @@ open class FileData(
     val declarationIds: EntityList,
     override val pos: TextRange
 ): AstData
-class FileView(override val id: EntityId, override val tree: EntityTree): AstView<FileData> {
-
-
-    override val data: FileData
-        get() = tree[id] as FileData
-
+class FileView(id: EntityId, tree: EntityTree): AstView<FileData>(id, tree) {
     val declarations: List<AstData> get() = data.declarationIds.map { tree[it] as AstData }
 }
 
 interface DeclarationData: AstData
-interface DeclarationView<TData: DeclarationData>: AstView<TData>
+abstract class DeclarationView<TData: DeclarationData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
 
 interface StatementData: AstData
-interface StatementView<TData: StatementData>: AstView<TData>
+abstract class StatementView<TData: StatementData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
 
 interface ExpressionData: AstData
-interface ExpressionView<TData: ExpressionData>: AstView<TData>
+abstract class ExpressionView<TData: ExpressionData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
 
 interface TypeData: AstData {
     val isNullable: Boolean
 }
-interface TypeView<TData: TypeData>: AstView<TData>
+abstract class TypeView<TData: TypeData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
 
-data class ErrorType(override val pos: TextRange, override val isNullable: Boolean = false): TypeData
-data class ErrorFile(override val pos: TextRange): FileData(listOf(), pos)
+data class ErrorTypeData(override val pos: TextRange, override val isNullable: Boolean = false): TypeData
+data class ErrorFileData(override val pos: TextRange): FileData(listOf(), pos)

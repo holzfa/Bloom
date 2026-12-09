@@ -9,7 +9,7 @@ import builtin.helpers.parseBlock
 import builtin.helpers.parseExpressionList
 import builtin.helpers.parseIdentifier
 import builtin.nodes.Identifier
-import builtin.nodes.expressions.CallExpression
+import builtin.nodes.expressions.CallData
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityTreeBuilder
 
@@ -29,7 +29,7 @@ class CallRule(override val parser: Parser): PostExpressionRule {
 
         // Only return if the function call uses either parameters/parentheses or a trailing block
         return if (params != null || body != null) {
-            CallExpression(expression, generics, params, body, reader.range(start))
+            CallData(expression, generics, params, body, reader.range(start))
         } else null
     }
 

@@ -1,6 +1,6 @@
 package builtin.helpers
 
-import builtin.nodes.ErrorType
+import builtin.nodes.ErrorTypeData
 import Parser
 import ParserReader
 import TokenType
@@ -66,7 +66,7 @@ fun parseParameter(reader: ParserReader, builder: EntityTreeBuilder): ParameterD
     reader.expect(SymbolTokenType.Colon)
 
     val typeStart = reader.currentPos
-    val type = parseType(reader, builder) ?: ErrorType(reader.range(typeStart))
+    val type = parseType(reader, builder) ?: ErrorTypeData(reader.range(typeStart))
 
     return ParameterData(modifiers, kind, name, type, reader.range(start))
 }

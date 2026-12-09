@@ -3,7 +3,6 @@ package builtin.helpers
 import ParserReader
 import builtin.nodes.Identifier
 import builtin.nodes.IdentifierPath
-import builtin.nodes.expressions.IdentifierExpression
 import builtin.tokentypes.SymbolTokenType
 import builtin.tokentypes.VuraTokenType
 

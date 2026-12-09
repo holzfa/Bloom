@@ -5,7 +5,7 @@ import Parser
 import ParserReader
 import PreExpressionRule
 import builtin.helpers.parseBlock
-import builtin.nodes.expressions.IfExpression
+import builtin.nodes.expressions.IfData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityTreeBuilder
@@ -25,6 +25,6 @@ class IfRule(override val parser: Parser): PreExpressionRule {
             parseBlock(reader, parser, builder)
         } else null
 
-        return IfExpression(condition, thenBranch, elseBranch, reader.range(start))
+        return IfData(condition, thenBranch, elseBranch, reader.range(start))
     }
 }

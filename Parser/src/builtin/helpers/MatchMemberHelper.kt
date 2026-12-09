@@ -2,7 +2,7 @@ package builtin.helpers
 
 import Parser
 import ParserReader
-import builtin.nodes.expressions.MatchMember
+import builtin.nodes.MatchMember
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityTreeBuilder
 
