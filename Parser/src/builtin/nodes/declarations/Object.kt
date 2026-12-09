@@ -2,12 +2,13 @@ package builtin.nodes.declarations
 
 import TextRange
 import builtin.nodes.GenericData
-import builtin.nodes.ImplementationData
+import builtin.nodes.ImplementationView
 import builtin.nodes.Modifier
 import builtin.nodes.ParameterData
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
+import entityTree.view
 
 data class ObjectData(
     val modifiers: Set<Modifier>,
@@ -15,9 +16,11 @@ data class ObjectData(
     val bases: EntityList?,
     override val declarations: EntityList?,
     override val pos: TextRange
-): InstanceData
-class ObjectView(override val id: EntityId, override val tree: EntityTree): InstanceView<ObjectData> {
+): InstanceData {
+    override fun view(id: EntityId, tree: EntityTree) = ObjectView(id, tree)
+}
+class ObjectView(id: EntityId, tree: EntityTree): InstanceView<ObjectData>(id, tree) {
     val modifiers get() = data.modifiers
     val name get() = data.name
-    val bases get() = data.bases?.map { tree[it] as ImplementationData }
+    val bases get() = data.bases?.map { tree.view<ImplementationView>(it) }
 }

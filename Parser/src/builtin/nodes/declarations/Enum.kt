@@ -2,12 +2,13 @@ package builtin.nodes.declarations
 
 import builtin.nodes.DeclarationView
 import TextRange
-import builtin.nodes.ImplementationData
+import builtin.nodes.ImplementationView
 import builtin.nodes.Modifier
-import builtin.nodes.ParameterData
+import builtin.nodes.ParameterView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
+import entityTree.view
 import kotlin.let
 
 data class EnumData(
@@ -18,11 +19,13 @@ data class EnumData(
     val members: EntityList?,
     override val declarations: EntityList?,
     override val pos: TextRange
-): InstanceData
-class EnumView(override val id: EntityId, override val tree: EntityTree): InstanceView<EnumData> {
+): InstanceData {
+    override fun view(id: EntityId, tree: EntityTree) = EnumView(id, tree)
+}
+class EnumView(id: EntityId, tree: EntityTree): InstanceView<EnumData>(id, tree) {
     val modifiers get() = data.modifiers
     val name get() = data.name
-    val parameters get() = data.parameters?.map { tree[it] as ParameterData }
-    val base get() = data.base?.let { tree[it] as ImplementationData }
-    val members get() = data.members?.map { tree[id] as EnumMemberData }
+    val parameters get() = data.parameters?.map { tree.view<ParameterView>(it) }
+    val base get() = data.base?.let { tree.view<ImplementationView>(it) }
+    val members get() = data.members?.map { tree.view<EnumMemberView>(it) }
 }

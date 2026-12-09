@@ -6,6 +6,7 @@ import builtin.nodes.*
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
+import entityTree.view
 
 data class TraitData(
     val modifiers: Set<Modifier>,
@@ -15,11 +16,13 @@ data class TraitData(
     val bases: EntityList?,
     override val declarations: EntityList?,
     override val pos: TextRange
-): InstanceData
-class TraitView(override val id: EntityId, override val tree: EntityTree): InstanceView<TraitData> {
+): InstanceData {
+    override fun view(id: EntityId, tree: EntityTree) = TraitView(id, tree)
+}
+class TraitView(id: EntityId, tree: EntityTree): InstanceView<TraitData>(id, tree) {
     val modifiers get() = data.modifiers
     val name get() = data.name
-    val generics get() = data.generics?.map { tree[it] as GenericData }
-    val parameters get() = data.parameters?.map { tree[it] as ParameterData }
-    val bases get() = data.bases?.map { tree[it] as ImplementationData }
+    val generics get() = data.generics?.map { tree.view<GenericView>(it) }
+    val parameters get() = data.parameters?.map { tree.view<ParameterView>(it) }
+    val bases get() = data.bases?.map { tree.view<ImplementationView>(it) }
 }

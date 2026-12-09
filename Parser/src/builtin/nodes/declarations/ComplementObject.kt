@@ -6,11 +6,12 @@ import builtin.nodes.DeclarationView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
+import entityTree.view
 
 data class ComplementObjectData(
-    val declarations: EntityList?,
+    override val declarations: EntityList?,
     override val pos: TextRange
-): DeclarationData
-class ComplementObjectView(override val id: EntityId, override val tree: EntityTree): DeclarationView<ComplementObjectData> {
-    val declarations get() = data.declarations?.map { tree[it] as DeclarationData }
+): InstanceData {
+    override fun view(id: EntityId, tree: EntityTree) = ComplementObjectView(id, tree)
 }
+class ComplementObjectView(id: EntityId, tree: EntityTree): InstanceView<ComplementObjectData>(id, tree)
