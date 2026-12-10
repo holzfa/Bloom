@@ -6,15 +6,18 @@ import builtin.nodes.ExpressionData
 import builtin.nodes.ExpressionView
 import entityTree.EntityId
 import entityTree.EntityTree
+import entityTree.view
 
 data class BinaryData(
     val left: EntityId,
     val operator: BinaryOperator,
     val right: EntityId?,
     override val pos: TextRange
-): ExpressionData
-class BinaryView(override val id: EntityId, override val tree: EntityTree): ExpressionView<BinaryData> {
+): ExpressionData {
+    override fun view(id: EntityId, tree: EntityTree) = BinaryView(id, tree)
+}
+class BinaryView(id: EntityId, tree: EntityTree): ExpressionView<BinaryData>(id, tree) {
     val operator get() = data.operator
-    val left get() = data.left.let { tree[it] as ExpressionData }
-    val right get() = data.right?.let { tree[it] as ExpressionData }
+    val left get() = tree.view<ExpressionView<*>>(data.left)
+    val right get() = data.right?.let { tree.view<ExpressionView<*>>(it) }
 }

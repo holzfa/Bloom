@@ -6,6 +6,7 @@ import ParserReader
 import TokenType
 import builtin.nodes.ParameterData
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTreeBuilder
 
@@ -51,13 +52,13 @@ fun parseExpressionList(startType: TokenType, endType: TokenType, reader: Parser
     }
 }
 
-fun parseParameterList(reader: ParserReader, builder: EntityTreeBuilder): List<ParameterData>? {
+fun parseParameterList(reader: ParserReader, builder: EntityTreeBuilder): List<EntityId>? {
     return parseContainedList(SymbolTokenType.ParenthesisOpen, SymbolTokenType.ParenthesisClose, reader) {
         parseParameter(reader, builder)
     }
 }
 
-fun parseParameter(reader: ParserReader, builder: EntityTreeBuilder): ParameterData? {
+fun parseParameter(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
     val start = reader.currentPos
 
     val modifiers = parseModifiers(reader)
@@ -66,7 +67,7 @@ fun parseParameter(reader: ParserReader, builder: EntityTreeBuilder): ParameterD
     reader.expect(SymbolTokenType.Colon)
 
     val typeStart = reader.currentPos
-    val type = parseType(reader, builder) ?: ErrorTypeData(reader.range(typeStart))
+    val type = parseType(reader, builder) ?: builder.add(ErrorTypeData(reader.range(typeStart)))
 
-    return ParameterData(modifiers, kind, name, type, reader.range(start))
+    return builder.add(ParameterData(modifiers, kind, name, type, reader.range(start)))
 }

@@ -11,18 +11,19 @@ import builtin.helpers.parseVariableMod
 import builtin.nodes.Identifier
 import builtin.nodes.declarations.VariableData
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class VariableDeclarationRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         val kind = parseVariableMod(reader) ?: return null
 
         val name = parseIdentifier(reader) ?: Identifier.empty
         val type = if (reader.hope(SymbolTokenType.Colon) != null) parseType(reader, builder) else null
-        val init = if (reader.hope(SymbolTokenType.Assign) != null) parser.requestExpression(reader) else null
+        val init = if (reader.hope(SymbolTokenType.Assign) != null) parser.requestExpression(reader, builder) else null
 
-        return VariableData(mods, kind, name, type, init, reader.range(start))
+        return builder.add(VariableData(mods, kind, name, type, init, reader.range(start)))
     }
 }

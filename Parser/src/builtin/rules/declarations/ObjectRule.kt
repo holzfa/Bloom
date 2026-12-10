@@ -11,18 +11,19 @@ import builtin.helpers.parseString
 import builtin.nodes.declarations.ObjectData
 import builtin.tokentypes.KeywordTokenType
 import empty
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class ObjectRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         if (reader.hope(KeywordTokenType.Object) == null) return null
 
         val name = parseString(reader) ?: String.empty
         val bases = parseBases(reader, parser, builder)
-        val body = parseInstanceBody(reader, parser)
+        val body = parseInstanceBody(reader, parser, builder)
 
-        return ObjectData(mods, name, bases, body, reader.range(start))
+        return builder.add(ObjectData(mods, name, bases, body, reader.range(start)))
     }
 }

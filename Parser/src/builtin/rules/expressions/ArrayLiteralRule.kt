@@ -8,15 +8,16 @@ import builtin.helpers.hasNewlineBefore
 import builtin.helpers.parseExpressionList
 import builtin.nodes.expressions.ArrayLiteralData
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class ArrayLiteralRule(override val parser: Parser): PreExpressionRule {
-    override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): ExpressionView? {
+    override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         if (reader.hasNewlineBefore()) return null
 
-        val elements = parseExpressionList(SymbolTokenType.SquareOpen, SymbolTokenType.SquareClose, reader, parser) ?: return null
+        val elements = parseExpressionList(SymbolTokenType.SquareOpen, SymbolTokenType.SquareClose, reader, parser, builder) ?: return null
 
-        return ArrayLiteralData(elements, reader.range(start))
+        return builder.add(ArrayLiteralData(elements, reader.range(start)))
     }
 }

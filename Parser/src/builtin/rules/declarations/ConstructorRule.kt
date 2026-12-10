@@ -9,10 +9,11 @@ import builtin.helpers.parseModifiers
 import builtin.helpers.parseParameterList
 import builtin.nodes.declarations.ConstructorData
 import builtin.tokentypes.KeywordTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class ConstructorRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
 
@@ -21,6 +22,6 @@ class ConstructorRule(override val parser: Parser): DeclarationRule {
 
         val body = parseBlock(reader, parser, builder)
 
-        return ConstructorData(mods, parameters, body, reader.range(start))
+        return builder.add(ConstructorData(mods, parameters, body, reader.range(start)))
     }
 }

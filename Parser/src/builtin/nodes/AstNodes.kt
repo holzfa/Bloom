@@ -6,6 +6,7 @@ import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
 import entityTree.EntityView
+import entityTree.view
 import kotlin.collections.listOf
 
 interface AstData: EntityData {
@@ -18,9 +19,11 @@ abstract class AstView<TData: AstData>(id: EntityId, tree: EntityTree): EntityVi
 open class FileData(
     val declarationIds: EntityList,
     override val pos: TextRange
-): AstData
+): AstData {
+    override fun view(id: EntityId, tree: EntityTree) = FileView(id, tree)
+}
 class FileView(id: EntityId, tree: EntityTree): AstView<FileData>(id, tree) {
-    val declarations: List<AstData> get() = data.declarationIds.map { tree[it] as AstData }
+    val declarations get() = data.declarationIds.map { tree.view<AstView<*>>(it) }
 }
 
 interface DeclarationData: AstData
@@ -37,5 +40,8 @@ interface TypeData: AstData {
 }
 abstract class TypeView<TData: TypeData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
 
-data class ErrorTypeData(override val pos: TextRange, override val isNullable: Boolean = false): TypeData
+data class ErrorTypeData(override val pos: TextRange, override val isNullable: Boolean = false): TypeData {
+    override fun view(id: EntityId, tree: EntityTree) = ErrorTypeView(id, tree)
+}
+class ErrorTypeView(id: EntityId, tree: EntityTree): TypeView<ErrorTypeData>(id, tree)
 data class ErrorFileData(override val pos: TextRange): FileData(listOf(), pos)

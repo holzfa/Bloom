@@ -8,10 +8,11 @@ import builtin.helpers.*
 import builtin.nodes.declarations.FunctionData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class FunctionRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         reader.hope(KeywordTokenType.Function) ?: return null
@@ -24,6 +25,6 @@ class FunctionRule(override val parser: Parser): DeclarationRule {
 
         val body = parseBlock(reader, parser, builder)
 
-        return FunctionData(mods, name, generics, parameters, returnType, body, reader.range(start))
+        return builder.add(FunctionData(mods, name, generics, parameters, returnType, body, reader.range(start)))
     }
 }

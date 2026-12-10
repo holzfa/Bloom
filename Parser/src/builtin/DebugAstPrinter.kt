@@ -1,9 +1,9 @@
+/*
 package builtin
 
 import builtin.nodes.AstView
 import AstVisitor
 import builtin.nodes.DeclarationView
-import builtin.nodes.ErrorDeclaration
 import builtin.nodes.FileView
 import builtin.nodes.GenericData
 import builtin.nodes.ImplementationData
@@ -11,7 +11,9 @@ import builtin.nodes.Modifier
 import builtin.nodes.ParameterData
 import builtin.nodes.declarations.*
 
-/** Quick debug dump: one line per declaration, nested declarations indented, everything else inlined */
+*/
+/** Quick debug dump: one line per declaration, nested declarations indented, everything else inlined *//*
+
 object DebugAstPrinter: AstVisitor<String>() {
     init {
         register<FileView> { it.declarations.joinToString("\n") { n -> visit(n) } }
@@ -111,4 +113,4 @@ object DebugAstPrinter: AstVisitor<String>() {
 
     private fun blockNote(statements: Int?): String =
         if (statements == null) " (no body)" else " {$statements}"
-}
+}*/

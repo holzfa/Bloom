@@ -5,17 +5,18 @@ import ParserReader
 import builtin.nodes.StatementView
 import StatementRule
 import builtin.helpers.parseAssignmentMod
-import builtin.nodes.statements.AssignmentStatement
+import builtin.nodes.statements.AssignmentData
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class AssignmentRule(override val parser: Parser): StatementRule {
-    override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): StatementView? {
+    override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
 
-        val operand = parser.requestExpression(reader) ?: return null
+        val operand = parser.requestExpression(reader, builder) ?: return null
         val mod = parseAssignmentMod(reader) ?: return null
-        val value = parser.requestExpression(reader)
+        val value = parser.requestExpression(reader, builder)
 
-        return AssignmentStatement(operand, mod, value, reader.range(start))
+        return builder.add(AssignmentData(operand, mod, value, reader.range(start)))
     }
 }

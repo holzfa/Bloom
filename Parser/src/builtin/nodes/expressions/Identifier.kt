@@ -10,7 +10,9 @@ import entityTree.EntityTree
 data class IdentifierData(
     val identifier: Identifier,
     override val pos: TextRange
-): ExpressionData
-class IdentifierView(override val id: EntityId, override val tree: EntityTree): ExpressionView<IdentifierData> {
+): ExpressionData {
+    override fun view(id: EntityId, tree: EntityTree) = IdentifierView(id, tree)
+}
+class IdentifierView(id: EntityId, tree: EntityTree): ExpressionView<IdentifierData>(id, tree) {
     val identifier get() = data.identifier
 }

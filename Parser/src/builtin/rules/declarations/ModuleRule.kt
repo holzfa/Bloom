@@ -8,10 +8,11 @@ import builtin.helpers.parsePath
 import builtin.nodes.declarations.ModuleData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 internal class ModuleRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): ModuleData? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val startType = reader.peek().type
         if (startType != KeywordTokenType.Module) return null
 
@@ -20,17 +21,17 @@ internal class ModuleRule(override val parser: Parser): DeclarationRule {
 
         val path = parsePath(reader) ?: return null
 
-        val declarations = mutableListOf<DeclarationView>()
+        val declarations = mutableListOf<EntityId>()
         if (!reader.isNext(SymbolTokenType.BraceOpen)) {
             // Single module
             reader.expectTerminator()
-            declarations.addAll(parser.requestDeclarationsUntil(reader) { false })
+            declarations.addAll(parser.requestDeclarationsUntil(reader, builder) { false })
         } else {
             // Scoped module
             reader.expect(SymbolTokenType.BraceOpen)
-            declarations.addAll(parser.requestDeclarationsUntil(reader) { !reader.isNext(SymbolTokenType.BraceClose) })
+            declarations.addAll(parser.requestDeclarationsUntil(reader, builder) { !reader.isNext(SymbolTokenType.BraceClose) })
             reader.expect(SymbolTokenType.BraceClose)
         }
-        return ModuleData(path, declarations, reader.range(start))
+        return builder.add(ModuleData(path, declarations, reader.range(start)))
     }
 }

@@ -7,8 +7,8 @@ data class SymbolTable(
     val instances: MutableList<InstanceSymbol> = mutableListOf(),
     val functions: MutableList<FunctionData> = mutableListOf(),
     val operators: MutableList<FunctionData> = mutableListOf(),
-    val values: MutableList<DeclarationView> = mutableListOf(),
-    val extensions: MutableList<DeclarationView> = mutableListOf()
+    val values: MutableList<DeclarationView<*>> = mutableListOf(),
+    val extensions: MutableList<DeclarationView<*>> = mutableListOf()
 ) {
     operator fun plusAssign(other: SymbolTable) {
         instances.addAll(other.instances)

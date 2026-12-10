@@ -7,9 +7,10 @@ import builtin.nodes.OperatorNameData
 import builtin.nodes.ScalarNameData
 import builtin.tokentypes.SymbolTokenType
 import builtin.tokentypes.VuraTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
-fun parseDeclarationName(reader: ParserReader, builder: EntityTreeBuilder, allowExtension: Boolean = true): ComplexNameData? {
+fun parseDeclarationName(reader: ParserReader, builder: EntityTreeBuilder, allowExtension: Boolean = true): EntityId? {
     val start = reader.currentPos
 
     if (allowExtension) {
@@ -19,7 +20,7 @@ fun parseDeclarationName(reader: ParserReader, builder: EntityTreeBuilder, allow
             // Extension
             reader.commit()
             val extension = parseDeclarationName(reader, builder, false)
-            return ExtensionNameData(type, extension, reader.range(start))
+            return builder.add(ExtensionNameData(type, extension, reader.range(start)))
         }
         reader.rollBack()
     }
@@ -27,10 +28,10 @@ fun parseDeclarationName(reader: ParserReader, builder: EntityTreeBuilder, allow
     if (reader.peek().type is SymbolTokenType) {
         // Operator
         val op = parseBinaryOperator(reader) ?: return null
-        return OperatorNameData(op, reader.range(start))
+        return builder.add(OperatorNameData(op, reader.range(start)))
     }
 
     // Scalar
     val name = reader.hope(VuraTokenType.Identifier)?.value ?: return null
-    return ScalarNameData(name, reader.range(start))
+    return builder.add(ScalarNameData(name, reader.range(start)))
 }

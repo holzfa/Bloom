@@ -5,19 +5,20 @@ import ExpressionRule
 import Parser
 import ParserReader
 import PostExpressionRule
-import builtin.nodes.expressions.MemberAccessExpression
+import builtin.nodes.expressions.MemberAccessData
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 import kotlin.reflect.KClass
 
 class MemberAccessRule(override val parser: Parser): PostExpressionRule {
-    override fun tryExpression(reader: ParserReader, expression: ExpressionView, builder: EntityTreeBuilder): ExpressionView? {
+    override fun tryExpression(reader: ParserReader, expression: EntityId, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
 
         if (reader.hope(SymbolTokenType.Dot) == null) return null
-        val child = parser.requestExpression(reader, allowedChildren)
+        val child = parser.requestExpression(reader, builder, allowed =  allowedChildren)
 
-        return MemberAccessExpression(expression, child, reader.range(start))
+        return builder.add(MemberAccessData(expression, child, reader.range(start)))
     }
 
     companion object {

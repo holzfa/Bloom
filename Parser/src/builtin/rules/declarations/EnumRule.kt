@@ -9,10 +9,11 @@ import builtin.nodes.declarations.EnumData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
 import empty
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class EnumRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         if (reader.hope(KeywordTokenType.Enum) == null) return null
@@ -26,8 +27,8 @@ class EnumRule(override val parser: Parser): DeclarationRule {
         val members = parseContainedList(SymbolTokenType.SquareOpen, SymbolTokenType.SquareClose, reader) {
             parseEnumMember(reader, parser, builder)
         }
-        val declarations = parseInstanceBody(reader, parser)
+        val declarations = parseInstanceBody(reader, parser, builder)
 
-        return EnumData(mods, name, parameters, base, members, declarations, reader.range(start))
+        return builder.add(EnumData(mods, name, parameters, base, members, declarations, reader.range(start)))
     }
 }

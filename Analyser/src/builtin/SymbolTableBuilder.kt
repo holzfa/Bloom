@@ -1,3 +1,4 @@
+/*
 package builtin
 
 import AnalyzerModuleBase
@@ -59,4 +60,4 @@ class SymbolTableBuilder(bag: MessageBag): AnalyzerModuleBase(bag) {
 
         return table
     }
-}
+}*/

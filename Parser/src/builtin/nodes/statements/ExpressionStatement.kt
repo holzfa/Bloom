@@ -1,10 +1,19 @@
 package builtin.nodes.statements
 
 import builtin.nodes.ExpressionView
+import builtin.nodes.StatementData
 import builtin.nodes.StatementView
 import TextRange
+import entityTree.EntityId
+import entityTree.EntityTree
+import entityTree.view
 
-data class ExpressionStatement(
-    val expr: ExpressionView,
+data class ExpressionStatementData(
+    val expr: EntityId,
     override val pos: TextRange
-): StatementView
+): StatementData {
+    override fun view(id: EntityId, tree: EntityTree) = ExpressionStatementView(id, tree)
+}
+class ExpressionStatementView(id: EntityId, tree: EntityTree): StatementView<ExpressionStatementData>(id, tree) {
+    val expr get() = tree.view<ExpressionView<*>>(data.expr)
+}

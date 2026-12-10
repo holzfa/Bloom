@@ -1,10 +1,13 @@
+/*
 import builtin.nodes.AstView
 import kotlin.reflect.KClass
 
+*/
 /**
  * This will only match the exact class and no super classes
  * @param TReturn The type that is returned by the visit.
- */
+ *//*
+
 abstract class AstVisitor<TReturn>(bag: MessageBag = MessageBag.bin): MessageCollector<TextRange>(bag, "") {
     @PublishedApi internal val handlers: MutableMap<KClass<out AstView>, (node: AstView) -> TReturn> = mutableMapOf()
 
@@ -18,4 +21,4 @@ abstract class AstVisitor<TReturn>(bag: MessageBag = MessageBag.bin): MessageCol
     }
 
     abstract fun handleDefault(node: AstView): TReturn
-}
+}*/

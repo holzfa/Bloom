@@ -8,10 +8,11 @@ import builtin.helpers.*
 import builtin.nodes.declarations.TraitData
 import builtin.tokentypes.KeywordTokenType
 import empty
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class TraitRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         if (reader.hope(KeywordTokenType.Trait) == null) return null
@@ -20,8 +21,8 @@ class TraitRule(override val parser: Parser): DeclarationRule {
         val generics = parseGenericDeclaration(reader, builder)
         val parameters = parseParameterList(reader, builder)
         val bases = parseBases(reader, parser, builder)
-        val body = parseInstanceBody(reader, parser)
+        val body = parseInstanceBody(reader, parser, builder)
 
-        return TraitData(mods, name, generics, parameters, bases, body, reader.range(start))
+        return builder.add(TraitData(mods, name, generics, parameters, bases, body, reader.range(start)))
     }
 }

@@ -2,9 +2,9 @@ package builtin.helpers
 
 import ParserReader
 import builtin.nodes.TypeView
-import builtin.nodes.types.GenericType
-import builtin.nodes.types.LambdaType
-import builtin.nodes.types.ScalarType
+import builtin.nodes.types.GenericTypeData
+import builtin.nodes.types.LambdaTypeData
+import builtin.nodes.types.ScalarTypeData
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityId
 import entityTree.EntityTreeBuilder
@@ -26,11 +26,11 @@ private fun parseScalarOrGeneric(reader: ParserReader, builder: EntityTreeBuilde
         } ?: return null
 
         val isNullable = reader.hope(SymbolTokenType.Nullable) != null
-        return builder.add(GenericType(name, generics, isNullable, reader.range(start)))
+        return builder.add(GenericTypeData(name, generics, isNullable, reader.range(start)))
     }
 
     val isNullable = reader.hope(SymbolTokenType.Nullable) != null
-    return builder.add(ScalarType(name, isNullable, reader.range(start)))
+    return builder.add(ScalarTypeData(name, isNullable, reader.range(start)))
 }
 
 private fun parseLambda(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
@@ -47,5 +47,5 @@ private fun parseLambda(reader: ParserReader, builder: EntityTreeBuilder): Entit
     val isNullable = reader.hope(SymbolTokenType.Nullable) != null
 
     val returnType = parseType(reader, builder) ?: return null
-    return builder.add(LambdaType(params, returnType, isNullable, reader.range(start)))
+    return builder.add(LambdaTypeData(params, returnType, isNullable, reader.range(start)))
 }

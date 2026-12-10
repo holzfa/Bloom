@@ -8,15 +8,16 @@ import builtin.helpers.parseBlock
 import builtin.nodes.expressions.IfData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class IfRule(override val parser: Parser): PreExpressionRule {
-    override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): ExpressionView? {
+    override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
 
         reader.hope(KeywordTokenType.If) ?: return null
         reader.hope(SymbolTokenType.ParenthesisOpen) ?: return null
-        val condition = parser.requestExpression(reader)
+        val condition = parser.requestExpression(reader, builder)
         reader.expect(SymbolTokenType.ParenthesisClose)
 
         val thenBranch = parseBlock(reader, parser, builder)
@@ -25,6 +26,6 @@ class IfRule(override val parser: Parser): PreExpressionRule {
             parseBlock(reader, parser, builder)
         } else null
 
-        return IfData(condition, thenBranch, elseBranch, reader.range(start))
+        return builder.add(IfData(condition, thenBranch, elseBranch, reader.range(start)))
     }
 }

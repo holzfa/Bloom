@@ -3,6 +3,7 @@ package builtin.nodes
 import TextRange
 import entityTree.EntityId
 import entityTree.EntityTree
+import entityTree.view
 
 data class ParameterData(
     val modifiers: Set<Modifier>,
@@ -10,10 +11,12 @@ data class ParameterData(
     val name: Identifier,
     val type: EntityId,
     override val pos: TextRange
-): AstData
-class ParameterView(override val id: EntityId, override val tree: EntityTree): AstView<ParameterData> {
+): AstData {
+    override fun view(id: EntityId, tree: EntityTree) = ParameterView(id, tree)
+}
+class ParameterView(id: EntityId, tree: EntityTree): AstView<ParameterData>(id, tree) {
     val modifiers get() = data.modifiers
     val name get() = data.name
     val kind get() = data.kind
-    val type get() = tree[data.type] as? TypeData
+    val type get() = tree.view<TypeView<*>>(data.type)
 }

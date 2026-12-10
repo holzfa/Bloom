@@ -6,12 +6,14 @@ import ParserReader
 import builtin.helpers.parseIdentifier
 import builtin.helpers.parseList
 import builtin.helpers.parsePath
+import builtin.helpers.parseString
 import builtin.nodes.declarations.ImportData
 import builtin.tokentypes.KeywordTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 internal class ImportRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): ImportData? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val startType = reader.peek().type
         if (startType != KeywordTokenType.Import && startType != KeywordTokenType.From) return null
 
@@ -23,7 +25,7 @@ internal class ImportRule(override val parser: Parser): DeclarationRule {
             reader.expectTerminator()
 
             return if (path != null) {
-                ImportData(path, null, reader.range(start))
+                builder.add(ImportData(path, null, reader.range(start)))
             } else {
                 null
             }
@@ -31,9 +33,9 @@ internal class ImportRule(override val parser: Parser): DeclarationRule {
             val path = parsePath(reader) ?: return null
 
             reader.expect(KeywordTokenType.Import) ?: return null
-            val selection = parseList(reader) { parseIdentifier(reader) }
+            val selection = parseList(reader) { parseString(reader) }
 
-            return ImportData(path, selection, reader.range(start))
+            return builder.add(ImportData(path, selection, reader.range(start)))
         }
     }
 }

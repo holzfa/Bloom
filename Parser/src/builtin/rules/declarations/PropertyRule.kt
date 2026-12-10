@@ -13,10 +13,11 @@ import builtin.nodes.PropertyAccessorData
 import builtin.nodes.declarations.PropertyData
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.SymbolTokenType
+import entityTree.EntityId
 import entityTree.EntityTreeBuilder
 
 class PropertyRule(override val parser: Parser): DeclarationRule {
-    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): DeclarationView? {
+    override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
         val start = reader.currentPos
         val mods = parseModifiers(reader)
         reader.hope(KeywordTokenType.Property) ?: return null
@@ -25,20 +26,20 @@ class PropertyRule(override val parser: Parser): DeclarationRule {
         val type = if (reader.hope(SymbolTokenType.Colon) != null) parseType(reader, builder) else null
 
         val accessors = parseAccessors(reader, builder)
-        val init = if (reader.hope(SymbolTokenType.Assign) != null) parser.requestExpression(reader) else null
+        val init = if (reader.hope(SymbolTokenType.Assign) != null) parser.requestExpression(reader, builder) else null
 
-        return PropertyData(mods, name, type, accessors.first, accessors.second, init, reader.range(start))
+        return builder.add(PropertyData(mods, name, type, accessors.first, accessors.second, init, reader.range(start)))
     }
 
-    private fun parseAccessors(reader: ParserReader, builder: EntityTreeBuilder): Pair<PropertyAccessorData?, PropertyAccessorData?> {
+    private fun parseAccessors(reader: ParserReader, builder: EntityTreeBuilder): Pair<EntityId?, EntityId?> {
         if (reader.hope(SymbolTokenType.BraceOpen) != null) {
-            val getAccessor: (TokenType) -> PropertyAccessorData? = {
+            val getAccessor: (TokenType) -> EntityId? = {
                 val accessorStart = reader.currentPos
 
                 if (reader.hope(it) != null) {
                     val body = parseBlock(reader, parser, builder)
 
-                    PropertyAccessorData(body, reader.range(accessorStart))
+                    builder.add(PropertyAccessorData(body, reader.range(accessorStart)))
                 } else null
             }
 
