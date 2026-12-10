@@ -1,9 +1,17 @@
 package builtin.nodes
 
 import TextRange
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
 import entityTree.EntityId
 import entityTree.EntityTree
-import entityTree.view
+
 
 data class MatchMemberData(
     val pattern: EntityId?,

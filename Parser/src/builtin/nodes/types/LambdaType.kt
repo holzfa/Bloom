@@ -1,12 +1,20 @@
 package builtin.nodes.types
 
 import TextRange
-import builtin.nodes.TypeData
-import builtin.nodes.TypeView
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
+import TypeData
+import TypeView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
-import entityTree.view
+
 
 data class LambdaTypeData(
     val parameters: EntityList,

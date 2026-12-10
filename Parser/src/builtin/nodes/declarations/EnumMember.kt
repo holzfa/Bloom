@@ -1,14 +1,18 @@
 package builtin.nodes.declarations
 
-import builtin.nodes.AstView
 import TextRange
-import builtin.nodes.AstData
-import builtin.nodes.ExpressionView
-import builtin.nodes.Identifier
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
-import entityTree.view
+
 
 data class EnumMemberData(
     val name: String,

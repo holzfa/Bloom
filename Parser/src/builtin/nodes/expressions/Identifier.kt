@@ -1,8 +1,14 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionView
 import TextRange
-import builtin.nodes.ExpressionData
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
 import builtin.nodes.Identifier
 import entityTree.EntityId
 import entityTree.EntityTree

@@ -2,7 +2,6 @@ package builtin.rules.statements
 
 import Parser
 import ParserReader
-import builtin.nodes.StatementView
 import StatementRule
 import builtin.nodes.statements.ReturnData
 import builtin.tokentypes.KeywordTokenType

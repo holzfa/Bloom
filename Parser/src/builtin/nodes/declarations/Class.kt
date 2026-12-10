@@ -1,13 +1,21 @@
 package builtin.nodes.declarations
 
 import TextRange
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
 import builtin.nodes.*
 import entityTree.EntityData
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
 import entityTree.EntityView
-import entityTree.view
+
 
 data class ClassData(
     val modifiers: Set<Modifier>,

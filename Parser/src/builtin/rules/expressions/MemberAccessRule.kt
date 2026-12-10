@@ -1,6 +1,5 @@
 package builtin.rules.expressions
 
-import builtin.nodes.ExpressionView
 import ExpressionRule
 import Parser
 import ParserReader
