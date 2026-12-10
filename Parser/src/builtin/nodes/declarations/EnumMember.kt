@@ -11,7 +11,7 @@ import entityTree.EntityTree
 import entityTree.view
 
 data class EnumMemberData(
-    val name: Identifier,
+    val name: String,
     val values: EntityList?,
     val initializer: EntityId?,
     override val pos: TextRange

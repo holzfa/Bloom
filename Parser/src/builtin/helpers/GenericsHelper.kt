@@ -1,7 +1,6 @@
 package builtin.helpers
 
 import ParserReader
-import builtin.nodes.Constraint
 import builtin.nodes.GenericData
 import builtin.nodes.InstanceConstraint
 import builtin.nodes.TypeConstraint
@@ -30,7 +29,7 @@ fun parseGenericDeclaration(reader: ParserReader, builder: EntityTreeBuilder): E
     val nodes = mutableListOf<EntityId>()
     while (!reader.isAtEnd && reader.hope(SymbolTokenType.GreaterThan) == null) {
         val pos = reader.currentPos
-        val name = parseIdentifier(reader) ?: break
+        val name = parseString(reader) ?: break
         val constraints = mutableListOf<EntityId>()
 
         if (reader.hope(SymbolTokenType.ParenthesisOpen) == null) {

@@ -9,7 +9,7 @@ import entityTree.EntityTreeBuilder
 
 fun parseEnumMember(reader: ParserReader, parser: Parser, builder: EntityTreeBuilder): EntityId? {
     val start = reader.currentPos
-    val name = parseIdentifier(reader) ?: return null
+    val name = parseString(reader) ?: return null
 
     var vals: MutableList<EntityId>? = null
     if (reader.hope(SymbolTokenType.ParenthesisOpen) != null) {

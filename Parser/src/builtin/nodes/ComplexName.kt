@@ -9,13 +9,13 @@ interface ComplexNameData: AstData
 abstract class ComplexNameView<TData: ComplexNameData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
 
 data class ScalarNameData(
-    val text: String,
+    val name: String,
     override val pos: TextRange
 ) : ComplexNameData {
     override fun view(id: EntityId, tree: EntityTree) = ScalarNameView(id, tree)
 }
 class ScalarNameView(id: EntityId, tree: EntityTree): ComplexNameView<ScalarNameData>(id, tree) {
-    val text get() = data.text
+    val text get() = data.name
 }
 
 data class ExtensionNameData(

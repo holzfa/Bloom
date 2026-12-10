@@ -7,7 +7,7 @@ import entityTree.EntityTree
 import entityTree.view
 
 data class GenericData(
-    val name: Identifier,
+    val name: String,
     val constraints: EntityList,
     override val pos: TextRange
 ) : AstData {
