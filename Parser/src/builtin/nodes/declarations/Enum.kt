@@ -1,14 +1,21 @@
 package builtin.nodes.declarations
 
-import builtin.nodes.DeclarationView
 import TextRange
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
 import builtin.nodes.ImplementationView
 import builtin.nodes.Modifier
 import builtin.nodes.ParameterView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
-import entityTree.view
+
 import kotlin.let
 
 data class EnumData(

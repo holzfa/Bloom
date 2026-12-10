@@ -1,10 +1,20 @@
 package builtin.nodes
 
+
 import TextRange
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
+import TypeView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
-import entityTree.view
+
 
 data class GenericData(
     val name: String,

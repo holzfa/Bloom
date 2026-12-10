@@ -1,6 +1,6 @@
 package builtin.helpers
 
-import builtin.nodes.ErrorTypeData
+import ErrorTypeData
 import Parser
 import ParserReader
 import TokenType

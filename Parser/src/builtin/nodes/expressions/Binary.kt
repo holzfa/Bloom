@@ -1,12 +1,18 @@
 package builtin.nodes.expressions
 
 import TextRange
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
 import builtin.nodes.BinaryOperator
-import builtin.nodes.ExpressionData
-import builtin.nodes.ExpressionView
 import entityTree.EntityId
 import entityTree.EntityTree
-import entityTree.view
+
 
 data class BinaryData(
     val left: EntityId,

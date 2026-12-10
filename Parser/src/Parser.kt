@@ -1,5 +1,3 @@
-import builtin.nodes.ErrorFileData
-import builtin.nodes.FileData
 import builtin.tokentypes.SymbolTokenType
 import entityTree.EntityId
 import entityTree.EntityList

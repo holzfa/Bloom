@@ -1,12 +1,12 @@
 package builtin
 
-import builtin.nodes.DeclarationView
-import builtin.nodes.declarations.FunctionData
+import DeclarationView
+import builtin.nodes.declarations.FunctionView
 
 data class SymbolTable(
     val instances: MutableList<InstanceSymbol> = mutableListOf(),
-    val functions: MutableList<FunctionData> = mutableListOf(),
-    val operators: MutableList<FunctionData> = mutableListOf(),
+    val functions: MutableList<FunctionView> = mutableListOf(),
+    val operators: MutableList<FunctionView> = mutableListOf(),
     val values: MutableList<DeclarationView<*>> = mutableListOf(),
     val extensions: MutableList<DeclarationView<*>> = mutableListOf()
 ) {

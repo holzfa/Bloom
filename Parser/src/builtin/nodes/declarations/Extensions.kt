@@ -1,13 +1,19 @@
 package builtin.nodes.declarations
 
-import builtin.nodes.DeclarationView
 import TextRange
-import builtin.nodes.DeclarationData
-import builtin.nodes.TypeView
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
+import TypeView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
-import entityTree.view
+
 
 data class ExtensionsData(
     val targetType: EntityId,

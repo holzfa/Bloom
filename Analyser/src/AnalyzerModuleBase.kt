@@ -1,1 +1,3 @@
-abstract class AnalyzerModuleBase(bag: MessageBag): MessageCollector<TextRange>(bag, "")
+import entityTree.EntityTree
+
+abstract class AnalyzerModuleBase(bag: MessageBag, name: String): MessageCollector<TextRange>(bag, name)

@@ -1,9 +1,18 @@
 package builtin.nodes
 
 import TextRange
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
+import TypeView
 import entityTree.EntityId
 import entityTree.EntityTree
-import entityTree.view
+
 
 interface ComplexNameData: AstData
 abstract class ComplexNameView<TData: ComplexNameData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)

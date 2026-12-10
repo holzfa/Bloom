@@ -1,12 +1,9 @@
-package builtin.nodes
-
-import TextRange
 import entityTree.EntityData
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
 import entityTree.EntityView
-import entityTree.view
+
 import kotlin.collections.listOf
 
 interface AstData: EntityData {
@@ -23,7 +20,7 @@ open class FileData(
     override fun view(id: EntityId, tree: EntityTree) = FileView(id, tree)
 }
 class FileView(id: EntityId, tree: EntityTree): AstView<FileData>(id, tree) {
-    val declarations get() = data.declarationIds.map { tree.view<AstView<*>>(it) }
+    val declarations get() = data.declarationIds.map { tree.view<DeclarationView<*>>(it) }
 }
 
 interface DeclarationData: AstData

@@ -1,10 +1,10 @@
 package builtin
 
-import builtin.nodes.AstView
+import AstView
 import AstVisitor
-import builtin.nodes.DeclarationView
+import DeclarationView
 import builtin.nodes.ExtensionNameView
-import builtin.nodes.FileView
+import FileView
 import builtin.nodes.GenericView
 import builtin.nodes.ImplementationView
 import builtin.nodes.Modifier

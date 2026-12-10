@@ -1,14 +1,14 @@
 package parser
 
-import builtin.nodes.AstView
-import builtin.nodes.DeclarationView
-import builtin.nodes.ExpressionView
+import AstView
+import DeclarationView
+import ExpressionView
 import Message
 import Severity
-import builtin.nodes.StatementView
+import StatementView
 import TextPos
 import TextRange
-import builtin.nodes.TypeView
+import TypeView
 import Vec2
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString

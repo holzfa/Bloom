@@ -1,7 +1,6 @@
 package builtin.helpers
 
 import ParserReader
-import builtin.nodes.TypeView
 import builtin.nodes.types.GenericTypeData
 import builtin.nodes.types.LambdaTypeData
 import builtin.nodes.types.ScalarTypeData

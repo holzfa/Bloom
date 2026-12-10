@@ -1,13 +1,11 @@
 package builtin.nodes.declarations
 
-import builtin.nodes.AstData
-import builtin.nodes.AstView
-import builtin.nodes.DeclarationData
-import builtin.nodes.DeclarationView
+import DeclarationData
+import DeclarationView
 import entityTree.EntityId
 import entityTree.EntityList
 import entityTree.EntityTree
-import entityTree.view
+
 
 interface InstanceData: DeclarationData {
     val declarations: EntityList?

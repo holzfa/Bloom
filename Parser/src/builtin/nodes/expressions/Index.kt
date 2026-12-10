@@ -1,11 +1,17 @@
 package builtin.nodes.expressions
 
-import builtin.nodes.ExpressionView
 import TextRange
-import builtin.nodes.ExpressionData
+import AstData
+import AstView
+import DeclarationData
+import DeclarationView
+import StatementData
+import StatementView
+import ExpressionData
+import ExpressionView
 import entityTree.EntityId
 import entityTree.EntityTree
-import entityTree.view
+
 
 data class IndexData(
     val callee: EntityId,
