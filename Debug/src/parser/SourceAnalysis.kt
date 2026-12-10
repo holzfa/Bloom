@@ -1,4 +1,4 @@
-package io.holzfa.bloom.debug
+package parser
 
 import Lexer
 import MessageBag
@@ -6,6 +6,10 @@ import TextPos
 import Token
 import androidx.compose.ui.text.AnnotatedString
 import builtin.VuraLexerHandler
+import editor.FoldRegion
+import editor.findFoldRegions
+import editor.highlight
+import java.util.Arrays
 
 class SourceAnalysis(val source: String) {
     val lineStarts: IntArray = lineStartsOf(source)
@@ -23,7 +27,7 @@ fun lineStartsOf(source: String): IntArray {
 
 /** Zero based index of the line that contains the offset */
 fun lineIndexOf(lineStarts: IntArray, offset: Int): Int {
-    val index = java.util.Arrays.binarySearch(lineStarts, offset)
+    val index = Arrays.binarySearch(lineStarts, offset)
     return if (index >= 0) index else -index - 2
 }
 

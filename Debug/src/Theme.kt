@@ -1,5 +1,3 @@
-package io.holzfa.bloom.debug
-
 import androidx.compose.ui.graphics.Color
 
 object IslandsDark {

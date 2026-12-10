@@ -2,8 +2,8 @@ package builtin.helpers
 
 import ParserReader
 import builtin.nodes.GenericData
-import builtin.nodes.InstanceConstraint
-import builtin.nodes.TypeConstraint
+import builtin.nodes.InstanceConstraintData
+import builtin.nodes.TypeConstraintData
 import builtin.tokentypes.SymbolTokenType
 import builtin.tokentypes.VuraTokenType
 import entityTree.EntityId
@@ -18,10 +18,10 @@ fun parseGenericDeclaration(reader: ParserReader, builder: EntityTreeBuilder): E
 
         val instance = parseInstanceType(reader)
         if (instance != null) {
-            builder.add(InstanceConstraint(instance, reader.range(start)))
+            builder.add(InstanceConstraintData(instance, reader.range(start)))
         } else {
             val type = parseType(reader, builder)
-            if (type != null) builder.add(TypeConstraint(type, reader.range(start)))
+            if (type != null) builder.add(TypeConstraintData(type, reader.range(start)))
             else null
         }
     }

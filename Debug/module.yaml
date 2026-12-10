@@ -8,6 +8,8 @@ dependencies:
   - "io.github.vinceglb:filekit-dialogs-compose:0.17.1"
 
 settings:
+  publishing:
+    artifactId: io.holzfa.bloom
   compose:
     enabled: true
     version: 1.12.2

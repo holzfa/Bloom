@@ -1,5 +1,3 @@
-package io.holzfa.bloom.debug
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,9 +25,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
-import io.holzfa.bloom.debug.parser.MessageRegion
-import io.holzfa.bloom.debug.parser.NodeEntry
-import io.holzfa.bloom.debug.parser.ParseView
+import editor.CodeStyle
+import parser.MessageRegion
+import parser.NodeEntry
+import parser.ParseView
 
 private val TooltipStyle = CodeStyle.copy(fontSize = 12.sp, lineHeight = 16.sp)
 private const val MaxValueLength = 240

@@ -19,21 +19,21 @@ class GenericView(id: EntityId, tree: EntityTree): AstView<GenericData>(id, tree
 }
 
 
-interface Constraint: AstData
-abstract class ConstraintView<TData: Constraint>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
+interface ConstraintData: AstData
+abstract class ConstraintView<TData: ConstraintData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
 
-data class TypeConstraint(val typeId: EntityId, override val pos: TextRange): Constraint {
+data class TypeConstraintData(val typeId: EntityId, override val pos: TextRange): ConstraintData {
     override fun toString(): String = "$typeId"
     override fun view(id: EntityId, tree: EntityTree) = TypeConstraintView(id, tree)
 }
-class TypeConstraintView(id: EntityId, tree: EntityTree): ConstraintView<TypeConstraint>(id, tree) {
+class TypeConstraintView(id: EntityId, tree: EntityTree): ConstraintView<TypeConstraintData>(id, tree) {
     val type get() = tree.view<TypeView<*>>(data.typeId)
 }
 
-data class InstanceConstraint(val instanceType: InstanceType, override val pos: TextRange): Constraint {
+data class InstanceConstraintData(val instanceType: InstanceType, override val pos: TextRange): ConstraintData {
     override fun toString(): String = "$instanceType"
     override fun view(id: EntityId, tree: EntityTree) = InstanceConstraintView(id, tree)
 }
-class InstanceConstraintView(id: EntityId, tree: EntityTree): ConstraintView<InstanceConstraint>(id, tree) {
+class InstanceConstraintView(id: EntityId, tree: EntityTree): ConstraintView<InstanceConstraintData>(id, tree) {
     val instanceType get() = data.instanceType
 }

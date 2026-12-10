@@ -1,4 +1,4 @@
-package io.holzfa.bloom.debug
+package editor
 
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.dialogs.FileKitType

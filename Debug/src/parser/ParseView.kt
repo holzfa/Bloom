@@ -1,4 +1,4 @@
-package io.holzfa.bloom.debug.parser
+package parser
 
 import builtin.nodes.AstView
 import builtin.nodes.DeclarationView
@@ -14,16 +14,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import io.holzfa.bloom.debug.IslandsDark
-import io.holzfa.bloom.debug.NodeInfo
-import io.holzfa.bloom.debug.NodeInspector
-import io.holzfa.bloom.debug.ParseResult
-import io.holzfa.bloom.debug.lineStartsOf
-import io.holzfa.bloom.debug.offsetOf
+import IslandsDark
 import java.io.Serializable
 
 class NodeEntry(
-    val node: AstView,
+    val node: AstView<*>,
     val info: NodeInfo,
     val start: Int,
     val end: Int,
@@ -50,8 +45,8 @@ class ParseView(result: ParseResult) {
         val lineStarts = lineStartsOf(source)
 
         val nodes = ArrayList<NodeEntry>()
-        result.root?.let { root ->
-            for (child in NodeInspector.visit(root).children) walk(child, null, 0, nodes, lineStarts, source.length)
+        result.tree?.let { tree ->
+            for (child in NodeInspector.visit(tree.root as AstView<*>).children) walk(child, null, 0, nodes, lineStarts, source.length)
         }
         entries = nodes
 
@@ -87,7 +82,7 @@ class ParseView(result: ParseResult) {
     }
 }
 
-internal fun categoryColor(node: AstView): Color = when (node) {
+internal fun categoryColor(node: AstView<*>): Color = when (node) {
     is DeclarationView -> IslandsDark.declarationTint
     is StatementView -> IslandsDark.statementTint
     is ExpressionView -> IslandsDark.expressionTint
@@ -96,7 +91,7 @@ internal fun categoryColor(node: AstView): Color = when (node) {
 }
 
 private fun walk(
-    node: AstView,
+    node: AstView<*>,
     parent: NodeEntry?,
     depth: Int,
     out: MutableList<NodeEntry>,

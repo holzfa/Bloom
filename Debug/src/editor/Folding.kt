@@ -1,4 +1,4 @@
-package io.holzfa.bloom.debug
+package editor
 
 import DefaultTokenTypes
 import Token
@@ -13,6 +13,10 @@ import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.LiteralTokenType
 import builtin.tokentypes.SymbolTokenType
 import builtin.tokentypes.VuraTokenType
+import IslandsDark
+import parser.SourceAnalysis
+import parser.lineIndexOf
+import parser.offsetOf
 
 /** A multi-line bracket pair, `open` and `close` are the offsets of the bracket characters */
 data class FoldRegion(val open: Int, val close: Int)

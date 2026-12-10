@@ -1,11 +1,11 @@
-package io.holzfa.bloom.debug
-
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import editor.AstVisualizer
+import editor.EditorState
 import io.github.vinceglb.filekit.FileKit
 
 fun main() {

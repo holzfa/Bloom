@@ -1,4 +1,4 @@
-package io.holzfa.bloom.debug
+package editor
 
 import Token
 import TokenType
@@ -9,6 +9,8 @@ import androidx.compose.ui.text.buildAnnotatedString
 import builtin.tokentypes.KeywordTokenType
 import builtin.tokentypes.LiteralTokenType
 import builtin.tokentypes.VuraTokenType
+import IslandsDark
+import parser.offsetOf
 
 fun highlight(source: String, tokens: List<Token>, lineStarts: IntArray): AnnotatedString = buildAnnotatedString {
     append(source)

@@ -1,4 +1,4 @@
-package io.holzfa.bloom.debug
+package editor
 
 import androidx.compose.foundation.HorizontalScrollbar
 import androidx.compose.foundation.ScrollbarStyle
@@ -53,7 +53,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.holzfa.bloom.debug.parser.categoryColor
+import HoverState
+import HoverTooltip
+import IslandsDark
+import parser.SourceAnalysis
+import parser.lineIndexOf
+import parser.categoryColor
 import kotlin.math.roundToInt
 
 internal val LineHeight = 20.sp

@@ -1,6 +1,3 @@
-package io.holzfa.bloom.debug
-
-import Severity
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import editor.CodeStyle
+import editor.DarkScrollbarStyle
+import editor.EditorState
 
 private val PanelStyle = CodeStyle.copy(fontSize = 13.sp)
 
