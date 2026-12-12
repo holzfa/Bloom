@@ -42,7 +42,7 @@ enum class BinaryOperator {
         Divide -> "/"
         Modulo -> "%"
         LessThan -> "<"
-        GreaterThan -> "`>"
+        GreaterThan -> ">"
         LogicalNot -> "!"
         BitwiseAnd -> "&"
         BitwiseOr -> "|"

@@ -25,7 +25,10 @@ fun parseBinaryOperator(reader: ParserReader): BinaryOperator? {
         SymbolTokenType.Modulo          -> BinaryOperator.Modulo
         SymbolTokenType.LessThan        -> BinaryOperator.LessThan
         SymbolTokenType.GreaterThan     -> {
-            if (reader.peek().type == SymbolTokenType.GreaterThan) BinaryOperator.RightShift
+            if (reader.peek(1).type == SymbolTokenType.GreaterThan) {
+                reader.advance()
+                BinaryOperator.RightShift
+            }
             else BinaryOperator.GreaterThan
         }
         SymbolTokenType.LogicalNot      -> BinaryOperator.LogicalNot
