@@ -18,7 +18,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
         val reader = ParserReader(tokens, filePath, bag)
         val fileRange = reader.range(Vec2(1,1), tokens.lastOrNull()?.pos?.endVec ?: Vec2(1,1))
 
-        with(EntityTreeBuilder()) {
+        with(EntityTreeBuilder(deduplicationEnabled = true)) {
             return if (rules.isEmpty()) {
                 doError("No parser rules were registered.", fileRange)
                 build(add(ErrorFileData(fileRange)))

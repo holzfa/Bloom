@@ -1,7 +1,9 @@
 modules:
   - Analyser
   - Cli
+  - Codegen
   - Debug
   - Lexer
+  - Llvm
   - Parser
   - Util

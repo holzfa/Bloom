@@ -1,18 +1,24 @@
 package entityTree
 
 @Suppress("UNCHECKED_CAST")
-class EntityTreeBuilder: SequentialIdGenerator() {
+class EntityTreeBuilder(val deduplicationEnabled: Boolean = false): SequentialIdGenerator() {
     private var nodes = arrayOfNulls<EntityData>(Byte.MAX_VALUE.toInt())
 
     fun add(data: EntityData): EntityId {
-        val idx = newId()
+        val eIdx = nodes.indexOf(data)
 
-        if (idx >= nodes.size) {
-            nodes = nodes.copyOf(nodes.size * 2)
+        return if (deduplicationEnabled && eIdx != -1) {
+            EntityId(eIdx)
+        } else {
+            val idx = newId()
+
+            if (idx >= nodes.size) {
+                nodes = nodes.copyOf(nodes.size * 2)
+            }
+
+            nodes[idx] = data
+            EntityId(idx)
         }
-        nodes[idx] = data
-
-        return EntityId(idx)
     }
 
     fun build(root: EntityId): EntityTree =

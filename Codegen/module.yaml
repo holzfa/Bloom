@@ -1,0 +1,5 @@
+product: jvm/lib
+dependencies:
+  - //Util
+  - //Parser
+  - //Llvm
