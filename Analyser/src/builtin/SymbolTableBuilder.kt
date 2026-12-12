@@ -12,7 +12,7 @@ import builtin.nodes.declarations.FunctionView
 import builtin.nodes.declarations.InstanceView
 import builtin.nodes.declarations.ModuleView
 import builtin.nodes.declarations.PropertyView
-import builtin.nodes.declarations.VariableView
+import builtin.nodes.declarations.VariableDeclarationView
 import entityTree.EntityTree
 import kotlin.collections.filter
 import kotlin.collections.forEach
@@ -46,7 +46,7 @@ class SymbolTableBuilder(bag: MessageBag): AnalyzerModuleBase(bag, "Symbol Table
                         it
                     ))
                 }
-                is VariableView -> {
+                is VariableDeclarationView -> {
                     table.values.add(it)
                 }
 

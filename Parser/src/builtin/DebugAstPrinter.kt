@@ -86,7 +86,7 @@ object DebugAstPrinter: AstVisitor<String>("Debug Printer") {
                     (if (it.initializer != null) " [init]" else "")
             line(it, "${mods(it.modifiers)}prop ${if (it.name != null) visit(it.name!!) else ""}$type$flags")
         }
-        register<VariableView> {
+        register<VariableDeclarationView> {
             val type = it.type?.let { t -> ": ${visit(t)}" } ?: ""
             val init = if (it.initializer != null) " [init]" else ""
             line(it, "${mods(it.modifiers)}${it.kind} ${it.name}$type$init")
