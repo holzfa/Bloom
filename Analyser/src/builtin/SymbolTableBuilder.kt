@@ -7,6 +7,7 @@ import MessageBag
 import builtin.nodes.ExtensionNameView
 import builtin.nodes.IdentifierPath
 import builtin.nodes.OperatorNameView
+import builtin.nodes.declarations.ExtensionsView
 import builtin.nodes.declarations.FunctionView
 import builtin.nodes.declarations.InstanceView
 import builtin.nodes.declarations.ModuleView
@@ -58,6 +59,10 @@ class SymbolTableBuilder(bag: MessageBag): AnalyzerModuleBase(bag, "Symbol Table
                     if (it.name is ExtensionNameView) table.extensions.add(it)
                     else if (it.name is OperatorNameView) table.operators.add(it)
                     else table.functions.add(it)
+                }
+
+                is ExtensionsView -> {
+                    if (it.declarations != null) table.extensions.addAll(it.declarations!!)
                 }
             }
         }
