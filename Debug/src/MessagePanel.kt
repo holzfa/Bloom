@@ -44,7 +44,7 @@ fun MessagePanel(editor: EditorState, modifier: Modifier = Modifier) {
                 editor.isParsing -> Text("Parsing…", style = PanelStyle.copy(color = IslandsDark.comment))
 
                 result == null -> Text(
-                    "Press Parse (Ctrl+Enter) to run the lexer and the parser.",
+                    "Press Load (Ctrl+Enter) to run the lexer and the parser.",
                     style = PanelStyle.copy(color = IslandsDark.comment)
                 )
 
@@ -52,7 +52,7 @@ fun MessagePanel(editor: EditorState, modifier: Modifier = Modifier) {
                     val errors = result.messages.count { it.severity == Severity.Error }
                     val warnings = result.messages.count { it.severity == Severity.Warning }
                     val summary = "$errors errors, $warnings warnings, ${result.messages.size} messages" +
-                            if (stale) " - outdated, the text changed since the last parse" else ""
+                            if (stale) " - outdated, the text changed since the last load" else ""
                     Text(summary, style = PanelStyle.copy(color = IslandsDark.comment))
 
                     if (result.failure != null) {

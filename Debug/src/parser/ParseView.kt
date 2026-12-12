@@ -10,6 +10,8 @@ import TextPos
 import TextRange
 import TypeView
 import Vec2
+import addons.Addons
+import addons.AstAddon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -59,21 +61,21 @@ class ParseView(result: ParseResult) {
     fun regionOf(message: Message<Serializable>): MessageRegion? = byMessage[message]
 
     /** The innermost node that contains the offset */
-    fun nodeAt(offset: Int): NodeEntry? = entries
-        .filter { it.isValid && offset >= it.start && offset < it.end }
-        .maxWithOrNull(compareBy<NodeEntry> { it.depth }.thenBy { it.start })
+    fun nodeAt(offset: Int): NodeEntry? {
+        if (!AstAddon.hoverInfo.enabled) return null
+
+        return entries
+            .filter { it.isValid && offset >= it.start && offset < it.end }
+            .maxWithOrNull(compareBy<NodeEntry> { it.depth }.thenBy { it.start })
+    }
 
     fun messagesAt(offset: Int): List<MessageRegion> = messages.filter { offset >= it.start && offset < it.end }
 
-    /** Node tints (outer to inner), errors last so they win over everything. The hovered node is drawn by the editor */
+    /** Addon decorations, errors last so they win over everything. The hovered node is drawn by the editor */
     fun overlay(base: AnnotatedString): AnnotatedString = buildAnnotatedString {
         append(base)
 
-        for (entry in entries) {
-            if (!entry.isValid) continue
-            val color = categoryColor(entry.node).copy(alpha = 0.14f + 0.06f * (entry.depth % 3))
-            addStyle(SpanStyle(background = color), entry.start, minOf(entry.end, base.length))
-        }
+        for (addon in Addons.all) addon.decorate(this, this@ParseView)
 
         for (region in messages) {
             if (region.message.severity != Severity.Error) continue

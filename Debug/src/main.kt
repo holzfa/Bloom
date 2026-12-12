@@ -11,13 +11,14 @@ import io.github.vinceglb.filekit.FileKit
 fun main() {
     FileKit.init(appId = "io.holzfa.bloom.debug")
 
-    
-
     application {
         val editor = remember { EditorState() }
 
         Window(
-            onCloseRequest = ::exitApplication,
+            onCloseRequest = {
+                editor.persist()
+                exitApplication()
+            },
             title = editor.title,
             state = rememberWindowState(size = DpSize(1100.dp, 850.dp))
         ) {

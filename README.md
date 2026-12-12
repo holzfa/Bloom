@@ -69,13 +69,26 @@ The debugger opens `.vu` files in an editor with syntax highlighting and code fo
 - Hover a token to see the innermost AST node with its fields and parent chain
 - Nodes are tinted by category: declaration, statement, expression, type
 - Errors are highlighted in the editor and listed in the message panel; click one to jump to it
+- Node tints and node info on hover can be switched off in the `⚙` menu at the top right of the editor
   
 | Shortcut     | Action      |
 |--------------|-------------|
 | `Ctrl+O`     | Open file   |
 | `Ctrl+S`     | Save        |
 | `Ctrl+Shift+S` | Save as   |
-| `Ctrl+Enter` | Parse       |
+| `Ctrl+Enter` | Load        |
+
+### Addons
+
+Addons extend the debugger. Up to two can be open in side panels next to the editor, chosen with the `Left` and `Right` selectors in the toolbar. `Symbols` shows the symbol table of the last load as a tree, `AST` provides the editor overlays.
+
+To add one, implement `Addon` in `Debug/src/addons` and add it to `Addons.all`.
+
+### Session
+
+Open panels, overlay settings, the opened file and unsaved text are restored on the next start. If the file changed on disk in the meantime, you are asked whether to keep the unsaved text.
+
+The session is stored in `%APPDATA%\bloom-debug` on Windows, otherwise in `$XDG_CONFIG_HOME/bloom-debug` or `~/.config/bloom-debug`.
 
 ## Architecture
 

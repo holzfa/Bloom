@@ -4,6 +4,7 @@ import Lexer
 import Message
 import MessageBag
 import Parser
+import addons.Addons
 import builtin.VuraLexerHandler
 import builtin.rules.VuraParserHandler
 import entityTree.EntityTree
@@ -16,7 +17,11 @@ class ParseResult(
     /** Set when the lexer or parser threw, `root` is null in that case */
     val failure: String?
 ) {
-    val view: ParseView by lazy(LazyThreadSafetyMode.NONE) { ParseView(this) }
+    private val views = HashMap<List<Boolean>, ParseView>()
+
+    /** One instance per overlay configuration, so the editor redraws when a setting changes */
+    val view: ParseView
+        get() = views.getOrPut(Addons.all.flatMap { it.editorSettings }.map { it.enabled }) { ParseView(this) }
 }
 
 fun runParse(source: String, filePath: String): ParseResult {

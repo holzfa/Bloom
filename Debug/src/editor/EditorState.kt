@@ -1,5 +1,7 @@
 package editor
 
+import addons.Addon
+import addons.Addons
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -9,6 +11,8 @@ import parser.ParseResult
 import parser.runParse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import storage.Session
+import storage.SessionStore
 import java.io.File
 import java.io.IOException
 
@@ -33,12 +37,28 @@ class EditorState {
     var revealRequest by mutableStateOf<RevealRequest?>(null)
         private set
 
+    var leftPanel by mutableStateOf<Addon?>(null)
+        private set
+    var rightPanel by mutableStateOf<Addon?>(null)
+        private set
+
+    /** The file changed on disk since the restored draft was stored */
+    var hasConflict by mutableStateOf(false)
+        private set
+
     private var savedText by mutableStateOf("")
+
+    /** Stays false if the session could not be read, so it is not overwritten */
+    private var canPersist = false
 
     val isDirty: Boolean get() = value.text != savedText
 
     val title: String
         get() = (file?.name ?: "Untitled") + (if (isDirty) " ●" else "") + " - Vura Ast Debugger"
+
+    init {
+        restore()
+    }
 
     fun edit(new: TextFieldValue) {
         if (new.text != value.text) folded = shiftFolds(value.text, new.text, folded)
@@ -72,6 +92,80 @@ class EditorState {
         } catch (e: IOException) {
             message = "Could not save ${target.name}: ${e.message}"
             false
+        }
+    }
+
+    private fun restore() {
+        val session = try {
+            SessionStore.load()
+        } catch (e: Exception) {
+            message = "Could not restore the session: ${e.message}"
+            return
+        }
+        canPersist = true
+
+        fun panel(title: String?) = Addons.all.find { it.title == title && it.hasPanel }
+        selectLeft(panel(session.left))
+        selectRight(panel(session.right))
+        for (addon in Addons.all) {
+            for (setting in addon.editorSettings) setting.enabled = "${addon.title}/${setting.label}" !in session.disabled
+        }
+
+        val target = session.file?.let { File(it) }
+        if (target != null) load(target)
+
+        val draft = session.draft ?: return
+        // The file is kept even if it is gone, saving creates it again
+        file = target
+        hasConflict = target != null && target.exists() && draft != savedText &&
+                session.base != SessionStore.hash(savedText)
+        value = TextFieldValue(draft)
+    }
+
+    // An addon can only be on one side
+    fun selectLeft(addon: Addon?) {
+        if (addon != null && rightPanel == addon) rightPanel = null
+        leftPanel = addon
+    }
+
+    fun selectRight(addon: Addon?) {
+        if (addon != null && leftPanel == addon) leftPanel = null
+        rightPanel = addon
+    }
+
+    fun keepDraft() {
+        hasConflict = false
+    }
+
+    fun discardDraft() {
+        value = TextFieldValue(savedText)
+        hasConflict = false
+    }
+
+    /** What has to be stored, null while nothing may be written */
+    fun session(): Session? {
+        if (!canPersist || hasConflict) return null
+
+        val disabled = Addons.all.flatMap { addon ->
+            addon.editorSettings.filter { !it.enabled }.map { "${addon.title}/${it.label}" }
+        }
+        return Session(
+            file?.absolutePath,
+            if (isDirty) value.text else null,
+            if (isDirty) SessionStore.hash(savedText) else null,
+            leftPanel?.title,
+            rightPanel?.title,
+            disabled
+        )
+    }
+
+    fun persist() {
+        val session = session() ?: return
+
+        try {
+            SessionStore.save(session)
+        } catch (e: IOException) {
+            message = "Could not store the session: ${e.message}"
         }
     }
 

@@ -1,9 +1,11 @@
 package editor
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,6 +20,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,12 +37,26 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import IslandsDark
 import MessagePanel
+import addons.AddonPanel
+import addons.SideSelector
+import addons.OverlayMenu
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AstVisualizer(editor: EditorState) {
     val scope = rememberCoroutineScope()
+    // At most two, the first one is shown right of the editor and the second one left of it
+    // Debounced, every change restarts the delay
+    LaunchedEffect(editor) {
+        snapshotFlow { editor.session() }.collectLatest {
+            delay(500.milliseconds)
+            editor.persist()
+        }
+    }
 
     val colors = darkColorScheme(
         primary = IslandsDark.accent,
@@ -66,6 +85,8 @@ fun AstVisualizer(editor: EditorState) {
     }
 
     MaterialExpressiveTheme(colorScheme = colors) {
+        if (editor.hasConflict) ConflictDialog(editor)
+
         Surface(
             modifier = Modifier
                 .fillMaxSize()
@@ -86,12 +107,24 @@ fun AstVisualizer(editor: EditorState) {
             Column(Modifier.fillMaxSize().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Toolbar(editor, onOpen = ::open, onSave = ::save, onSaveAs = ::saveAs, onParse = ::parse)
 
-                Surface(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    color = IslandsDark.editorBackground
-                ) {
-                    CodeEditor(editor)
+                Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    editor.leftPanel?.let { addon ->
+                        key(addon) { AddonPanel(addon, editor) { editor.selectLeft(null) } }
+                    }
+
+                    Surface(
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        shape = RoundedCornerShape(14.dp),
+                        color = IslandsDark.editorBackground
+                    ) {
+                        Box(Modifier.fillMaxSize()) {
+                            CodeEditor(editor)
+                            OverlayMenu(Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = 4.dp))
+                        }                    }
+
+                    editor.rightPanel?.let { addon ->
+                        key(addon) { AddonPanel(addon, editor) { editor.selectRight(null) } }
+                    }
                 }
 
                 MessagePanel(editor, Modifier.fillMaxWidth().height(180.dp))
@@ -108,20 +141,26 @@ private fun Toolbar(
     onSaveAs: () -> Unit,
     onParse: () -> Unit
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilledTonalButton(onClick = onOpen) { Text("Open") }
-        FilledTonalButton(onClick = onSave) { Text("Save") }
-        TextButton(onClick = onSaveAs) { Text("Save as…") }
-        Button(onClick = onParse, enabled = !editor.isParsing) { Text("Parse") }
+    Row(verticalAlignment = Alignment.Top) {
+        SideSelector("Left", editor.leftPanel, editor::selectLeft)
 
-        Spacer(Modifier.weight(1f))
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onClick = onOpen) { Text("Open") }
+                FilledTonalButton(onClick = onSave) { Text("Save") }
+                TextButton(onClick = onSaveAs) { Text("Save as…") }
+                Button(onClick = onParse, enabled = !editor.isParsing) { Text("Load") }
+            }
 
-        val message = editor.message
-        Text(
-            text = message ?: editor.file?.absolutePath ?: "No file",
-            color = if (message != null) IslandsDark.error else IslandsDark.comment,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+            val message = editor.message
+            Text(
+                text = message ?: editor.file?.absolutePath ?: "No file",
+                color = if (message != null) IslandsDark.error else IslandsDark.comment,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        SideSelector("Right", editor.rightPanel, editor::selectRight)
     }
 }
