@@ -178,7 +178,7 @@ object NodeInspector : AstVisitor<NodeInfo>("Debug UI") {
                 node("initializer", it.initializer)
             }
         }
-        register<VariableView> {
+        register<VariableDeclarationView> {
             info {
                 value("modifiers", it.modifiers)
                 value("kind", it.kind)

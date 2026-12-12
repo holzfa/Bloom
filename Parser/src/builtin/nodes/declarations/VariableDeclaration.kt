@@ -1,15 +1,9 @@
 package builtin.nodes.declarations
 
 import TextRange
-import AstData
-import AstView
 import DeclarationData
 import DeclarationView
-import StatementData
-import StatementView
-import ExpressionData
 import ExpressionView
-import builtin.nodes.Identifier
 import builtin.nodes.Modifier
 import TypeView
 import builtin.nodes.VariableModifier
@@ -17,17 +11,17 @@ import entityTree.EntityId
 import entityTree.EntityTree
 
 
-data class VariableData(
+data class VariableDeclarationData(
     val modifiers: Set<Modifier>,
     val kind: VariableModifier,
-    val name: Identifier,
+    val name: String,
     val type: EntityId?,
     val initializer: EntityId?,
     override val pos: TextRange
 ): DeclarationData {
-    override fun view(id: EntityId, tree: EntityTree) = VariableView(id, tree)
+    override fun view(id: EntityId, tree: EntityTree) = VariableDeclarationView(id, tree)
 }
-class VariableView(id: EntityId, tree: EntityTree): DeclarationView<VariableData>(id, tree) {
+class VariableDeclarationView(id: EntityId, tree: EntityTree): DeclarationView<VariableDeclarationData>(id, tree) {
     val modifiers get() = data.modifiers
     val kind get() = data.kind
     val name get() = data.name

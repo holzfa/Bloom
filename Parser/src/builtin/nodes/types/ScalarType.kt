@@ -24,5 +24,4 @@ data class ScalarTypeData(
 }
 class ScalarTypeView(id: EntityId, tree: EntityTree): TypeView<ScalarTypeData>(id, tree) {
     val name get() = data.name
-    val isNullable get() = data.isNullable
 }

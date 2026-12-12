@@ -35,7 +35,9 @@ abstract class ExpressionView<TData: ExpressionData>(id: EntityId, tree: EntityT
 interface TypeData: AstData {
     val isNullable: Boolean
 }
-abstract class TypeView<TData: TypeData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree)
+abstract class TypeView<TData: TypeData>(id: EntityId, tree: EntityTree): AstView<TData>(id, tree){
+    val isNullable get() = data.isNullable
+}
 
 data class ErrorTypeData(override val pos: TextRange, override val isNullable: Boolean = false): TypeData {
     override fun view(id: EntityId, tree: EntityTree) = ErrorTypeView(id, tree)

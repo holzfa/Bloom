@@ -27,5 +27,4 @@ data class LambdaTypeData(
 class LambdaTypeView(id: EntityId, tree: EntityTree): TypeView<LambdaTypeData>(id, tree) {
     val parameters get() = data.parameters.map { tree.view<TypeView<*>>(it) }
     val returnType get() = tree.view<TypeView<*>>(data.returnType)
-    val isNullable get() = data.isNullable
 }

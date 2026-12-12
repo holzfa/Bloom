@@ -28,5 +28,4 @@ data class GenericTypeData(
 class GenericTypeView(id: EntityId, tree: EntityTree): TypeView<GenericTypeData>(id, tree) {
     val name get() = data.name
     val genericTypes get() = data.genericTypes.map { tree.view<TypeView<*>>(it) }
-    val isNullable get() = data.isNullable
 }
