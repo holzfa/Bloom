@@ -1,5 +1,3 @@
-package me.tomassetti.kllvm
-
 import java.util.*
 
 interface Instruction {

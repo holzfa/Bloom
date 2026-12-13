@@ -1,5 +1,3 @@
-package me.tomassetti.kllvm
-
 interface Type {
     val irCode: String
     val isFloatingPointType: Boolean get() = false

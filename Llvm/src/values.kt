@@ -1,5 +1,3 @@
-package me.tomassetti.kllvm
-
 interface Value {
     val irCode : String
     val type : Type

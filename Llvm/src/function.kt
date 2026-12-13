@@ -1,5 +1,3 @@
-package me.tomassetti.kllvm
-
 import java.util.*
 
 data class Label(val name: String)
@@ -27,7 +25,7 @@ class BlockBuilder(val functionBuilder: FunctionBuilder, val name: String? = nul
         return tempValue
     }
 
-    val irCode: String = """|${if (name == null) "; unnamed block" else "$name:"}
+    val irCode: String get() = """|${if (name == null) "; unnamed block" else "$name:"}
                   |    ${instructions.joinToString(separator = "\n    ") { it.irCode }}
                   |""".trimMargin("|")
 
@@ -74,7 +72,7 @@ class FunctionBuilder(val moduleBuilder: ModuleBuilder, val name: String, val re
         return variable
     }
 
-    val irCode : String  = """|define ${returnType.irCode} @$name(${paramTypes.joinToString(separator = ", ", transform = Type::irCode)}) {
+    val irCode : String get()  = """|define ${returnType.irCode} @$name(${paramTypes.joinToString(separator = ", ", transform = Type::irCode)}) {
                   |    ${variables.joinToString(separator = "\n    ") { it.allocCode() }}
                   |    ${blocks.joinToString(separator = "\n    ") { it.irCode }}
                   |}
@@ -98,7 +96,7 @@ class FunctionBuilder(val moduleBuilder: ModuleBuilder, val name: String, val re
         return entryBlock().tempValue(value)
     }
 
-    fun entryBlock() = blocks.first
+    fun entryBlock() = blocks.first()
 
     fun paramReference(index: Int) : Value {
         if (index < 0 || index >= paramTypes.size) {

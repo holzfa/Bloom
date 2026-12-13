@@ -1,8 +1,14 @@
 package io.holzfa.bloom
 
+import I32Type
+import IntConst
 import Lexer
+import Load
 import MessageBag
+import ModuleBuilder
 import Parser
+import Return
+import Store
 import builtin.DebugAstPrinter
 import builtin.SymbolTableBuilder
 import builtin.VuraLexerHandler
@@ -25,7 +31,6 @@ fun main() {
         val tokens = lexer.tokenize(File(file).readText())
         val astTree = parser.parse(tokens, file)
         val table = symbolBuilder.build(astTree)
-        print(table)
     } catch (e: Exception) {
         for (m in bag.state.messages) {
             println(m)

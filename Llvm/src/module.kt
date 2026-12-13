@@ -1,5 +1,3 @@
-package me.tomassetti.kllvm
-
 import java.util.*
 
 private val String.irCode get() = "c\"${this.replace("\n", "\\0A")}\\00\""
@@ -8,14 +6,14 @@ data class StringConst(val id: String, val content: String) {
     fun lengthInBytes() : Int {
         return content.length + 1
     }
-    fun IRDeclaration() : String {
+    fun irDeclaration() : String {
         return "@$id = private unnamed_addr constant [${lengthInBytes()} x i8] ${content.irCode}"
     }
     val reference = StringReference(this)
 }
 
 data class GlobalVariable(val name: String, val type: Type, val value: Any) : Variable {
-    fun IRDeclaration() : String {
+    fun irDeclaration() : String {
         return "@$name = global ${type.irCode} $value"
     }
     override fun reference() = GlobalValueRef(name, type)
@@ -41,7 +39,7 @@ data class FunctionDeclaration(val name: String, val returnType: Type, val param
         return "${returnType.irCode} (${paramsAsString.joinToString(", ")})*"
     }
 
-    fun IRDeclaration() = "declare ${signature()}"
+    fun irDeclaration() = "declare ${signature()}"
 }
 
 class ModuleBuilder {
@@ -53,27 +51,27 @@ class ModuleBuilder {
     private val globalVariables = LinkedList<GlobalVariable>()
 
     fun intGlobalVariable(name: String, type: Type = I32Type, value: Int = 0) : GlobalVariable {
-        val gvar = GlobalVariable(name, type, value)
-        globalVariables.add(gvar)
-        return gvar
+        val gVar = GlobalVariable(name, type, value)
+        globalVariables.add(gVar)
+        return gVar
     }
 
     fun floatGlobalVariable(name: String, type: Type = FloatType, value: Float = 0.0f) : GlobalVariable {
-        val gvar = GlobalVariable(name, type, value)
-        globalVariables.add(gvar)
-        return gvar
+        val gVar = GlobalVariable(name, type, value)
+        globalVariables.add(gVar)
+        return gVar
     }
 
     fun stringGlobalVariable(name: String, type: Type = Pointer(I8Type), value: Any = Null(Pointer(I8Type))) : GlobalVariable {
-        val gvar = GlobalVariable(name, type, value)
-        globalVariables.add(gvar)
-        return gvar
+        val gVar = GlobalVariable(name, type, value)
+        globalVariables.add(gVar)
+        return gVar
     }
 
     fun globalVariable(name: String, type: Type, value: Any) : GlobalVariable {
-        val gvar = GlobalVariable(name, type, value)
-        globalVariables.add(gvar)
-        return gvar
+        val gVar = GlobalVariable(name, type, value)
+        globalVariables.add(gVar)
+        return gVar
     }
 
     fun stringConstForContent(content: String) : StringConst {
@@ -105,13 +103,13 @@ class ModuleBuilder {
         return createFunction("main", I32Type, listOf(I32Type, Pointer(Pointer(I8Type))))
     }
 
-    val irCode: String = """|${stringConsts.values.map { it.IRDeclaration() }.joinToString(separator = "\n")}
-                  |${globalVariables.map { it.IRDeclaration() }.joinToString(separator = "\n")}
+    val irCode: String get() = """|${stringConsts.values.joinToString(separator = "\n") { it.irDeclaration() }}
+                  |${globalVariables.joinToString(separator = "\n") { it.irDeclaration() }}
                   |
                   |${importedDefinitions.joinToString(separator = "\n")}
-                  |${declarations.map { it.IRDeclaration() }.joinToString(separator = "\n")}
+                  |${declarations.joinToString(separator = "\n") { it.irDeclaration() }}
                   |
-                  |${functions.map { it.irCode }.joinToString(separator = "\n\n")}
+                  |${functions.joinToString(separator = "\n\n") { it.irCode }}
                   |
                   |${importedDeclarations.joinToString(separator = "\n")}
                   |""".trimMargin("|")
