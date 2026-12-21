@@ -2,6 +2,7 @@
   <configuration default="false" name="Cli" type="Amper.Run" nameIsGenerated="true">
     <option name="command" value="run" />
     <EXTENSION ID="amper.run.common">
+      <option name="applicationArguments" value="-c $PROJECT_DIR$/Cli/src/test.vu" />
       <option name="module" value="Cli" />
     </EXTENSION>
     <method v="2" />

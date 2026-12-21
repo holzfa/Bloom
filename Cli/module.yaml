@@ -1,7 +1,11 @@
 product: jvm/app
+repositories: 
+  - https://jitpack.io
 dependencies:
   - //Util
   - //Lexer
   - //Parser
   - //Analyser
   - //Llvm
+  - com.github.holzfa.Clui:Terminal:0.2.2
+  - com.github.holzfa.Clui:Parser:0.2.2
