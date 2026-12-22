@@ -1,6 +1,5 @@
-import entityTree.EntityId
-import entityTree.EntityTree
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 interface ParserRule {
     val parser: Parser

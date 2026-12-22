@@ -1,10 +1,21 @@
-import builtin.tokentypes.SymbolTokenType
-import builtin.tokentypes.VuraTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.VuraTokenType
+import io.holzfa.bloom.messages.MessageBag
+import io.holzfa.bloom.messages.MessageCollector
+import io.holzfa.bloom.rollback.Rollback
+import io.holzfa.bloom.RollbackState
+import io.holzfa.bloom.TextPos
+import io.holzfa.bloom.TextRange
+import io.holzfa.bloom.Vec2
+import io.holzfa.bloom.lexer.DefaultTokenTypes
+import io.holzfa.bloom.lexer.Token
+import io.holzfa.bloom.lexer.TokenType
 import java.util.*
 
 data class ParserReaderState(var cursor: Int, var rawCursor: Int): RollbackState
 
-class ParserReader(val rawTokens: List<Token>, val filePath: String, bag: MessageBag): MessageCollector<TextRange>(bag, "Parser"), Rollback<ParserReaderState> {
+class ParserReader(val rawTokens: List<Token>, val filePath: String, bag: MessageBag): MessageCollector<TextRange>(bag, "Parser"),
+    Rollback<ParserReaderState> {
     var state = ParserReaderState(0, 0)
 
     val filteredTypes = listOf<TokenType>(

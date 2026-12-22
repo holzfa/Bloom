@@ -3,14 +3,13 @@ package builtin.rules.declarations
 import DeclarationRule
 import Parser
 import ParserReader
-import builtin.helpers.parseIdentifier
 import builtin.helpers.parseList
 import builtin.helpers.parsePath
 import builtin.helpers.parseString
 import builtin.nodes.declarations.ImportData
-import builtin.tokentypes.KeywordTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 internal class ImportRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

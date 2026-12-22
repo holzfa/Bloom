@@ -38,7 +38,7 @@ fun first() -> T :> items[0]
 - **Operator functions:** `fun +(other: Complex) -> Complex`
 - **Extensions and properties:** `fun Container<Int>.sum()`, `prop Container<Int>.total: Int`
 - **Comments:** `//` and `/* */`; documentation comments are written `/*/ ... /*/`
-  A larger sample that exercises most of the syntax is in [`Cli/src/test.vu`](Cli/src/test.vu).
+  A larger sample that exercises most of the syntax is in [`Cli/src/io/holzfa/bloom/cli/test.vu`](Cli/src/io/holzfa/bloom/cli/test.vu).
 
 ## Project layout
 
@@ -58,9 +58,9 @@ The project uses the JetBrains Kotlin build tool (`project.yaml` and per-module 
 
 Open the repository in IntelliJ IDEA and run the `main` function of the app you want:
 
-- `Debug/src/main.kt`
-- `Cli/src/main.kt`
-  `Cli` currently reads a hard-coded path to `test.vu`; adjust it in `Cli/src/main.kt` before running.
+- `Debug/src/io/holzfa/bloom/debug/main.kt`
+- `Cli/src/io/holzfa/bloom/cli/main.kt`
+  `Cli` currently reads a hard-coded path to `test.vu`; adjust it in `Cli/src/io/holzfa/bloom/cli/main.kt` before running.
 
 ## Debugger
 
@@ -82,7 +82,7 @@ The debugger opens `.vu` files in an editor with syntax highlighting and code fo
 
 Addons extend the debugger. Up to two can be open in side panels next to the editor, chosen with the `Left` and `Right` selectors in the toolbar. `Symbols` shows the symbol table of the last load as a tree, `AST` provides the editor overlays.
 
-To add one, implement `Addon` in `Debug/src/addons` and add it to `Addons.all`.
+To add one, implement `Addon` in `Debug/src/io/holzfa/bloom/debug/addons` and add it to `Addons.all`.
 
 ### Session
 

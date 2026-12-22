@@ -5,9 +5,9 @@ import Parser
 import ParserReader
 import builtin.helpers.parseInstanceBody
 import builtin.nodes.declarations.ComplementObjectData
-import builtin.tokentypes.KeywordTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class ComplementObjectRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

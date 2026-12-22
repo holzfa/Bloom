@@ -3,17 +3,15 @@ package builtin.rules.declarations
 import DeclarationRule
 import Parser
 import ParserReader
-import builtin.helpers.parseIdentifier
 import builtin.helpers.parseModifiers
 import builtin.helpers.parseString
 import builtin.helpers.parseType
 import builtin.helpers.parseVariableMod
-import builtin.nodes.Identifier
 import builtin.nodes.declarations.VariableDeclarationData
-import builtin.tokentypes.SymbolTokenType
-import empty
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
+import io.holzfa.bloom.empty
 
 class VariableDeclarationRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

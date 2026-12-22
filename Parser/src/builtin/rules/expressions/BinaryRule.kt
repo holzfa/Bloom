@@ -5,8 +5,8 @@ import ParserReader
 import PostExpressionRule
 import builtin.helpers.parseBinaryOperator
 import builtin.nodes.expressions.BinaryData
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class BinaryRule(override val parser: Parser): PostExpressionRule {
     override fun tryExpression(reader: ParserReader, expression: EntityId, builder: EntityTreeBuilder): EntityId? {

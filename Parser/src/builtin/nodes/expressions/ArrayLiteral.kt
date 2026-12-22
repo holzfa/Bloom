@@ -1,17 +1,11 @@
 package builtin.nodes.expressions
 
-import TextRange
-import AstData
-import AstView
-import DeclarationData
-import DeclarationView
-import StatementData
-import StatementView
+import io.holzfa.bloom.TextRange
 import ExpressionData
 import ExpressionView
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTree
 
 
 data class ArrayLiteralData(

@@ -5,10 +5,10 @@ import ParserReader
 import StatementRule
 import builtin.helpers.parseBlock
 import builtin.nodes.statements.WhileData
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class WhileRule(override val parser: Parser): StatementRule {
     override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

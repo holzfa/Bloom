@@ -9,3 +9,4 @@ dependencies:
   - //Llvm
   - com.github.holzfa.Clui:Terminal:0.2.2
   - com.github.holzfa.Clui:Parser:0.2.2
+  - //Codegen

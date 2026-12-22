@@ -3,12 +3,12 @@ package builtin.helpers
 import ErrorTypeData
 import Parser
 import ParserReader
-import TokenType
+import io.holzfa.bloom.lexer.TokenType
 import builtin.nodes.ParameterData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 fun <TItem>parseList(
     reader: ParserReader,

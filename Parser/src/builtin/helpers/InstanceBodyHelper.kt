@@ -2,9 +2,9 @@ package builtin.helpers
 
 import Parser
 import ParserReader
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityList
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 fun parseInstanceBody(reader: ParserReader, parser: Parser, builder: EntityTreeBuilder): EntityList? {
     return if (reader.hope(SymbolTokenType.BraceOpen) != null) {

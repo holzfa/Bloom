@@ -6,9 +6,9 @@ import PreExpressionRule
 import builtin.helpers.hasNewlineBefore
 import builtin.helpers.parseExpressionList
 import builtin.nodes.expressions.ArrayLiteralData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class ArrayLiteralRule(override val parser: Parser): PreExpressionRule {
     override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

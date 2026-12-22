@@ -4,11 +4,11 @@ import ParserReader
 import builtin.nodes.GenericData
 import builtin.nodes.InstanceConstraintData
 import builtin.nodes.TypeConstraintData
-import builtin.tokentypes.SymbolTokenType
-import builtin.tokentypes.VuraTokenType
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.VuraTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 fun parseGenericDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityList? {
     if (reader.hope(SymbolTokenType.LessThan) == null) return null

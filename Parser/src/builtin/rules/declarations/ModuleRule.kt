@@ -5,10 +5,10 @@ import Parser
 import ParserReader
 import builtin.helpers.parsePath
 import builtin.nodes.declarations.ModuleData
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 internal class ModuleRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

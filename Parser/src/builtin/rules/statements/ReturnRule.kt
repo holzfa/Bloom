@@ -4,9 +4,9 @@ import Parser
 import ParserReader
 import StatementRule
 import builtin.nodes.statements.ReturnData
-import builtin.tokentypes.KeywordTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class ReturnRule(override val parser: Parser): StatementRule {
     override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

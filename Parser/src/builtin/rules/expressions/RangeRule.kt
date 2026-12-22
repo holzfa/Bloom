@@ -4,9 +4,9 @@ import Parser
 import ParserReader
 import PostExpressionRule
 import builtin.nodes.expressions.RangeData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class RangeRule(override val parser: Parser): PostExpressionRule {
     override fun tryExpression(reader: ParserReader, expression: EntityId, builder: EntityTreeBuilder): EntityId? {

@@ -5,10 +5,10 @@ import ParserReader
 import PreExpressionRule
 import builtin.nodes.LiteralType
 import builtin.nodes.expressions.LiteralData
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.LiteralTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.LiteralTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 private val keywordTypes = hashSetOf(
     KeywordTokenType.It,

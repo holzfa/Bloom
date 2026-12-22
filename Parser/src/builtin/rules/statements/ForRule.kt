@@ -6,10 +6,10 @@ import StatementRule
 import builtin.helpers.parseBlock
 import builtin.helpers.parseIdentifier
 import builtin.nodes.statements.ForData
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class ForRule(override val parser: Parser): StatementRule {
     override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

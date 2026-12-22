@@ -2,7 +2,7 @@ package builtin.helpers
 
 import ParserReader
 import builtin.nodes.VariableModifier
-import builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
 
 fun parseVariableMod(reader: ParserReader): VariableModifier? {
     if (reader.hope(KeywordTokenType.Const) != null) return VariableModifier.Const

@@ -1,1 +1,0 @@
-val String.Companion.empty get() = ""

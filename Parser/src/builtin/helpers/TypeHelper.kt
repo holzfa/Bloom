@@ -4,9 +4,9 @@ import ParserReader
 import builtin.nodes.types.GenericTypeData
 import builtin.nodes.types.LambdaTypeData
 import builtin.nodes.types.ScalarTypeData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 fun parseType(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {
     return if (reader.peek().type == SymbolTokenType.ParenthesisOpen) {

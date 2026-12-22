@@ -2,7 +2,7 @@ package builtin.helpers
 
 import ParserReader
 import builtin.nodes.Modifier
-import builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
 
 fun parseModifier(reader: ParserReader): Modifier? {
     if (reader.hope(KeywordTokenType.Public) != null) return Modifier.Public

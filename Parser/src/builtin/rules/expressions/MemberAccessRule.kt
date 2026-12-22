@@ -5,9 +5,9 @@ import Parser
 import ParserReader
 import PostExpressionRule
 import builtin.nodes.expressions.MemberAccessData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 import kotlin.reflect.KClass
 
 class MemberAccessRule(override val parser: Parser): PostExpressionRule {

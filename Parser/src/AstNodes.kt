@@ -1,8 +1,9 @@
-import entityTree.EntityData
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTree
-import entityTree.EntityView
+import io.holzfa.bloom.TextRange
+import io.holzfa.bloom.entityTree.EntityData
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityView
 
 import kotlin.collections.listOf
 

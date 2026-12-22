@@ -6,10 +6,10 @@ import PreExpressionRule
 import builtin.helpers.parseBlock
 import builtin.helpers.parseMatchMember
 import builtin.nodes.expressions.MatchData
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class MatchRule(override val parser: Parser): PreExpressionRule {
     override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

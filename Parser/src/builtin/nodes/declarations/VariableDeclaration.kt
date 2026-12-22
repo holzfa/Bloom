@@ -1,14 +1,14 @@
 package builtin.nodes.declarations
 
-import TextRange
+import io.holzfa.bloom.TextRange
 import DeclarationData
 import DeclarationView
 import ExpressionView
 import builtin.nodes.Modifier
 import TypeView
 import builtin.nodes.VariableModifier
-import entityTree.EntityId
-import entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTree
 
 
 data class VariableDeclarationData(

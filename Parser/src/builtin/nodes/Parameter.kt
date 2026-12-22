@@ -1,18 +1,12 @@
 package builtin.nodes
 
 
-import TextRange
+import io.holzfa.bloom.TextRange
 import AstData
 import AstView
-import DeclarationData
-import DeclarationView
-import StatementData
-import StatementView
-import ExpressionData
-import ExpressionView
 import TypeView
-import entityTree.EntityId
-import entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTree
 
 
 data class ParameterData(

@@ -1,26 +1,16 @@
 package builtin.nodes.declarations
 
-import TextRange
-import AstData
-import AstView
-import DeclarationData
-import DeclarationView
-import StatementData
-import StatementView
-import ExpressionData
-import ExpressionView
-import builtin.nodes.GenericData
+import io.holzfa.bloom.TextRange
 import builtin.nodes.ImplementationView
 import builtin.nodes.Modifier
-import builtin.nodes.ParameterData
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTree
 
 
 data class ObjectData(
     val modifiers: Set<Modifier>,
-    val name: String,
+    override val name: String,
     val bases: EntityList?,
     override val declarations: EntityList?,
     override val pos: TextRange
@@ -29,6 +19,5 @@ data class ObjectData(
 }
 class ObjectView(id: EntityId, tree: EntityTree): InstanceView<ObjectData>(id, tree) {
     val modifiers get() = data.modifiers
-    val name get() = data.name
     val bases get() = data.bases?.map { tree.view<ImplementationView>(it) }
 }

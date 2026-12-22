@@ -2,7 +2,7 @@ package builtin.helpers
 
 import ParserReader
 import builtin.nodes.InstanceType
-import builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
 
 fun parseInstanceType(reader: ParserReader): InstanceType? {
     if (reader.hope(KeywordTokenType.Struct) != null) return InstanceType.Struct

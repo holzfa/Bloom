@@ -3,9 +3,9 @@ package builtin.rules.expressions
 import Parser
 import ParserReader
 import PreExpressionRule
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class BoxedRule(override val parser: Parser): PreExpressionRule {
     override fun tryExpression(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

@@ -1,20 +1,14 @@
 package builtin.nodes.declarations
 
-import TextRange
-import AstData
-import AstView
+import io.holzfa.bloom.TextRange
 import DeclarationData
 import DeclarationView
-import StatementData
-import StatementView
-import ExpressionData
-import ExpressionView
 import builtin.nodes.BlockView
 import builtin.nodes.Modifier
 import builtin.nodes.ParameterView
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTree
 
 
 data class ConstructorData(

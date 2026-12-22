@@ -1,7 +1,7 @@
 package builtin.helpers
 
 import ParserReader
-import builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
 
 fun ParserReader.hasNewlineBefore(): Boolean {
     var offset = 0

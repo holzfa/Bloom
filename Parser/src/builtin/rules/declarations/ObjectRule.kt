@@ -8,10 +8,10 @@ import builtin.helpers.parseInstanceBody
 import builtin.helpers.parseModifiers
 import builtin.helpers.parseString
 import builtin.nodes.declarations.ObjectData
-import builtin.tokentypes.KeywordTokenType
-import empty
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
+import io.holzfa.bloom.empty
 
 class ObjectRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

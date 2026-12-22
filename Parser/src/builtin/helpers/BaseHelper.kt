@@ -3,10 +3,10 @@ package builtin.helpers
 import Parser
 import ParserReader
 import builtin.nodes.ImplementationData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 fun parseBase(reader: ParserReader, parser: Parser, builder: EntityTreeBuilder): EntityId? {
     val start = reader.currentPos

@@ -3,17 +3,17 @@ package builtin.rules.declarations
 import DeclarationRule
 import Parser
 import ParserReader
-import TokenType
+import io.holzfa.bloom.lexer.TokenType
 import builtin.helpers.parseBlock
 import builtin.helpers.parseDeclarationName
 import builtin.helpers.parseModifiers
 import builtin.helpers.parseType
 import builtin.nodes.PropertyAccessorData
 import builtin.nodes.declarations.PropertyData
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class PropertyRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

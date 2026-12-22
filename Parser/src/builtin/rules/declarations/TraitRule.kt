@@ -5,10 +5,10 @@ import Parser
 import ParserReader
 import builtin.helpers.*
 import builtin.nodes.declarations.TraitData
-import builtin.tokentypes.KeywordTokenType
-import empty
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
+import io.holzfa.bloom.empty
 
 class TraitRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

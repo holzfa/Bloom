@@ -2,7 +2,7 @@ package builtin.helpers
 
 import ParserReader
 import builtin.nodes.AssignmentModifier
-import builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
 
 fun parseAssignmentMod(reader: ParserReader): AssignmentModifier? {
     val result = when (reader.peek().type) {

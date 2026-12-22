@@ -8,9 +8,9 @@ import builtin.helpers.parseBlock
 import builtin.helpers.parseExpressionList
 import builtin.helpers.parseString
 import builtin.nodes.expressions.CallData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class CallRule(override val parser: Parser): PostExpressionRule {
     override fun tryExpression(reader: ParserReader, expression: EntityId, builder: EntityTreeBuilder): EntityId? {

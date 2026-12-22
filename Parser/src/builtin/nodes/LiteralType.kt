@@ -1,7 +1,7 @@
 package builtin.nodes
 
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.LiteralTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.LiteralTokenType
 
 enum class LiteralType {
     UInt,

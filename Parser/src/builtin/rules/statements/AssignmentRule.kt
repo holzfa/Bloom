@@ -5,8 +5,8 @@ import ParserReader
 import StatementRule
 import builtin.helpers.parseAssignmentMod
 import builtin.nodes.statements.AssignmentData
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class AssignmentRule(override val parser: Parser): StatementRule {
     override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

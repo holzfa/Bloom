@@ -1,8 +1,13 @@
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTree
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
+import io.holzfa.bloom.messages.MessageBag
+import io.holzfa.bloom.messages.MessageCollector
+import io.holzfa.bloom.TextRange
+import io.holzfa.bloom.Vec2
+import io.holzfa.bloom.lexer.Token
 import kotlin.reflect.KClass
 
 class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, "Parser") {
@@ -16,7 +21,7 @@ class Parser(bag: MessageBag = MessageBag()) : MessageCollector<TextRange>(bag, 
     /** Parses a pre-lexed file and returns its AST tree */
     fun parse(tokens: List<Token>, filePath: String): EntityTree {
         val reader = ParserReader(tokens, filePath, bag)
-        val fileRange = reader.range(Vec2(1,1), tokens.lastOrNull()?.pos?.endVec ?: Vec2(1,1))
+        val fileRange = reader.range(Vec2(1, 1), tokens.lastOrNull()?.pos?.endVec ?: Vec2(1, 1))
 
         with(EntityTreeBuilder(deduplicationEnabled = true)) {
             return if (rules.isEmpty()) {

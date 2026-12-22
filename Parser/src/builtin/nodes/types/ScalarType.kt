@@ -1,19 +1,11 @@
 package builtin.nodes.types
 
-import TextRange
-import AstData
-import AstView
-import DeclarationData
-import DeclarationView
-import StatementData
-import StatementView
-import ExpressionData
-import ExpressionView
+import io.holzfa.bloom.TextRange
 import TypeView
 import builtin.nodes.Identifier
 import TypeData
-import entityTree.EntityId
-import entityTree.EntityTree
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTree
 
 data class ScalarTypeData(
     val name: Identifier,

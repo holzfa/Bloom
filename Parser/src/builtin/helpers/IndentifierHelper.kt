@@ -3,8 +3,8 @@ package builtin.helpers
 import ParserReader
 import builtin.nodes.Identifier
 import builtin.nodes.IdentifierPath
-import builtin.tokentypes.SymbolTokenType
-import builtin.tokentypes.VuraTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.VuraTokenType
 
 fun parseString(reader: ParserReader): String? = reader.hope(VuraTokenType.Identifier)?.value
 

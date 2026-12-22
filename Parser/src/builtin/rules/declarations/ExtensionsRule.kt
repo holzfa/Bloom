@@ -7,9 +7,9 @@ import ParserReader
 import builtin.helpers.parseInstanceBody
 import builtin.helpers.parseType
 import builtin.nodes.declarations.ExtensionsData
-import builtin.tokentypes.KeywordTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class ExtensionsRule(override val parser: Parser): DeclarationRule {
     override fun tryDeclaration(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

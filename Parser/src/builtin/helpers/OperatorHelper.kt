@@ -3,9 +3,8 @@ package builtin.helpers
 import ParserReader
 import builtin.nodes.BinaryOperator
 import builtin.nodes.UnaryOperator
-import builtin.tokentypes.KeywordTokenType
-import builtin.tokentypes.SymbolTokenType
-import kotlin.time.measureTime
+import io.holzfa.bloom.lexer.builtin.tokentypes.KeywordTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
 
 fun parseBinaryOperator(reader: ParserReader): BinaryOperator? {
     val tokenType = reader.peek().type

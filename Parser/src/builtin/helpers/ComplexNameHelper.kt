@@ -1,14 +1,13 @@
 package builtin.helpers
 
 import ParserReader
-import builtin.nodes.ComplexNameData
 import builtin.nodes.ExtensionNameData
 import builtin.nodes.OperatorNameData
 import builtin.nodes.ScalarNameData
-import builtin.tokentypes.SymbolTokenType
-import builtin.tokentypes.VuraTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.lexer.builtin.tokentypes.VuraTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 fun parseDeclarationName(reader: ParserReader, builder: EntityTreeBuilder, allowExtension: Boolean = true): EntityId? {
     val start = reader.currentPos

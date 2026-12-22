@@ -8,9 +8,9 @@ import builtin.helpers.parseType
 import builtin.helpers.parseVariableMod
 import builtin.nodes.Identifier
 import builtin.nodes.statements.VariableStatementData
-import builtin.tokentypes.SymbolTokenType
-import entityTree.EntityId
-import entityTree.EntityTreeBuilder
+import io.holzfa.bloom.lexer.builtin.tokentypes.SymbolTokenType
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityTreeBuilder
 
 class VariableStatementRule(override val parser: Parser): StatementRule {
     override fun tryStatement(reader: ParserReader, builder: EntityTreeBuilder): EntityId? {

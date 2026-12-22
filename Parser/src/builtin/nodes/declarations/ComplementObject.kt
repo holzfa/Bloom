@@ -1,22 +1,18 @@
 package builtin.nodes.declarations
 
-import TextRange
-import AstData
-import AstView
 import DeclarationData
 import DeclarationView
-import StatementData
-import StatementView
-import ExpressionData
-import ExpressionView
-import entityTree.EntityId
-import entityTree.EntityList
-import entityTree.EntityTree
+import io.holzfa.bloom.TextRange
+import io.holzfa.bloom.entityTree.EntityId
+import io.holzfa.bloom.entityTree.EntityList
+import io.holzfa.bloom.entityTree.EntityTree
 
 data class ComplementObjectData(
-    override val declarations: EntityList?,
+    val declarations: EntityList?,
     override val pos: TextRange
-): InstanceData {
+): DeclarationData {
     override fun view(id: EntityId, tree: EntityTree) = ComplementObjectView(id, tree)
 }
-class ComplementObjectView(id: EntityId, tree: EntityTree): InstanceView<ComplementObjectData>(id, tree)
+class ComplementObjectView(id: EntityId, tree: EntityTree): DeclarationView<ComplementObjectData>(id, tree) {
+    val declarations get() = data.declarations?.map { tree.view<DeclarationView<*>>(it) }
+}
