@@ -2,11 +2,11 @@ package io.holzfa.bloom.io.holzfa.bloom.cli
 
 import io.holzfa.bloom.lexer.Lexer
 import io.holzfa.bloom.messages.MessageBag
-import Parser
+import io.holzfa.bloom.parser.builtin.Parser
 import io.holzfa.bloom.messages.Severity
 import io.holzfa.bloom.analyser.builtin.SymbolTableBuilder
 import io.holzfa.bloom.lexer.builtin.VuraLexerHandler
-import builtin.rules.VuraParserHandler
+import io.holzfa.bloom.parser.builtin.builtin.rules.VuraParserHandler
 import io.holzfa.bloom.codegen.CodeGenerator
 import io.holzfa.clui.parser.ifSet
 import io.holzfa.clui.terminal.style.Style

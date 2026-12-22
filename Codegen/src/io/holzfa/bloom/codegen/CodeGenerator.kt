@@ -1,19 +1,14 @@
 package io.holzfa.bloom.codegen
 
-import AstView
-import AstVisitor
-import DeclarationView
-import FileView
+import io.holzfa.bloom.parser.builtin.AstView
+import io.holzfa.bloom.parser.builtin.AstVisitor
+import io.holzfa.bloom.parser.builtin.FileView
 import io.holzfa.bloom.messages.MessageBag
-import io.holzfa.bloom.messages.MessageCollector
 import io.holzfa.bloom.llvm.ModuleBuilder
-import io.holzfa.bloom.TextRange
-import TypeView
-import builtin.nodes.declarations.FunctionView
-import builtin.nodes.declarations.InstanceView
-import builtin.nodes.declarations.ModuleView
-import io.holzfa.bloom.analyser.builtin.ModuleTable
-import io.holzfa.bloom.entityTree.EntityTree
+import io.holzfa.bloom.parser.builtin.TypeView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.FunctionView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.InstanceView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ModuleView
 import io.holzfa.bloom.llvm.types.I32Type
 import io.holzfa.bloom.llvm.types.Type
 import io.holzfa.bloom.llvm.types.VoidType

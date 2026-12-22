@@ -3,10 +3,10 @@ package io.holzfa.bloom.debug.parser
 import io.holzfa.bloom.lexer.Lexer
 import io.holzfa.bloom.messages.Message
 import io.holzfa.bloom.messages.MessageBag
-import Parser
+import io.holzfa.bloom.parser.builtin.Parser
 import io.holzfa.bloom.debug.addons.Addons
 import io.holzfa.bloom.lexer.builtin.VuraLexerHandler
-import builtin.rules.VuraParserHandler
+import io.holzfa.bloom.parser.builtin.builtin.rules.VuraParserHandler
 import io.holzfa.bloom.entityTree.EntityTree
 import java.io.Serializable
 

@@ -1,14 +1,14 @@
 package io.holzfa.bloom.debug.parser
 
-import AstView
-import DeclarationView
-import ExpressionView
+import io.holzfa.bloom.parser.builtin.AstView
+import io.holzfa.bloom.parser.builtin.DeclarationView
+import io.holzfa.bloom.parser.builtin.ExpressionView
 import io.holzfa.bloom.messages.Message
 import io.holzfa.bloom.messages.Severity
-import StatementView
+import io.holzfa.bloom.parser.builtin.StatementView
 import io.holzfa.bloom.TextPos
 import io.holzfa.bloom.TextRange
-import TypeView
+import io.holzfa.bloom.parser.builtin.TypeView
 import io.holzfa.bloom.Vec2
 import io.holzfa.bloom.debug.addons.Addons
 import io.holzfa.bloom.debug.addons.AstAddon

@@ -1,7 +1,7 @@
 package io.holzfa.bloom.analyser.builtin
 
-import DeclarationView
-import builtin.nodes.declarations.FunctionView
+import io.holzfa.bloom.parser.builtin.DeclarationView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.FunctionView
 
 data class SymbolTable(
     val instances: MutableList<InstanceSymbol> = mutableListOf(),

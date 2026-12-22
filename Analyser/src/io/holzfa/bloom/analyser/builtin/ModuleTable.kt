@@ -1,6 +1,6 @@
 package io.holzfa.bloom.analyser.builtin
 
-import builtin.nodes.IdentifierPath
+import io.holzfa.bloom.parser.builtin.builtin.nodes.IdentifierPath
 
 class ModuleTable {
     private val map: MutableMap<IdentifierPath, SymbolTable> = mutableMapOf()

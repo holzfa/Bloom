@@ -1,6 +1,6 @@
 package io.holzfa.bloom.debug.addons
 
-import AstView
+import io.holzfa.bloom.parser.builtin.AstView
 import io.holzfa.bloom.debug.IslandsDark
 import io.holzfa.bloom.messages.MessageBag
 import androidx.compose.foundation.clickable
@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 import io.holzfa.bloom.debug.DebugAstPrinter
 import io.holzfa.bloom.analyser.builtin.SymbolTable
 import io.holzfa.bloom.analyser.builtin.SymbolTableBuilder
-import builtin.nodes.IdentifierPath
+import io.holzfa.bloom.parser.builtin.builtin.nodes.IdentifierPath
 import io.holzfa.bloom.debug.editor.CodeStyle
 import io.holzfa.bloom.debug.editor.EditorState
 import io.holzfa.bloom.entityTree.EntityTree

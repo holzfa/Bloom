@@ -1,17 +1,17 @@
 package io.holzfa.bloom.codegen
 
-import AstView
-import AstVisitor
-import FileView
-import builtin.nodes.ComplexNameView
-import builtin.nodes.ExtensionNameView
-import builtin.nodes.IdentifierPath
-import builtin.nodes.OperatorNameView
-import builtin.nodes.ScalarNameView
-import builtin.nodes.declarations.FunctionView
-import builtin.nodes.declarations.InstanceView
-import builtin.nodes.declarations.ModuleView
-import builtin.nodes.declarations.VariableDeclarationView
+import io.holzfa.bloom.parser.builtin.AstView
+import io.holzfa.bloom.parser.builtin.AstVisitor
+import io.holzfa.bloom.parser.builtin.FileView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.ComplexNameView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.ExtensionNameView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.IdentifierPath
+import io.holzfa.bloom.parser.builtin.builtin.nodes.OperatorNameView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.ScalarNameView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.FunctionView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.InstanceView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ModuleView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.VariableDeclarationView
 import io.holzfa.bloom.notNull
 import java.util.Stack
 import kotlin.collections.forEach
@@ -36,7 +36,7 @@ class GlobalNameGenerator: AstVisitor<Unit, NameTable>("Name Generator") {
         register<VariableDeclarationView> { table.add(it.id, name(it.name)) }
     }
 
-    
+
     fun name (symbol: ComplexNameView<*>): String = when (symbol) {
         is ScalarNameView -> name(symbol.text)
         is OperatorNameView -> name(symbol.op.toString())

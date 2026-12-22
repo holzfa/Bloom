@@ -1,20 +1,34 @@
 package io.holzfa.bloom.debug
 
-import AstView
-import AstVisitor
-import DeclarationView
-import builtin.nodes.ExtensionNameView
-import FileView
-import builtin.nodes.GenericView
-import builtin.nodes.ImplementationView
-import builtin.nodes.Modifier
-import builtin.nodes.OperatorNameView
-import builtin.nodes.ParameterView
-import builtin.nodes.ScalarNameView
+import io.holzfa.bloom.parser.builtin.AstView
+import io.holzfa.bloom.parser.builtin.AstVisitor
+import io.holzfa.bloom.parser.builtin.DeclarationView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.ExtensionNameView
+import io.holzfa.bloom.parser.builtin.FileView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.GenericView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.ImplementationView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.Modifier
+import io.holzfa.bloom.parser.builtin.builtin.nodes.OperatorNameView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.ParameterView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.ScalarNameView
 import builtin.nodes.declarations.*
-import builtin.nodes.types.GenericTypeView
-import builtin.nodes.types.LambdaTypeView
-import builtin.nodes.types.ScalarTypeView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.types.GenericTypeView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ClassView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ComplementObjectView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ConstructorView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.EnumMemberView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.EnumView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ExtensionsView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.FunctionView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ImportView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ModuleView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ObjectView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.PropertyView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.StructView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.TraitView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.VariableDeclarationView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.types.LambdaTypeView
+import io.holzfa.bloom.parser.builtin.builtin.nodes.types.ScalarTypeView
 
 /** Quick debug dump: one line per declaration, nested declarations indented, everything else inlined */
 object DebugAstPrinter: AstVisitor<String>("Debug Printer") {
