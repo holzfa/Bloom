@@ -1,8 +1,6 @@
 package io.holzfa.bloom.llvm.instructions
 
-import io.holzfa.bloom.llvm.types.Type
+import io.holzfa.bloom.llvm.IrEmitter
 
-interface Instruction {
-    val irCode: String
-    val type: Type?
+interface Instruction: IrEmitter {
 }

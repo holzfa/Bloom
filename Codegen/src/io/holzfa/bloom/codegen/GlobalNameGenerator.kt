@@ -29,7 +29,15 @@ class GlobalNameGenerator: AstVisitor<Unit, NameTable>("Name Generator") {
             it.declarations.forEach(this::visit)
             table
         }
-        register<InstanceView<*>> { instancePath.push(it.name); it.declarations?.forEach(this::visit); instancePath.pop(); table }
+        register<InstanceView<*>> {
+            table.add(it.id, name(it.name))
+
+            instancePath.push(it.name)
+            it.declarations?.forEach(this::visit)
+            instancePath.pop()
+
+            table
+        }
 
         register<FunctionView> { it.name.notNull { n -> table.add(it.id, name(n)) } ?: table }
 

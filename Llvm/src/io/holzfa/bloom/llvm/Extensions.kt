@@ -1,3 +1,5 @@
 package io.holzfa.bloom.llvm
 
-val String.irCode get() = "c\"${this.replace("\n", "\\0A")}\\00\""
+fun <T: IrEmitter> Iterable<T>.joinIr() = this.joinToString(", ") { it.ir() }
+
+fun <T: IrEmitter> Iterable<T>.joinIr(transform: (String, T) -> String) = this.joinToString(", ") { transform(it.ir(), it) }

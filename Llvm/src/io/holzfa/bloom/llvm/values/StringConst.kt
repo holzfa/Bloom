@@ -1,13 +1,12 @@
 package io.holzfa.bloom.llvm.values
 
-import io.holzfa.bloom.llvm.irCode
+import io.holzfa.bloom.llvm.types.ArrayType
+import io.holzfa.bloom.llvm.types.ByteType
+import io.holzfa.bloom.llvm.types.Type
 
-data class StringConst(val id: String, val content: String) {
-    fun lengthInBytes() : Int {
-        return content.length + 1
-    }
-    fun irDeclaration() : String {
-        return "@$id = private unnamed_addr constant [${lengthInBytes()} x i8] ${content.irCode}"
-    }
-    val reference = StringReference(this)
+data class StringConst(
+    val value: String,
+): Value {
+    override val type: Type = ArrayType(ByteType, value.length)
+    override fun ir(): String = "unnamed_addr constant [${value.length} x i8] c\"$value\""
 }

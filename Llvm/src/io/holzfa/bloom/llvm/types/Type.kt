@@ -1,7 +1,7 @@
 package io.holzfa.bloom.llvm.types
 
-interface Type {
-    val irCode: String
-    val isFloatingPointType: Boolean get() = false
-    val isIntegerType : Boolean get() = false
+import io.holzfa.bloom.llvm.IrEmitter
+
+interface Type: IrEmitter {
+    val initIr: String get() = "0"
 }

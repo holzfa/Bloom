@@ -12,6 +12,7 @@ import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.ModuleView
 import io.holzfa.bloom.llvm.types.I32Type
 import io.holzfa.bloom.llvm.types.Type
 import io.holzfa.bloom.llvm.types.VoidType
+import io.holzfa.bloom.parser.builtin.builtin.nodes.declarations.StructView
 import kotlin.collections.orEmpty
 
 class CodeGenerator(bag: MessageBag = MessageBag.bin): AstVisitor<Unit, String>("Code Generator", bag) {
@@ -23,9 +24,12 @@ class CodeGenerator(bag: MessageBag = MessageBag.bin): AstVisitor<Unit, String>(
 
         register<FileView> { it.declarations.forEach(::visit) }
         register<ModuleView> { it.declarations.forEach(::visit) }
-        register<InstanceView<*>> { it.declarations?.forEach(::visit)  }
+        register<InstanceView<*>> {
+            it.declarations?.forEach(::visit)
+        }
+
         register<FunctionView> {
-            module.createFunction(names[it.id] ?: "<ungenerated>", type(it.returnType), it.parameters?.map { p -> type(p.type) }.orEmpty())
+            module.createFunction(names[it.id] ?: "<un-generated>", type(it.returnType), it.parameters?.map { p -> type(p.type) }.orEmpty())
         }
     }
 

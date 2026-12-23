@@ -1,7 +1,13 @@
 package io.holzfa.bloom.llvm.values
 
+import io.holzfa.bloom.llvm.types.IntType
 import io.holzfa.bloom.llvm.types.Type
 
-class IntConst(val value: Int, override val type: Type) : Value {
-    override val irCode get() = "$value"
+data class IntConst(
+    val value: String,
+): Value {
+    override val type: Type = IntType
+    constructor(value: Int) : this(value.toString())
+
+    override fun ir(): String = value.replace("_", "")
 }
